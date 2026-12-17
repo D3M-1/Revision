@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Embryology Revision (Dr. Fekry Shata) - Chronological Exam Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #475569; --text-option: #1e293b; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #cbd5e1;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #13294b; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #f1f5f9; --text-strong: #ffffff; --text-muted: #cbd5e1; --text-option: #f8fafc; --text-rationale: #ffffff;
+      --border-card: #244375; --border-note: #244375; --border-option: #2c528c;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #5c1414; --incorrect-border: #f87171; --incorrect-text: #fecaca;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ SINGLE-ROW 5-BUTTON CENTERED TOOLBAR ============ */
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .btn {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.88; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-flex; justify-content: center; }
+    .dropdown-content { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 210px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: center; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .score-pill { padding: 8px 12px; border-radius: 6px; background: var(--bg-option); border: 1.5px solid var(--border-card); color: var(--text-strong); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+    /* ============ CENTERED HEADER ============ */
+    .header {
+      background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #d4a017;
+      border-right: 6px solid #d4a017;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info { width: 100%; text-align: center; }
+    .institution-info h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 3px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; text-align: center; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ NOTES SECTION ============ */
+    .notes-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .notes-heading { font-size: 13px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 10px; text-align: center; }
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .notes-list li { font-size: 12.2px; color: var(--text-main); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
+    .note-bullet { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .note-ar-sub { display: block; direction: rtl; text-align: right; color: var(--text-muted); font-size: 11.8px; margin-top: 2px; font-weight: 500; }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); color: var(--text-main); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background-color: #0b1a33; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background-color: #f0b429; background-image: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #162e54; color: #f0b429; border-color: #2c528c; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; direction: ltr; text-align: left; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; direction: ltr; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 40px; line-height: 1.35; direction: ltr; text-align: left; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.65); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .rationale-en { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; direction: ltr; text-align: left; }
+    .rationale-ar { color: var(--text-rationale); font-size: 12px; line-height: 1.55; direction: rtl; text-align: right; margin-top: 4px; font-weight: 600; border-top: 1px dashed rgba(212,160,23,0.4); padding-top: 4px; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; direction: ltr; text-align: left; }
+    .essay-answer li { margin-bottom: 6px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; direction: ltr; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .notes-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale-en, .rationale-ar { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-number { background-color: #0b1a33 !important; background-image: none !important; color: #ffffff !important; border: 1.5px solid #d4a017 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-origin { background-color: #eef4fb !important; color: #1e3a6b !important; border-color: #b8c8de !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Single-Row 5-Button Centered Toolbar -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Mansoura National University</h1>
+          <h2>Faculty of Medicine | Embryology (Dr. Fekry Shata) — Revision Embryology</h2>
+          <div class="exam-tag">NOTES + 91 MCQS + 24 ESSAYS • CHRONOLOGICAL [00:00:12 – 01:10:10] &amp; SLIDES</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>Embryology</strong>
+        </div>
+        <div class="detail-item">
+          <span>INSTRUCTOR</span>
+          <strong>Dr. Fekry Shata</strong>
+        </div>
+        <div class="detail-item">
+          <span>ORDERING</span>
+          <strong>Chronological [HH:MM:SS] &amp; Slide #</strong>
+        </div>
+        <div class="detail-item">
+          <span>ANSWER KEYS</span>
+          <strong>Randomized A/B/C/D • Balanced</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search timestamp [HH:MM:SS], topic, slide #, bonus, somites, cord, twins..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="handleViewChange()">
+        <option value="all">All Sections (Notes + 91 MCQs + 24 Essays)</option>
+        <option value="chrono">Reset Chronological Order</option>
+        <option value="notes">Notes (Lecture Observations &amp; Exam Focus)</option>
+        <option value="genital_w1">Genital System &amp; Week 1 (Fertilization)</option>
+        <option value="w2_w3">Week 2 (Implantation) &amp; Week 3 (Gastrulation/Neural)</option>
+        <option value="fetal_placenta">Folding, Fetal Period, Membranes, Placenta &amp; Twins</option>
+        <option value="bonus">Bonus Questions Only (Fine Details)</option>
+        <option value="essay">Essay &amp; Comparison Questions (24)</option>
+      </select>
+      <div class="score-pill" id="scorePill">Score: 0 / 91</div>
+    </div>
+
+    <!-- NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>Notes: Key Lecture Observations &amp; Exam Focus</span>
+        <span>Dr. Fekry Shata • Revision Embryology</span>
+      </div>
+      <div class="notes-box filterable-item" data-cat="notes">
+        <div class="notes-heading">NOTES — OBSERVATIONS FROM DR. FEKRY SHATA'S EMBRYOLOGY REVISION</div>
+        <ul class="notes-list">
+          <li><span class="note-bullet">✦</span><div><strong>Direct Exam &amp; MCQ Focus:</strong> Dr. Fekry emphasizes that most exam questions come as direct MCQs on highlighted points, plus select SAQ/SEQ prompts on stages of fertilization, abnormal implantation/placenta previa/ectopic pregnancy, decidua, notochord fate, vitelline duct anomalies, placental barrier, and twins/superfetation vs. superfecundation.<span class="note-ar-sub">يؤكد دكتور فكري أن أغلب أسئلة الامتحان تأتي كـ MCQ مباشرة حول النقاط المحددة، مع أسئلة SAQ/SEQ مختارة على مراحل الإخصاب، والانغراس غير الطبيعي والمشيمة المتقدمة والحمل خارج الرحم، والساقط، ومصير النوتوكورد، وشذوذات القناة المحية، والحاجز المشيمي، والتوائم.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Nice-to-Know vs. Required Exam Items:</strong> Background figures/images and extra historical/numerical trivia not highlighted as exam points are treated as nice-to-know, whereas key measurements and exam triggers (such as vas deferens ~45 cm, uterine tube ~10 cm and ampulla site of fertilization, 3 acrosomal enzymes, zona reaction preventing triploidy of 69 chromosomes, syncytiotrophoblast invasion, 1.5–2 L amniotic fluid, umbilical cord ~50 cm, and 3rd-week/4th-week heart &amp; CNS timing) are high priority.<span class="note-ar-sub">البيانات الثانوية غير المحددة تُعد للاطلاع فقط، بينما تُعد القياسات والمفاتيح الامتحانية المحددة (طول القناة المنوية ~45 سم، طول قناة فالوب ~10 سم والأمبولا موقع الإخصاب، الإنزيمات الثلاثة، تفاعل المنطقة ومنع الترايبلويد 69 كروموسوم، السنسيشوتروفوبلاست، السائل الأمنيوسي 1.5–2 لتر، الحبل السري ~50 سم، وتوقيت القلب والـ CNS) عالية الأهمية.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>Multiple-Choice Questions (91 MCQs • Randomized Keys A/B/C/D)</span>
+        <span>Dr. Fekry Shata • Embryology</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>Essay &amp; Comparison Questions (24 Questions • Chronological)</span>
+        <span>Dr. Fekry Shata • Embryology</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">Embryology (Dr. Fekry Shata) | Faculty of Medicine — Mansoura National University</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const RAW_MCQS = [
+      { n: 1, sec: 12, cat: "genital_w1", src: "[00:00:12 • Male Genital • Testis & Epididymis • Slide 40]", opts: ["Produce urine and renin", "Testosterone and sperm production", "Secretion of progesterone only", "Filtration of lymph"], ans: "B", q: "Which primary functions of the testis are highlighted in the male genital review?", rat: "The testis produces sperms and secretes testosterone, while the epididymis handles storage and maturation of sperms.", ratAr: "تنتج الخصية الحيوانات المنوية وتفرز هرمون التستوستيرون، بينما يختص البربخ بتخزين الحيوانات المنوية ونضجها." },
+      { n: 2, sec: 18, cat: "genital_w1", src: "[00:00:18 • Male Genital • Epididymis • Slide 40]", opts: ["Storage and maturation of sperms", "Production of testosterone", "Secretion of amniotic fluid", "Formation of corpus luteum"], ans: "A", q: "What is the main function required for the epididymis in the male genital system?", rat: "The epididymis functions in sperm storage and maturation.", ratAr: "يقوم البربخ (Epididymis) بتخزين الحيوانات المنوية وإنضاجها." },
+      { n: 3, sec: 27, cat: "genital_w1", src: "[00:00:27 • Male Genital • Vas Deferens • Slide 41]", opts: ["About 10 cm long", "About 45 cm long", "About 4 cm long", "About 150 cm long"], ans: "B", q: "What approximate length of the vas deferens is mentioned in the lecture?", rat: "The vas deferens measures about 45 cm in length and unites with the seminal vesicle duct to form the ejaculatory duct.", ratAr: "يبلغ طول القناة المنوية (Vas deferens) حوالي 45 سم وتتحد مع قناة الحويصلة المنوية لتكوين القناة القاذفة." },
+      { n: 4, sec: 51, cat: "genital_w1", src: "[00:00:51 • Male Genital • Ejaculatory Duct • Slide 41]", opts: ["Union of vas deferens and seminal vesicle duct", "Division of trachea into bronchi", "Fusion of two ovaries", "Opening of ureter into renal pelvis"], ans: "A", q: "How is the ejaculatory duct formed according to the MCQ highlighted in the lecture?", rat: "The ejaculatory duct is formed by union of the vas deferens and the duct of the seminal vesicle.", ratAr: "تتكوّن القناة القاذفة (Ejaculatory duct) باتحاد القناة المنوية (Vas deferens) مع قناة الحويصلة المنوية." },
+      { n: 5, sec: 84, cat: "genital_w1", src: "[00:01:24 • Male Genital • Seminal Fluid • Slide 41]", opts: ["Seminal vesicle (~70%) and prostate (~30%)", "Thyroid gland and parathyroid", "Spleen and gallbladder", "Adrenal medulla only"], ans: "A", q: "Which accessory glands contribute the main volume of seminal fluid in the lecture?", rat: "The seminal vesicle (around 70%) and prostate gland (around 30%) are highlighted for seminal fluid secretion.", ratAr: "تساهم الحويصلة المنوية (حوالي 70%) والبروستاتا (حوالي 30%) في إفراز السائل المنوي." },
+      { n: 6, sec: 109, cat: "genital_w1", src: "[00:01:49 • Female Genital • Ovary • Slide 44]", opts: ["Ova production plus estrogen and progesterone", "Testosterone and sperm production", "Bile and pancreatic enzymes", "Surfactant production only"], ans: "A", q: "Which highlighted functions belong to the ovary?", rat: "The ovary produces ova and secretes estrogen and progesterone.", ratAr: "ينتج المبيض البويضات (Ova) ويفرز هرموني الإستروجين والبروجستيرون." },
+      { n: 7, sec: 124, cat: "genital_w1", src: "[00:02:04 • Female Genital • Uterine Tube • Slide 45]", opts: ["About 4 cm", "About 10 cm", "About 25 cm", "About 45 cm"], ans: "B", q: "What is the approximate length of the uterine (fallopian) tube highlighted as an exam point?", rat: "The uterine tube measures about 10 cm in length and consists of infundibulum, ampulla, isthmus, and intramural parts.", ratAr: "يبلغ طول قناة فالوب (Uterine tube) حوالي 10 سم وتتكون من القمع والأمبولا والبرزخ والجزء الجداري." },
+      { n: 8, sec: 149, cat: "genital_w1", src: "[00:02:29 • Female Genital • Ampulla • Slide 45]", opts: ["Cervix", "Infundibulum", "Ampulla", "Isthmus"], ans: "C", q: "Which part of the uterine tube represents its widest segment (widest part)?", rat: "The ampulla is the widest part of the uterine tube and is the usual site of fertilization.", ratAr: "تُعد الأمبولا (Ampulla) أوسع جزء في قناة فالوب وهي المكان المعتاد لحدوث الإخصاب." },
+      { n: 9, sec: 156, cat: "genital_w1", src: "[00:02:36 • Female Genital • Uterine Tube Function • Slide 45]", opts: ["Fertilization", "Urine filtration", "Insulin secretion", "Bile storage"], ans: "A", q: "Which main function of the uterine tube is emphasized for exam questions?", rat: "Fertilization is the primary function emphasized for the uterine tube in the review.", ratAr: "الإخصاب (Fertilization) هو الوظيفة الأساسية لقناة فالوب التي تم التأكيد عليها في المراجعة." },
+      { n: 10, sec: 193, cat: "genital_w1", src: "[00:03:13 • Female Genital • Uterus Implantation • Slide 44]", opts: ["Body of uterus", "External os of cervix", "Vaginal fornix", "Ovarian ligament"], ans: "A", q: "In which part of the uterus does normal implantation take place?", rat: "Implantation normally occurs in the body of the uterus after the blastocyst reaches the uterine cavity.", ratAr: "يحدث الانغراس الطبيعي عادةً في جسم الرحم (Body of uterus) بعد وصول الكيسة الأريمية إلى تجويف الرحم." },
+      { n: 11, sec: 222, cat: "genital_w1", src: "[00:03:42 • Week 1 • Cleavage • Slide 47]", opts: ["Repeated mitotic divisions of the zygote", "Fusion of sperm and secondary oocyte", "Implantation into myometrium", "Formation of primitive streak"], ans: "A", q: "What is cleavage in first-week embryology?", rat: "Cleavage is the series of mitotic divisions following fertilization that forms blastomeres, morula, and blastocyst.", ratAr: "الانقسام التمهيدي (Cleavage) هو سلسلة الانقسامات الميتوزية للزيجوت بعد الإخصاب لتكوين الخلايا الأريمية والموريولا والبلاستوسيست." },
+      { n: 12, sec: 233, cat: "genital_w1", src: "[00:03:53 • Week 1 • Fertilization Site • Slide 47]", opts: ["Ampulla of uterine tube", "Uterine cervix", "Vaginal canal", "Renal pelvis"], ans: "A", q: "Which site is the classic MCQ answer for the site of fertilization?", rat: "Fertilization typically takes place in the ampulla of the uterine tube.", ratAr: "المكان المعتاد لحدوث الإخصاب هو أمبولا قناة فالوب (Ampulla of uterine tube)." },
+      { n: 13, sec: 293, cat: "genital_w1", src: "[00:04:53 • Week 1 • Capacitation • Slide 48]", opts: ["Removal of glycoprotein coat/proteins from sperm head", "Fusion of two pronuclei into a zygote", "Formation of trilaminar germ disc", "Rupture of amniotic sac"], ans: "A", q: "What does capacitation of sperm involve according to the lecture explanation?", rat: "Capacitation conditions the sperm head by removing glycoprotein coat/proteins so it can undergo the acrosomal reaction.", ratAr: "تتضمن عملية الكاباسيتيشن (Capacitation) إزالة الغلاف البروتيني السكري من رأس الحيوان المنوي لتهيئته لتفاعل الأكروسوم." },
+      { n: 14, sec: 332, cat: "genital_w1", src: "[00:05:32 • Week 1 • Acrosomal Reaction • Slide 48]", opts: ["Release of three acrosomal enzymes", "Formation of primitive streak", "Development of umbilical cord", "Closure of caudal neuropore"], ans: "A", q: "What defines the acrosomal reaction in the fertilization lecture?", rat: "The acrosomal reaction is the release of three enzymes (including hyaluronidase and zona lysin/acrosin) enabling sperm penetration through barriers around the oocyte.", ratAr: "يتمثل تفاعل الأكروسوم (Acrosomal reaction) في تحرر الإنزيمات الثلاثة لمساعدة الحيوان المنوي على اختراق أغلفة البويضة." },
+      { n: 15, sec: 346, cat: "genital_w1", src: "[00:05:46 • Week 1 • Acrosomal Enzymes • Slide 48]", opts: ["Hyaluronidase, corona-penetrating/acrosomal enzymes, and zona lysin", "Amylase, lipase, and trypsin", "Catalase, peroxidase, and pepsin", "Renin, angiotensin, and aldosterone"], ans: "A", q: "Which enzymes are released during the acrosomal reaction to aid sperm entry?", rat: "Three acrosomal enzymes (including hyaluronidase and zona lysin) facilitate penetration through corona radiata and zona pellucida.", ratAr: "تساعد الإنزيمات الأكروسومية الثلاثة (ومنها الهيالورونيداز والزوناليسين) على اختراق الإكليل المشع والمنطقة الشفافة." },
+      { n: 16, sec: 408, cat: "genital_w1", src: "[00:06:48 • Week 1 • Fertilization Stages • Slide 49]", opts: ["Penetration of corona radiata, zona pellucida, and oocyte plasma membrane", "Formation of fetal heart chambers", "Development of umbilical arteries", "Formation of placental cotyledons"], ans: "A", q: "Which sequence represents the penetration stages of fertilization?", rat: "Fertilization stages include penetrating the corona radiata, penetrating the zona pellucida, and fusing/penetrating the oocyte plasma membrane.", ratAr: "تشمل مراحل اختراق البويضة اختراق الإكليل المشع، ثم اختراق المنطقة الشفافة، ثم اختراق/اندماج غشاء البويضة." },
+      { n: 17, sec: 432, cat: "genital_w1", src: "[00:07:12 • Week 1 • Zona Reaction & Triploidy • Slide 49]", opts: ["Polyspermy leading to triploidy (69 chromosomes)", "Absence of cleavage divisions", "Early formation of placenta previa", "Excessive amniotic fluid"], ans: "A", q: "Failure of the cortical/zona reaction to block additional sperms can result in which condition?", rat: "The zona reaction increases zona pellucida thickness/firmness to block extra sperms and prevent triploidy (69 chromosomes: 23 x 3 instead of 46).", ratAr: "يؤدي فشل تفاعل المنطقة في منع دخول حيوان منوي إضافي إلى الترايبلويد (Triploidy بـ 69 كروموسوم بدلاً من 46)." },
+      { n: 18, sec: 488, cat: "genital_w1", src: "[00:08:08 • Week 1 • Triploidy Chromosome Count • Slide 49]", opts: ["69 chromosomes (23 x 3)", "46 chromosomes (23 x 2)", "23 chromosomes (haploid)", "92 chromosomes (23 x 4)"], ans: "A", q: "How many chromosomes are present in a triploid zygote?", rat: "Triploidy equals 23 x 3 = 69 chromosomes instead of the normal diploid 46.", ratAr: "الترايبلويد (Triploidy) يعني وجود 69 كروموسوماً (23 × 3) بدلاً من 46 كروموسوماً." },
+      { n: 19, sec: 519, cat: "genital_w1", src: "[00:08:39 • Week 1 • Morula to Blastocyst • Slide 50]", opts: ["Cleavage -> morula -> blastocyst -> implantation", "Blastocyst -> fertilization -> gastrulation -> zygote", "Neurulation -> cleavage -> ovulation", "Parturition -> morula -> fertilization"], ans: "A", q: "What is the normal developmental progression of the conceptus in week 1?", rat: "Following fertilization, cleavage forms a morula and then a blastocyst prior to implantation.", ratAr: "بعد الإخصاب ينقسم الزيجوت ليكوّن الموريولا ثم الكيسة الأريمية (Blastocyst) تمهيداً للانغراس." },
+      { n: 20, sec: 551, cat: "genital_w1", src: "[00:09:11 • Week 1 • Superfecundation vs Superfetation • Slide 51]", opts: ["Fertilization of two oocytes in the same cycle", "Ovulation and fertilization in two different cycles", "Division without fertilization", "Single zygote splitting into conjoined twins"], ans: "A", q: "What is superfecundation as contrasted with superfetation in the lecture?", rat: "Superfecundation is fertilization of two oocytes in the same cycle (potentially by different fathers), whereas superfetation involves fertilization across different cycles.", ratAr: "السوبرفيكونديشن (Superfecundation) إخصاب بويضتين في الدورة نفسها، بينما السوبرفيتيشن (Superfetation) حدوث حمل ثانٍ في دورة لاحقة." },
+      { n: 21, sec: 603, cat: "genital_w1", src: "[00:10:03 • Week 1 • Parthenogenesis • Slide 51]", opts: ["Cell division/development without fertilization by sperm", "Two sperms fertilizing one oocyte", "Implantation inside the fallopian tube", "Fusion of two separate blastocysts"], ans: "A", q: "What is parthenogenesis in the abnormal fertilization discussion?", rat: "Parthenogenesis refers to development/division occurring without sperm fertilization (no Y chromosome).", ratAr: "البارثينوجينيسيس (Parthenogenesis) انقسام أو تطور دون إخصاب بحيوان منوي (ولا يوجد كروموسوم Y)." },
+      { n: 22, sec: 653, cat: "bonus", src: "[00:10:53 • Bonus MCQ • Morula Cell Count • Slide 50]", opts: ["Around 16 to 32 cells (blastomeres)", "Exactly 2 cells only", "Around 1,000 cells", "Single unfertilized oocyte"], ans: "A", q: "How many cells are typically mentioned for the morula stage in the lecture?", rat: "Dr. Fekry notes the morula around 16 to 32 cells before blastocyst formation.", ratAr: "تتكوّن الموريولا (Morula) من حوالي 16 إلى 32 خلية قبل تكوين الكيسة الأريمية." },
+      { n: 23, sec: 665, cat: "genital_w1", src: "[00:11:05 • Week 1 • Blastocyst • Slide 52]", opts: ["Embryoblast forms embryo; trophoblast forms placenta", "Trophoblast forms embryo; embryoblast forms placenta", "Both form only the umbilical cord", "Neither contributes to placenta or fetus"], ans: "A", q: "In the blastocyst, what are the distinct fates of the embryoblast and trophoblast?", rat: "The inner cell mass (embryoblast) forms the embryo/fetus, while the outer trophoblast contributes to the placenta.", ratAr: "تكوّن الكتلة الخلوية الداخلية (Embryoblast) الجنين، بينما يساهم التروفوبلاست (Trophoblast) في تكوين المشيمة." },
+      { n: 24, sec: 683, cat: "genital_w1", src: "[00:11:23 • Week 2 • Bilaminar Disc • Slide 52]", opts: ["Epiblast and hypoblast", "Sclerotome and myotome", "Foregut and hindgut", "Amnion and chorion only"], ans: "A", q: "Which two layers form the bilaminar embryonic disc?", rat: "The embryoblast differentiates into the bilaminar disc composed of epiblast and hypoblast.", ratAr: "يتمايز الإمبريوبلاست إلى قرص جنيني ثنائي الطبقات يتكون من الإيبيبلاست (Epiblast) والهايبوبلاست (Hypoblast)." },
+      { n: 25, sec: 758, cat: "w2_w3", src: "[00:12:38 • Week 2 • Implantation • Slide 54]", opts: ["Syncytiotrophoblast", "Primitive streak", "Notochord", "Allantois"], ans: "A", q: "Which trophoblastic layer is directly responsible for invading the endometrium during implantation?", rat: "The syncytiotrophoblast sends finger-like projections into the endometrium to achieve implantation.", ratAr: "تُعد طبقة السنسيشوتروفوبلاست (Syncytiotrophoblast) المسؤولة عن غزو بطانة الرحم وإتمام الانغراس." },
+      { n: 26, sec: 791, cat: "w2_w3", src: "[00:13:11 • Week 2 • Implantation Steps • Slide 54]", opts: ["Hatching from zona pellucida -> adhesion -> invasion", "Invasion -> ovulation -> capacitation", "Birth -> cleavage -> gastrulation", "Neurulation -> folding -> fertilization"], ans: "A", q: "Which sequence describes the steps of blastocyst implantation?", rat: "The blastocyst hatches from the zona pellucida, adheres to the endometrium, and invades via syncytiotrophoblast.", ratAr: "تمر عملية الانغراس بفقس الكيسة الأريمية من المنطقة الشفافة، ثم الالتصاق ببطانة الرحم، ثم الغزو والانغراس." },
+      { n: 27, sec: 928, cat: "w2_w3", src: "[00:15:28 • Week 2 • Placenta Previa • Slide 56]", opts: ["Implantation in lower uterine segment with placenta preceding fetus", "Implantation inside the ovary", "Implantation on the intestinal wall", "Absence of chorionic villi"], ans: "A", q: "What characterizes placenta previa in the abnormal implantation discussion?", rat: "Placenta previa occurs when implantation is low in the uterus so the placenta precedes the fetus near the internal os, carrying risk of bleeding/abortion.", ratAr: "تحدث المشيمة المتقدمة (Placenta previa) عند انغراس المشيمة في الجزء السفلي من الرحم لتسبق الجنين قرب الفوهة الداخلية مع خطر النزيف." },
+      { n: 28, sec: 1005, cat: "w2_w3", src: "[00:16:45 • Week 2 • Placenta Previa Risk • Slide 56]", opts: ["Painless/ante-partum bleeding and risk of abortion/preterm delivery", "Absence of uterus", "Formation of primitive streak", "Polyspermy in oocyte"], ans: "A", q: "Which clinical risk is associated with placenta previa in the lecture?", rat: "Low placental implantation near the internal os can cause bleeding and threatened abortion or delivery complications.", ratAr: "انغراس المشيمة المنخفض قرب الفوهة الداخلية للرحم يعرّض للنزيف أو الإجهاض أو مشكلات الولادة." },
+      { n: 29, sec: 1038, cat: "w2_w3", src: "[00:17:18 • Week 2 • Ectopic Pregnancy • Slide 57]", opts: ["Tubal pregnancy", "Placenta previa centralis", "Normal uterine fundus implantation", "Morula cleavage"], ans: "A", q: "Which ectopic pregnancy can rupture and mimic acute appendicitis clinically?", rat: "Rupture of a tubal ectopic pregnancy is the most common ectopic type and can mimic acute appendicitis.", ratAr: "يُعد الحمل خارج الرحم في القناة (Tubal pregnancy) الأكثر شيوعاً وقد ينفجر ويشابه أعراض الزائدة الدودية الحادة." },
+      { n: 30, sec: 1079, cat: "w2_w3", src: "[00:17:59 • Week 2 • Ectopic Sites • Slide 57]", opts: ["Tubal pregnancy", "Ovarian pregnancy", "Abdominal pregnancy", "Fundal pregnancy"], ans: "A", q: "What is the most common site/type of ectopic pregnancy?", rat: "Tubal pregnancy is the most common type of ectopic pregnancy because fertilization normally occurs in the uterine tube.", ratAr: "الحمل الأنبوبي (Tubal) هو الأكثر شيوعاً بين أنواع الحمل خارج الرحم لأن الإخصاب يحدث أصلاً في قناة فالوب." },
+      { n: 31, sec: 1113, cat: "w2_w3", src: "[00:18:33 • Week 2 • Ectopic Types • Slide 57]", opts: ["Tubal, ovarian, and abdominal", "Cervical, fundal, and endometrial", "Amniotic, chorionic, and decidual", "Thoracic, cranial, and sacral"], ans: "A", q: "Which three extra-uterine / ectopic pregnancy sites are contrasted in the lecture?", rat: "The lecture contrasts tubal, ovarian, and abdominal ectopic pregnancies.", ratAr: "تمت المقارنة بين أنواع الحمل خارج الرحم وهي الأنبوبي (Tubal) والمبيضي (Ovarian) والبطني (Abdominal)." },
+      { n: 32, sec: 1192, cat: "w2_w3", src: "[00:19:52 • Week 2 • Decidua • Slide 58]", opts: ["Decidua basalis and chorion frondosum", "Decidua parietalis and amnion only", "Yolk sac and allantois only", "Notochord and neural tube"], ans: "A", q: "Which two components combine to form the fetal/maternal placental relationship in the decidua?", rat: "Decidua basalis together with chorion frondosum forms the placenta, while decidua capsularis overlies the conceptus and later degenerates.", ratAr: "يتحد الساقط القاعدي (Decidua basalis) مع الكوريون المشعري (Chorion frondosum) لتكوين المشيمة، بينما يضمر الساقط الغلافي (Decidua capsularis) لاحقاً." },
+      { n: 33, sec: 1226, cat: "w2_w3", src: "[00:20:26 • Week 2 • Decidua Parts • Slide 58]", opts: ["Decidua basalis, decidua capsularis, and decidua parietalis", "Epiblast, hypoblast, and mesoblast", "Foregut, midgut, and hindgut", "Amnion, chorion, and allantois"], ans: "A", q: "Which three parts of the decidua (gravid endometrium) are reviewed?", rat: "The decidua consists of decidua basalis, decidua capsularis, and decidua parietalis.", ratAr: "تتكوّن الديسيدوا من الساقط القاعدي (Basalis)، والساقط الغلافي (Capsularis)، والساقط الجداري (Parietalis)." },
+      { n: 34, sec: 1298, cat: "w2_w3", src: "[00:21:38 • Week 3 • Gastrulation • Slide 61]", opts: ["Formation of the three germ layers (ectoderm, mesoderm, endoderm)", "Fertilization of secondary oocyte", "Fusion of two blastocysts", "Formation of fetal hair"], ans: "A", q: "What is gastrulation in third-week embryology?", rat: "Gastrulation is the process forming the three embryonic germ layers: ectoderm, mesoderm, and endoderm.", ratAr: "الجاستروليشن (Gastrulation) هي العملية التي تتكوّن خلالها الطبقات الجرثومية الثلاث: الإكتوديرم والميزوديرم والإندوديرم." },
+      { n: 35, sec: 1389, cat: "w2_w3", src: "[00:23:09 • Week 3 • Prochordal Plate • Slide 62]", opts: ["Hypoblast (future mouth region)", "Epiblast (future anus only)", "Sclerotome (vertebral body)", "Allantoic diverticulum"], ans: "A", q: "From which layer does the prochordal plate arise, and what future opening does it mark?", rat: "The prochordal plate arises from hypoblast at the cranial end and marks the future mouth region.", ratAr: "تنشأ الصفيحة قبل الوترية (Prochordal plate) من الهايبوبلاست عند الطرف الرأسي وتمثل منطقة الفم مستقبلاً." },
+      { n: 36, sec: 1412, cat: "w2_w3", src: "[00:23:32 • Week 3 • Cloacal Membrane • Slide 62]", opts: ["Caudal end (future anal region)", "Cranial end (future mouth)", "Notochordal process", "Paraxial somites"], ans: "A", q: "At which end of the embryonic disc is the cloacal membrane / primitive streak located relative to the prochordal plate?", rat: "The prochordal plate lies cranially (future mouth) while the primitive streak/cloacal region lies caudally (future anal region).", ratAr: "تقع الصفيحة قبل الوترية عند الطرف الرأسي (الفم مستقبلاً)، بينما يقع الخط البدائي والمنطقة المذرقية عند الطرف الذنبي." },
+      { n: 37, sec: 1446, cat: "w2_w3", src: "[00:24:06 • Week 3 • Mesoderm Source • Slide 62]", opts: ["Primitive streak", "Prochordal plate", "Amniotic cavity", "Zona pellucida"], ans: "A", q: "What is the main source of embryonic mesoderm highlighted in the lecture?", rat: "The primitive streak is the main source of intraembryonic mesoderm during gastrulation (derived from epiblast).", ratAr: "يُعد الخط البدائي (Primitive streak) المصدر الرئيسي للميزوديرم الجنيني أثناء الجاستروليشن." },
+      { n: 38, sec: 1474, cat: "bonus", src: "[00:24:34 • Bonus MCQ • Somites & Vertebrae • Slide 63]", opts: ["Around 44–45 somites (sclerotome, myotome, dermatome)", "Exactly 12 somites total", "Only 3 somites in the trunk", "Somites form only the placenta"], ans: "A", q: "What approximate number of somites is mentioned in the paraxial mesoderm review?", rat: "Somites number around 44–45 and differentiate into sclerotome, myotome, and dermatome.", ratAr: "يبلغ عدد السوميتات (Somites) حوالي 44–45 وتنقسم إلى إسكليروتوم ومايوتوم وديرماتوم." },
+      { n: 39, sec: 1568, cat: "w2_w3", src: "[00:26:08 • Week 3 • Epiblast Origin • Slide 64]", opts: ["Epiblast gives rise to ectoderm, mesoderm, and endoderm", "Endoderm gives rise to all ectoderm only", "Mesoderm is non-embryonic", "Hypoblast forms the neural tube"], ans: "A", q: "Which embryonic layer is the ultimate source of the three germ layers during gastrulation?", rat: "Cells of the epiblast migrate and give rise to ectoderm, mesoderm, and endoderm.", ratAr: "تنشأ الطبقات الجرثومية الثلاث من خلايا الإيبيبلاست (Epiblast)." },
+      { n: 40, sec: 1668, cat: "w2_w3", src: "[00:27:48 • Week 3 • Notochord Fate • Slide 66]", opts: ["Nucleus pulposus of intervertebral discs", "Annulus fibrosus of intervertebral discs", "Epidermis of the skin", "Lens of the eye"], ans: "A", q: "In the vertebral column region, what does the notochord form?", rat: "The notochord forms the nucleus pulposus of the intervertebral discs, whereas the surrounding annulus fibrosus develops from sclerotome.", ratAr: "يكوّن النوتوكورد النواة اللبية (Nucleus pulposus) للأقراص بين الفقرات، بينما تتكوّن الحلقة الليفية (Annulus fibrosus) من الإسكليروتوم." },
+      { n: 41, sec: 1696, cat: "w2_w3", src: "[00:28:16 • Week 3 • Disc Components • Slide 66]", opts: ["Nucleus pulposus from notochord; annulus fibrosus from sclerotome", "Annulus fibrosus from notochord; nucleus pulposus from ectoderm", "Both from surface ectoderm", "Both from amnion"], ans: "A", q: "Which embryonic structures form the nucleus pulposus and annulus fibrosus of an intervertebral disc?", rat: "The notochord forms the nucleus pulposus, and sclerotome forms the surrounding annulus fibrosus.", ratAr: "تنشأ النواة اللبية (Nucleus pulposus) من النوتوكورد، بينما تنشأ الحلقة الليفية (Annulus fibrosus) من الإسكليروتوم." },
+      { n: 42, sec: 1778, cat: "w2_w3", src: "[00:29:38 • Week 3 • Sacrococcygeal Teratoma • Slide 67]", opts: ["Sacrococcygeal teratoma", "Tubal pregnancy", "Polyhydramnios", "Oligohydramnios"], ans: "A", q: "Persistence of the primitive streak can give rise to which tumor in the sacral/coccygeal region?", rat: "Remnants of the primitive streak that fail to regress can form a sacrococcygeal teratoma containing mixed tissues.", ratAr: "قد يؤدي بقاء بقايا الخط البدائي وعدم اختفائه إلى تكوّن ورم مسخي عجزي عصعصي (Sacrococcygeal teratoma)." },
+      { n: 43, sec: 1822, cat: "w2_w3", src: "[00:30:22 • Week 3 • Mesoderm Divisions • Slide 68]", opts: ["Paraxial, intermediate, and lateral plate mesoderm", "Ectoderm, endoderm, and trophoblast", "Amnion, chorion, and decidua", "Head fold, tail fold, and neural crest"], ans: "A", q: "Into which three main longitudinal subdivisions does mesoderm differentiate?", rat: "Mesoderm divides into paraxial mesoderm (somites: sclerotome, myotome, dermatome), intermediate mesoderm (urogenital system & adrenal cortex), and lateral plate mesoderm.", ratAr: "ينقسم الميزوديرم إلى ميزوديرم مجاور للمحور (Paraxial)، ومتوسط (Intermediate للجهاز البولي التناسلي وقشرة الكظرية)، وصفيحي جانبي (Lateral plate)." },
+      { n: 44, sec: 1966, cat: "w2_w3", src: "[00:32:46 • Week 3/4 • Organ Timing • Slide 69]", opts: ["Heart and CNS begin in week 3 and continue into week 4", "Heart and CNS do not start until month 7", "All organs finish forming in week 1", "CNS forms exclusively in week 12"], ans: "A", q: "Which timing point is emphasized for the heart and central nervous system (CNS)?", rat: "Dr. Fekry notes that the heart and CNS begin developing in the 3rd week and continue into the 4th week.", ratAr: "يبدأ تكوين القلب والجهاز العصبي المركزي (CNS) في الأسبوع الثالث ويستمر خلال الأسبوع الرابع." },
+      { n: 45, sec: 1995, cat: "w2_w3", src: "[00:33:15 • Week 3 • Neurulation Stages • Slide 70]", opts: ["Neural plate -> neural groove -> neural tube", "Neural tube -> blastocyst -> morula", "Somite -> allantois -> amnion", "Placenta -> zygote -> cleavage"], ans: "A", q: "What is the sequence of neurulation stages highlighted in the lecture?", rat: "Ectoderm forms the neural plate, invaginates into a neural groove, and closes into the neural tube.", ratAr: "تتحول الصفيحة العصبية (Neural plate) إلى أخدود عصبي (Neural groove) ثم تنغلق لتكوّن الأنبوب العصبي (Neural tube)." },
+      { n: 46, sec: 2034, cat: "w2_w3", src: "[00:33:54 • Week 3 • Neuropores • Slide 70]", opts: ["Day 25 (cranial) and Day 28 (caudal)", "Day 1 and Day 5", "Day 60 and Day 90", "Week 12 and Week 20"], ans: "A", q: "On which days do the cranial and caudal neuropores normally close?", rat: "The neural tube closes cranially around day 25 and caudally around day 28 (cranial forms brain, caudal forms spinal cord).", ratAr: "يغلق الطرف الرأسي للأنبوب العصبي غالباً في اليوم 25 والطرف الذنبي في اليوم 28." },
+      { n: 47, sec: 2042, cat: "w2_w3", src: "[00:34:02 • Week 3 • Neural Tube Fates • Slide 70]", opts: ["Cranial part forms the brain; caudal part forms the spinal cord", "Cranial part forms the spinal cord; caudal part forms the brain", "Both form peripheral nerves only", "Both form the heart"], ans: "A", q: "What do the cranial and caudal parts of the neural tube develop into?", rat: "The cranial portion of the neural tube forms the brain and the caudal portion forms the spinal cord.", ratAr: "يكوّن الجزء الرأسي للأنبوب العصبي الدماغ، ويكوّن الجزء الذنبي الحبل الشوكي." },
+      { n: 48, sec: 2080, cat: "w2_w3", src: "[00:34:40 • Week 3 • Neural Crest • Slide 71]", opts: ["Sensory/autonomic ganglia, pia/arachnoid, melanocytes, adrenal medulla, Schwann cells", "All skeletal muscles and renal tubules", "Dura mater only", "Liver hepatocytes and pancreatic islets"], ans: "A", q: "Which derivatives originate from neural crest cells?", rat: "Neural crest cells give rise to ganglia, pia and arachnoid mater, melanocytes, adrenal medulla, and Schwann cells (dura mater is mesodermal).", ratAr: "تنشأ من خلايا العرف العصبي (Neural crest) العقد العصبية والأم الحنون والعنكبوتية والخلايا الميلانينية ونخاع الكظرية وخلايا شوان." },
+      { n: 49, sec: 2189, cat: "w2_w3", src: "[00:36:29 • Week 3 • Spina Bifida • Slide 72]", opts: ["Spina bifida occulta", "Meningocele", "Myelomeningocele", "Placenta previa"], ans: "A", q: "Which neural tube defect is typically asymptomatic with no external sac/sign unless manifested clinically?", rat: "Spina bifida occulta is often hidden without external protrusion or symptoms unless manifested (such as nocturnal enuresis), whereas meningocele/myelomeningocele show a protruding sac.", ratAr: "تكون المشقوقة الشوكية الخفية (Spina bifida occulta) غالباً بلا كيس بارز أو أعراض واضحة، بينما تبرز السحايا أو الحبل الشوكي في القيلة السحائية أو النخاعية السحائية." },
+      { n: 50, sec: 2195, cat: "bonus", src: "[00:36:35 • Bonus MCQ • Spina Bifida Occulta Sign • Slide 72]", opts: ["Nocturnal enuresis (when clinically manifested)", "Immediate rupture of umbilical cord", "Polyhydramnios with 5 liters fluid", "Fusion of two separate placentas"], ans: "A", q: "Which clinical manifestation is mentioned when spina bifida occulta becomes symptomatic?", rat: "When spina bifida occulta manifests clinically, nocturnal enuresis is cited as an example.", ratAr: "عندما تصبح المشقوقة الشوكية الخفية ذات أعراض، يُذكر السلس البولي الليلي (Nocturnal enuresis) كمثال." },
+      { n: 51, sec: 2278, cat: "fetal_placenta", src: "[00:37:58 • Folding • Body Folds • Slide 74]", opts: ["Cephalocaudal (head & tail) fold and two lateral folds", "Only a single horizontal fold", "Only a dorsal neural fold", "No folding occurs in week 4"], ans: "A", q: "Which embryonic folds form during folding around the fourth week?", rat: "Rapid growth of CNS and amniotic cavity produces cephalocaudal (head and tail) folding and two lateral body folds that close the ventral abdominal wall.", ratAr: "ينتج عن نمو الجهاز العصبي المركزي والتجويف الأمنيوسي انثناء رأسي ذنبي (Cephalocaudal) وثنيتان جانبيتان تغلقان الجدار البطني." },
+      { n: 52, sec: 2317, cat: "fetal_placenta", src: "[00:38:37 • Folding • Causes of Folding • Slide 74]", opts: ["Rapid growth of CNS and expanding amniotic cavity", "Shrinkage of the embryo", "Absence of mesoderm", "Loss of uterine wall"], ans: "A", q: "Which factors drive embryonic folding in the lecture?", rat: "Growth of the CNS and expansion of the amniotic sac contribute to folding of the flat embryonic disc.", ratAr: "يساهم نمو الجهاز العصبي المركزي واتساع الكيس الأمنيوسي في انثناء الجنين." },
+      { n: 53, sec: 2345, cat: "fetal_placenta", src: "[00:39:05 • Folding • Gut & Vitelline Duct • Slide 75]", opts: ["Primordial gut (foregut, midgut, hindgut) and vitelline duct", "Amniotic cavity and chorionic villi only", "Lung alveoli and renal glomeruli", "Aortic arch and vena cava"], ans: "A", q: "What is the main result of embryonic folding on the yolk sac?", rat: "Folding incorporates part of the yolk sac inside as the primordial gut (foregut, midgut, hindgut) connected to the remaining yolk sac via the vitelline duct.", ratAr: "يقسّم الانثناء كيس المح فيدخل جزء منه ليكوّن المعي البدائي (أمامي وأوسط وخلفي) وتتصل ببقيته عبر القناة المحية (Vitelline duct)." },
+      { n: 54, sec: 2406, cat: "fetal_placenta", src: "[00:40:06 • Folding • Omphalocele • Slide 75]", opts: ["Omphalocele", "Normal cranial neuropore closure", "Normal third-trimester growth", "Complete regression of yolk sac"], ans: "A", q: "Persistence/herniation involving the vitelline duct/umbilical ring can present as which anomaly?", rat: "Failure of normal closure/regression around the umbilicus/vitelline duct can result in omphalocele or Meckel's diverticulum/fistula/sinus/cyst.", ratAr: "عدم انغلاق أو ضمور المسار المحي/السري قد يؤدي إلى القيلة السرية (Omphalocele) أو شذوذات القناة المحية." },
+      { n: 55, sec: 2425, cat: "fetal_placenta", src: "[00:40:25 • Folding • Gut Divisions • Slide 75]", opts: ["Foregut, midgut, and hindgut", "Duodenum, jejunum, and ileum only", "Trachea, bronchi, and alveoli only", "Kidney, ureter, and bladder only"], ans: "A", q: "Which three divisions of the primordial gut result from embryonic folding and yolk sac division?", rat: "The incorporated part of the yolk sac forms the foregut, midgut, and hindgut.", ratAr: "ينقسم المعي البدائي الناتج عن الانثناء إلى معي أمامي (Foregut)، ومعي أوسط (Midgut)، ومعي خلفي (Hindgut)." },
+      { n: 56, sec: 2515, cat: "fetal_placenta", src: "[00:41:55 • Fetal Period • Crown-Rump Length • Slide 77]", opts: ["About 3 cm at week 8 and about 6 cm at week 12", "About 50 cm at week 8", "About 1 cm at week 12", "About 36 cm at week 8"], ans: "A", q: "What approximate crown-rump (CR) length is noted at the end of week 8 and week 12 (end of first trimester)?", rat: "Crown-rump length is about 3 cm at the 8th week and reaches about 6 cm by the 12th week (end of the first trimester).", ratAr: "يبلغ طول التاج إلى المقعدة (CR length) حوالي 3 سم في الأسبوع الثامن وحوالي 6 سم في الأسبوع الثاني عشر (نهاية الثلث الأول)." },
+      { n: 57, sec: 2630, cat: "fetal_placenta", src: "[00:43:50 • Fetal Period • Head-to-Body Ratio • Slide 78]", opts: ["Head becomes relatively smaller compared to body length from fetal period to birth", "Head equals full body length at birth", "Body length shrinks after month 5", "Head disappears before birth"], ans: "A", q: "How does the relative size of the head compared with the body change during the fetal period toward birth?", rat: "During fetal growth, the body grows faster than the head so the head is proportionally a smaller fraction of total body length at birth than in early fetal life.", ratAr: "تزداد نسبة طول الجسم مقارنة بالرأس أثناء الفترة الجنينية فيصغر الحجم النسبي للرأس مقارنة بالطول الكلي عند الولادة." },
+      { n: 58, sec: 2714, cat: "fetal_placenta", src: "[00:45:14 • Fetal Period • Birth Weight • Slide 79]", opts: ["Around 3 to 3.5 kg at birth", "Around 500 g at birth", "Around 10 kg at birth", "Around 100 g at birth"], ans: "A", q: "What approximate birth weight is mentioned at full term in the lecture?", rat: "At term, fetal weight is around 3 to 3.5 kg (after weighing around 500 g around the 5th month).", ratAr: "يبلغ وزن الجنين عند الولادة حوالي 3 إلى 3.5 كجم (بعد أن يكون حوالي 500 جم في الشهر الخامس)." },
+      { n: 59, sec: 2738, cat: "fetal_placenta", src: "[00:45:38 • Fetal Period • Quickening • Slide 79]", opts: ["4th month in multipara; around 5th month in primigravida/nullipara", "1st month in both", "9th month only in multipara", "Not felt before delivery"], ans: "A", q: "When is fetal movement (quickening) typically perceived by a multipara versus a nullipara/first pregnancy?", rat: "Quickening is felt around the 4th month in multiparous women and around the 5th month in women pregnant for the first time.", ratAr: "تشعر الأم متعددة الولادات بحركة الجنين (Quickening) في الشهر الرابع تقريباً، بينما تشعر بها البكر غالباً في الشهر الخامس." },
+      { n: 60, sec: 2841, cat: "fetal_placenta", src: "[00:47:21 • Fetal Membranes • Six Components • Slide 80]", opts: ["Amnion, yolk sac, allantois, chorion, umbilical cord, and placenta", "Heart, liver, stomach, spleen, lung, and kidney", "Femur, tibia, fibula, radius, ulna, and humerus", "Pia, arachnoid, dura, falx, tentorium, and pons"], ans: "A", q: "Which six structures are listed together under fetal membranes/adnexa in the lecture?", rat: "The six topics reviewed in the fetal membranes section are amnion, yolk sac, allantois, chorion, umbilical cord, and placenta.", ratAr: "تشمل المحاور الستة في الأغشية الجنينية: الأمنيون، وكيس المح، والألانتويس، والكوريون، والحبل السري، والمشيمة." },
+      { n: 61, sec: 2884, cat: "fetal_placenta", src: "[00:48:04 • Fetal Membranes • Amniotic Fluid • Slide 81]", opts: ["About 1.5 to 2 liters", "Less than 0.2 liters", "About 10 to 15 liters", "Exactly 50 milliliters"], ans: "A", q: "What is the normal volume of amniotic fluid at term mentioned in the lecture?", rat: "Normal amniotic fluid volume is about 1.5 to 2 liters; less than 0.5 L is oligohydramnios and more than 2 L is polyhydramnios.", ratAr: "تبلغ الكمية الطبيعية للسائل الأمنيوسي حوالي 1.5 إلى 2 لتر؛ وأقل من 0.5 لتر يُعد قلة السائل الأمنيوسي وأكثر من 2 لتر زيادته." },
+      { n: 62, sec: 2904, cat: "fetal_placenta", src: "[00:48:24 • Fetal Membranes • Oligohydramnios • Slide 81]", opts: ["Less than 0.5 liter; check placental insufficiency or fetal renal anomalies", "More than 5 liters; check maternal diabetes only", "Exactly 2 liters; normal finding", "Over 10 liters; normal finding"], ans: "A", q: "What defines oligohydramnios and which causes are noted in the lecture?", rat: "Amniotic fluid below 0.5 L is oligohydramnios and prompts checking placental insufficiency and fetal kidneys/urinary tract.", ratAr: "يُعد نقص السائل الأمنيوسي أقل من 0.5 لتر، ويستدعي فحص كفاءة المشيمة والكليتين لدى الجنين." },
+      { n: 63, sec: 2924, cat: "fetal_placenta", src: "[00:48:44 • Fetal Membranes • Polyhydramnios • Slide 81]", opts: ["Maternal diabetes or fetal esophageal/intestinal atresia", "Fetal bilateral renal agenesis alone", "Short umbilical cord only", "Absence of decidua basalis"], ans: "A", q: "Excessive amniotic fluid (polyhydramnios) is associated with which maternal or fetal conditions in the lecture?", rat: "Polyhydramnios (>2 L) is often linked with maternal diabetes or fetal upper GI obstruction such as esophageal or intestinal atresia preventing swallowing/absorption.", ratAr: "ترتبط زيادة السائل الأمنيوسي غالباً بسكري الأم أو انسداد المريء أو الأمعاء لدى الجنين." },
+      { n: 64, sec: 3022, cat: "fetal_placenta", src: "[00:50:22 • Yolk Sac • Hindgut Derivatives • Slide 83]", opts: ["Cloaca, urinary bladder, and part of rectum/anal canal", "Brain hemispheres and cerebellum", "Femur and tibia", "Thyroid gland only"], ans: "A", q: "Which structures are associated with the hindgut/tail-fold region in the lecture?", rat: "The caudal/hindgut region relates to the cloaca, urinary bladder, and part of the rectum and anal canal.", ratAr: "يرتبط الجزء الذنبي/المعي الخلفي بتكوين المذرق (Cloaca) والمثانة البولية وجزء من المستقيم والقناة الشرجية." },
+      { n: 65, sec: 3079, cat: "fetal_placenta", src: "[00:51:19 • Yolk Sac • Vitelline Duct Anomalies • Slide 83]", opts: ["Vitelline fistula (complete patent duct)", "Meckel's diverticulum (proximal remnant)", "Vitelline cyst (middle patent segment)", "Fetal renal agenesis"], ans: "A", q: "Which vitelline duct anomaly represents persistence of the entire duct connecting gut to umbilicus?", rat: "A complete patent vitelline duct forms a vitelline fistula, whereas proximal persistence forms Meckel's diverticulum, distal forms a sinus, and middle forms a cyst.", ratAr: "بقاء القناة المحية كاملةً يشكّل ناسوراً محياً (Vitelline fistula)، بينما يشكّل بقاؤها القريب رتج ميكل (Meckel's diverticulum) وفي المنتصف كيساً (Cyst)." },
+      { n: 66, sec: 3089, cat: "bonus", src: "[00:51:29 • Bonus MCQ • Vitelline Sinus & Cyst • Slide 83]", opts: ["Sinus: blind outer/distal remnant; Cyst: closed at both ends with middle patent segment", "Sinus: open at both ends as a tube; Cyst: absent lumen", "Both are normal umbilical arteries", "Both occur in the brain"], ans: "A", q: "How do a vitelline sinus and a vitelline cyst differ along the vitelline duct?", rat: "A sinus is a blind-ended remnant/tract, whereas a cyst is enclosed/closed at both ends with a persistent middle segment.", ratAr: "الناسور/الجيب المحي (Sinus) مسار/بقايا ذات نهاية مسدودة، بينما الكيس المحي (Cyst) مغلق من الطرفين مع بقاء جزء في المنتصف." },
+      { n: 67, sec: 3172, cat: "fetal_placenta", src: "[00:52:52 • Chorion • Chorionic Villi Stages • Slide 85]", opts: ["Primary villi -> secondary villi (with mesoderm) -> tertiary villi (with blood vessels)", "Tertiary villi -> primary villi -> no villi", "Villi form only after birth", "Secondary villi lack mesoderm"], ans: "A", q: "How do primary, secondary, and tertiary chorionic villi progress structurally?", rat: "Villi progress from primary to secondary (incorporating mesoderm) and tertiary (developing fetal blood vessels).", ratAr: "تتدرج الزغابات المشيمية من أولية إلى ثانوية (بوجود الميزوديرم) ثم ثالثية (بظهور الأوعية الدموية)." },
+      { n: 68, sec: 3206, cat: "fetal_placenta", src: "[00:53:26 • Chorion • Chorion Frondosum vs Laeve • Slide 85]", opts: ["Chorion frondosum has villi; chorion laeve becomes smooth without villi", "Chorion laeve forms the villous placenta; chorion frondosum is bald", "Both remain completely smooth throughout pregnancy", "Neither is part of the chorion"], ans: "A", q: "How do chorion frondosum and chorion laeve differ?", rat: "Chorion frondosum retains bushy villi associated with the placenta, whereas chorion laeve is the smooth villus-free portion of the chorion.", ratAr: "يحتفظ الكوريون المشعري (Chorion frondosum) بالزغابات المشيمية، بينما يصبح الكوريون الأملس (Chorion laeve) خالياً من الزغابات." },
+      { n: 69, sec: 3241, cat: "fetal_placenta", src: "[00:54:01 • Chorion • Stem vs Terminal Villi • Slide 85]", opts: ["Stem villi form the main trunk/axis; terminal villi branch for exchange", "Terminal villi are absent in the placenta", "Stem villi only exist in the umbilical cord", "Both are non-vascular"], ans: "A", q: "What is the functional/structural distinction between stem villi and terminal villi?", rat: "Stem villi form the main supporting branches while terminal villi provide terminal exchange surfaces.", ratAr: "تمثّل الزغابات الجذعية (Stem villi) المحاور الداعمة الرئيسية، بينما تمثّل الزغابات النهائية (Terminal villi) الفروع الطرفية للتبادل." },
+      { n: 70, sec: 3284, cat: "fetal_placenta", src: "[00:54:44 • Umbilical Cord • Length • Slide 86]", opts: ["About 50 cm", "About 10 cm", "About 4 cm", "About 150 cm"], ans: "A", q: "What is the approximate length of the umbilical cord at term?", rat: "The umbilical cord measures about 50 cm in length; an abnormally long or short cord or abnormal attachment can cause complications.", ratAr: "يبلغ طول الحبل السري عند الولادة حوالي 50 سم." },
+      { n: 71, sec: 3300, cat: "fetal_placenta", src: "[00:55:00 • Umbilical Cord • Structure • Slide 86]", opts: ["Amniotic covering, connective tissue (Wharton's jelly), and umbilical vessels", "Single bone shaft and marrow", "Stratified squamous keratinized skin only", "Bronchial cartilage rings"], ans: "A", q: "Which main structural components form the umbilical cord?", rat: "The umbilical cord consists of an outer amniotic covering, mucoid connective tissue (Wharton's jelly), and umbilical vessels.", ratAr: "يتكوّن الحبل السري من غلاف أمنيوني ونسيج ضام مخاطي (هلام وارتون) والأوعية السرية." },
+      { n: 72, sec: 3340, cat: "bonus", src: "[00:55:40 • Bonus MCQ • Umbilical Cord Length Anomalies • Slide 86]", opts: ["Very long cord (risk of nuchal/fetal entanglement) or very short cord", "Cord is always 5 cm in every fetus", "Cord has no blood vessels", "Cord forms the maternal decidua"], ans: "A", q: "Which cord length extremes are highlighted among umbilical cord anomalies?", rat: "The lecture notes very long and very short umbilical cords among cord anomalies.", ratAr: "من شذوذات الحبل السري زيادة طوله بشكل مفرط أو قصره الشديد." },
+      { n: 73, sec: 3500, cat: "fetal_placenta", src: "[00:58:20 • Placenta • Dimensions • Slide 89]", opts: ["Discoid shape, about 20 cm diameter, ~3 cm thickness, ~500 g weight", "Cylindrical shape, 100 cm diameter, 10 kg weight", "Square shape, 2 cm diameter, 50 g weight", "Irregular sheet, 5 cm diameter, 2 kg weight"], ans: "A", q: "Which approximate dimensions and weight are given for the term placenta?", rat: "The term placenta is discoid, about 20 cm in diameter, about 3 cm thick, and weighs about 500 g (half a kilogram).", ratAr: "تكون المشيمة قرصية الشكل، بقطر حوالي 20 سم وسمك حوالي 3 سم ووزن حوالي نصف كيلوجرام (500 جم)." },
+      { n: 74, sec: 3541, cat: "fetal_placenta", src: "[00:59:01 • Placenta • Cotyledons Cause • Slide 89]", opts: ["Divisions/lobules formed by chorionic villi and placental septa", "Individual teeth inside the uterus", "Separate kidneys inside the placenta", "Ciliary beats"], ans: "A", q: "What accounts for the lobulated maternal surface (cotyledons) of the placenta?", rat: "Cotyledons on the maternal surface reflect lobulation formed by villous subdivisions and septa.", ratAr: "تنشأ الفصوص المشيمية (Cotyledons) على السطح الأمومي نتيجة تقسيم الزغابات وحواجز المشيمة." },
+      { n: 75, sec: 3566, cat: "fetal_placenta", src: "[00:59:26 • Twins • Conjoined Twins Cause • Slide 93]", opts: ["Incomplete division of the embryonic disc", "Fertilization of two separate oocytes", "Absence of the amniotic sac", "Premature rupture of membranes"], ans: "A", q: "According to the lecture, what is the primary mechanism behind conjoined monozygotic twins?", rat: "Conjoined twins result from incomplete splitting of the embryonic disc (around days 8–12), commonly joined at the thorax (thoracopagus).", ratAr: "تحدث التوائم الملتصقة غالباً نتيجة انقسام غير كامل للقرص الجنيني (حوالي اليوم 8–12)، وأشهر أنواعها الالتصاق الصدري (Thoracopagus)." },
+      { n: 76, sec: 3605, cat: "fetal_placenta", src: "[01:00:05 • Placenta • Three Plates • Slide 90]", opts: ["Chorionic plate, basal/decidual plate, and villous/intervillous zone", "Parietal plate, frontal plate, and temporal plate", "Inner plate, outer plate, and middle plate of skull", "Superior, middle, and inferior nasal conchae"], ans: "A", q: "Which three structural plates/zones of the placenta are highlighted in the lecture?", rat: "The placenta is discussed in terms of its chorionic plate, basal/decidual plate, and villous/intervillous region.", ratAr: "تُدرس طبقات المشيمة عبر الصفيحة الكوريونية (Chorionic plate)، والصفيحة القاعدية/الساقطية (Basal/Decidual plate)، والمنطقة الزغبية." },
+      { n: 77, sec: 3630, cat: "bonus", src: "[01:00:30 • Bonus MCQ • Decidual & Villous Plates • Slide 90]", opts: ["Chorionic plate, basal plate (decidua basalis + trophoblast), and chorionic villi", "Only amniotic membrane", "Only renal cortex", "Only epiblast without mesoderm"], ans: "A", q: "Which structures form the three main layers/plates of the placenta in the review?", rat: "The placenta review highlights the chorionic plate, basal/decidual plate, and intervening chorionic villi.", ratAr: "تضم الطبقات الأساسية للمشيمة الصفيحة الكوريونية والصفيحة القاعدية/الديسيدوالية والزغابات المشيمية." },
+      { n: 78, sec: 3681, cat: "fetal_placenta", src: "[01:01:21 • Placenta • Placental Barrier • Slide 90]", opts: ["4 layers before 4th month; thins to syncytiotrophoblast & capillary endothelium after 4th month", "Single layer from day 1 with no change", "6 thick layers throughout all 9 months", "Absent before the 6th month"], ans: "A", q: "How does the placental barrier change before versus after the fourth month of pregnancy?", rat: "Before the 4th month, the barrier has 4 layers (syncytiotrophoblast, cytotrophoblast, mesoderm, fetal capillary endothelium); after the 4th month it thins to facilitate exchange as the fetus grows.", ratAr: "قبل الشهر الرابع يتكون الحاجز المشيمي من 4 طبقات ثم يرق بعد الشهر الرابع لتسهيل تبادل المواد مع نمو الجنين." },
+      { n: 79, sec: 3695, cat: "fetal_placenta", src: "[01:01:35 • Placenta • Late Placental Barrier • Slide 90]", opts: ["Thins after the 4th month as cytotrophoblast thins/disappears so exchange increases", "Becomes thicker with bone after month 4", "Stops all nutrient transport after month 4", "Forms only in the 9th month"], ans: "A", q: "Why does the placental barrier become thinner after the fourth month?", rat: "After the 4th month, the barrier thins (mainly syncytiotrophoblast and capillary endothelium) to meet the growing fetus's higher nutritional demands.", ratAr: "يرق الحاجز المشيمي بعد الشهر الرابع ليسمح بمرور أسهل للمواد الغذائية مع ازدياد احتياجات الجنين." },
+      { n: 80, sec: 3720, cat: "fetal_placenta", src: "[01:02:00 • Placenta • Hormones & Pigmentation • Slide 91]", opts: ["hCG (pregnancy test) and factor increasing areola/nipple pigmentation", "Insulin and glucagon only", "Thyroxine and calcitonin only", "Renin and erythropoietin only"], ans: "A", q: "Which placental hormone/factor is noted for positive pregnancy tests and darkening of the areola and nipple?", rat: "hCG underlies positive pregnancy tests, and increased melanocyte/pigment dispersion during pregnancy darkens the areola and nipple.", ratAr: "يُعد هرمون hCG أساس اختبار الحمل الإيجابي، وتزداد صبغة الهالة والحلمة أثناء الحمل نتيجة زيادة نشاط/انتشار الميلانين." },
+      { n: 81, sec: 3822, cat: "fetal_placenta", src: "[01:03:42 • Placenta • Placenta Previa Types • Slide 92]", opts: ["Lateral/low-lying, marginal, and central (complete) placenta previa", "Only one single type exists", "Previa means implantation in the ovary", "Previa means absence of decidua"], ans: "A", q: "Which classifications of placenta previa are reviewed in relation to the internal os?", rat: "Placenta previa types include lateral/low-lying, marginal (reaching margin of internal os), and central/complete (covering internal os).", ratAr: "تشمل أنواع المشيمة المتقدمة بالنسبة للفوهة الداخلية للرحم النوع الجانبي/المنخفض، والهامشي (Marginal)، والمركزي/الكامل (Central)." },
+      { n: 82, sec: 3885, cat: "fetal_placenta", src: "[01:04:45 • Placenta • Accreta, Increta, Percreta • Slide 92]", opts: ["Accreta: endometrium/deep attachment; Increta: invades myometrium; Percreta: penetrates through myometrium to surrounding organs", "Percreta stays superficial in endometrium only", "Accreta invades surrounding pelvic organs", "All three are normal physiological separations"], ans: "A", q: "How do placenta accreta, placenta increta, and placenta percreta differ in depth of invasion?", rat: "In placenta accreta the villi attach abnormally to/into endometrium/myometrial surface, in increta they invade the myometrium, and in percreta they penetrate through the full thickness of the myometrium to adjacent structures.", ratAr: "في المشيمة الملتصقة (Accreta) يكون الالتصاق عميقاً ببطانة الرحم/المايوميتريوم، وفي المنغرسة (Increta) تخترق عضلة الرحم، وفي المخترقة (Percreta) تنفذ عبر جدار الرحم إلى الأعضاء المجاورة." },
+      { n: 83, sec: 3933, cat: "fetal_placenta", src: "[01:05:33 • Placenta • Cord Insertion & Shapes • Slide 92]", opts: ["Eccentric, marginal, or velamentous cord insertion; bilobed/succenturiate/zonary/membranaceous placenta", "Only central insertion in all pregnancies", "Absence of umbilical vessels", "Single-lobe placenta only"], ans: "A", q: "Which umbilical cord insertion and placental shape variations are reviewed in the lecture?", rat: "The lecture notes eccentric, marginal, and velamentous cord insertions, and placental variants including succenturiate lobe, bilobed, zonary, and membranaceous placenta.", ratAr: "تتضمن الاختلافات انغراس الحبل السري اللامركزي أو الهامشي أو الغشائي، وأشكال المشيمة مثل الفص الإضافي أو ثنائية الفصوص أو الحلقية أو الغشائية." },
+      { n: 84, sec: 3945, cat: "fetal_placenta", src: "[01:05:45 • Placenta • Zonary & Membranaceous • Slide 92]", opts: ["Zonary (ring/belt-like) and membranaceous (thin/membranous)", "Zonary is a single tiny dot", "Membranaceous is calcified bone", "Neither is a placental shape variant"], ans: "A", q: "How are zonary and membranaceous placenta variants described in the lecture?", rat: "A zonary placenta has a ring/belt-like configuration, whereas a membranaceous placenta is thin and membranous.", ratAr: "تكون المشيمة الحلقية (Zonary) بشكل حلقة أو حزام، بينما تكون المشيمة الغشائية (Membranaceous) رقيقة وغشائية." },
+      { n: 85, sec: 4000, cat: "fetal_placenta", src: "[01:06:40 • Twins • Monozygotic vs Dizygotic • Slide 93]", opts: ["Dizygotic is more common (~70%); monozygotic (~30%) arises from one fertilized oocyte", "Monozygotic is 95% and arises from two oocytes", "Dizygotic twins always share one placenta and one amnion", "Monozygotic twins never share a chorion"], ans: "A", q: "How do dizygotic and monozygotic twins compare in frequency and origin?", rat: "Dizygotic twins are more common (~70%, two oocytes fertilized by two sperms), whereas monozygotic twins (~30%) come from one zygote and vary in amnion/chorion sharing by stage of splitting.", ratAr: "التوائم ثنائية الزيجوت (Dizygotic) أكثر شيوعاً (~70%) وتنتج من بويضتين وحيوانين منويين، بينما التوائم أحادية الزيجوت (~30%) تنتج من زيجوت واحد وتختلف في مشاركة الكوريون والأمنيون حسب توقيت الانقسام." },
+      { n: 86, sec: 4033, cat: "fetal_placenta", src: "[01:06:33 • Twins • Dizygotic Proportion • Slide 93]", opts: ["About 70% dizygotic and about 30% monozygotic", "About 30% dizygotic and about 70% monozygotic", "99% monozygotic", "50% quadruplets"], ans: "A", q: "What approximate percentage distribution is mentioned for dizygotic versus monozygotic twins?", rat: "Dizygotic twins account for roughly 70% of twins and monozygotic twins roughly 30%.", ratAr: "تشكّل التوائم ثنائية الزيجوت حوالي 70% والتوائم أحادية الزيجوت حوالي 30%." },
+      { n: 87, sec: 4071, cat: "fetal_placenta", src: "[01:07:11 • Twins • Inner Cell Mass Splitting • Slide 93]", opts: ["Separate amnions, shared chorion (and often shared placenta)", "Separate chorions and separate placentas always", "No amnion for either twin", "Two separate zygotes"], ans: "A", q: "When monozygotic twins split at the inner cell mass (embryoblast) stage, what is their typical membrane arrangement?", rat: "Splitting of the inner cell mass produces two embryos each in its own amnion, usually sharing a single chorion and often a single placenta.", ratAr: "انقسام الكتلة الخلوية الداخلية ينتج جنينين لكل منهما كيس أمنيوني خاص مع مشاركة الكوريون وغالباً المشيمة." },
+      { n: 88, sec: 4090, cat: "fetal_placenta", src: "[01:08:10 • Twins • Amnion & Adhesion • Slide 93]", opts: ["Separate amnions prevent fetal adhesion; a single shared amnion carries adhesion risk", "Amnion promotes fusion between twins", "Two amnions always cause conjoined twins", "Amnion plays no role in separation"], ans: "A", q: "What role does the amniotic sac play in monozygotic twins with respect to fetal adhesion?", rat: "When each twin has its own amniotic cavity, the amnions separate them and prevent adhesion, whereas a single shared amnion permits contact/adhesion.", ratAr: "وجود كيس أمنيوني مستقل لكل توأم يمنع التصاق أعضائهما، بينما وجود كيس أمنيوني واحد مشترك قد يسمح بالتصاق الأجزاء." },
+      { n: 89, sec: 4132, cat: "fetal_placenta", src: "[01:08:52 • Twins • Bilaminar Disc Splitting • Slide 93]", opts: ["Single shared amnion, single chorion, and single placenta", "Three separate placentas", "No placenta at all", "Dizygotic non-identical siblings"], ans: "A", q: "What membrane arrangement results from splitting of the bilaminar embryonic disc (days 8–12)?", rat: "Splitting of the bilaminar disc results in monozygotic twins sharing a single amnion, single chorion, and single placenta, with risk of conjoined twins.", ratAr: "ينتج عن انقسام القرص الجنيني ثنائي الطبقات توأمان يشتركان في كيس أمنيوني واحد وكوريون واحد ومشيمة واحدة، مع احتمال الالتصاق." },
+      { n: 90, sec: 4181, cat: "fetal_placenta", src: "[01:09:41 • Twins • Thoracopagus • Slide 93]", opts: ["Thoracopagus (joined at the thorax)", "Craniopagus only", "Pygopagus only", "Omphalopagus only"], ans: "A", q: "Which type of conjoined twins is highlighted as the most common site of union?", rat: "Thoracopagus (union at the thorax) is highlighted as the most common form of conjoined twins.", ratAr: "يُعد الالتصاق الصدري (Thoracopagus) أكثر أشكال التوائم الملتصقة شيوعاً." },
+      { n: 91, sec: 4210, cat: "fetal_placenta", src: "[01:10:10 • Twins • Superfetation vs Superfecundation • Slide 94]", opts: ["Superfetation: two conceptions in different menstrual cycles; Superfecundation: two in the same cycle", "Superfecundation: two different cycles; Superfetation: same cycle", "Both always produce identical monozygotic twins", "Neither involves separate ovulations"], ans: "A", q: "What is the essential difference between superfetation and superfecundation?", rat: "Superfetation occurs when a second conception takes place in a subsequent cycle during an existing pregnancy, whereas superfecundation occurs within the same cycle.", ratAr: "السوبرفيتيشن (Superfetation) حدوث إخصاب ثانٍ في دورة طمثية لاحقة أثناء الحمل، بينما السوبرفيكونديشن (Superfecundation) يحدث في الدورة نفسها." }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Randomize A/B/C/D answer positions deterministically per question so keys vary across A, B, C, and D
+    function randomizeOptionKeys(list) {
+      return list.map((item, i) => {
+        const currentCorrectIdx = LETTERS.indexOf(item.ans);
+        const correctText = item.opts[currentCorrectIdx];
+        const distractors = item.opts.filter((_, idx) => idx !== currentCorrectIdx);
+        // Rotate target slot across A, B, C, D in a mixed pseudo-random sequence
+        const targetIdx = (i * 3 + (i % 2 ? 1 : 2)) % 4;
+        const newOpts = [];
+        let dIdx = 0;
+        for (let slot = 0; slot < 4; slot++) {
+          if (slot === targetIdx) {
+            newOpts.push(correctText);
+          } else {
+            newOpts.push(distractors[dIdx++]);
+          }
+        }
+        return {
+          ...item,
+          n: i + 1,
+          opts: newOpts,
+          ans: LETTERS[targetIdx]
+        };
+      });
+    }
+
+    const VIDEO_MCQS = randomizeOptionKeys(
+      RAW_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n)
+    );
+
+    const VIDEO_ESSAYS = [
+      { n: 1, sec: 12, cat: "essay", src: "[00:00:12 • Essay • Male Genital System • Slides 40–41]", q: "Summarize the key exam points on the testis, epididymis, vas deferens, ejaculatory duct, and seminal fluid.", ansHtml: `<ul>
+        <li><strong>Testis &amp; Epididymis:</strong> Testis produces sperms and secretes testosterone; epididymis is responsible for sperm storage and maturation.</li>
+        <li><strong>Vas Deferens &amp; Ejaculatory Duct:</strong> Vas deferens measures about 45 cm and joins the seminal vesicle duct to form the ejaculatory duct; seminal vesicle (~70%) and prostate (~30%) contribute to seminal fluid.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تنتج الخصية الحيوانات المنوية والتستوستيرون، ويخزّن البربخ الحيوانات المنوية وينضجها، ويبلغ طول القناة المنوية ~45 سم وتتحد مع قناة الحويصلة المنوية لتكوين القناة القاذفة، مع مساهمة الحويصلة المنوية والبروستاتا في السائل المنوي.</div>` },
+      { n: 2, sec: 119, cat: "essay", src: "[00:01:59 • Essay • Female Genital Tract • Slides 44–45]", q: "Summarize the key exam points on the ovary, uterine tube, and uterus.", ansHtml: `<ul>
+        <li><strong>Ovary &amp; Uterine Tube:</strong> Ovary produces ova and secretes estrogen and progesterone; uterine tube is about 10 cm long, has the ampulla as its widest part and usual site of fertilization, and functions in fertilization.</li>
+        <li><strong>Uterus:</strong> Consists of fundus, body, and cervix; implantation normally takes place in the body of the uterus.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> ينتج المبيض البويضات والإستروجين والبروجستيرون، ويبلغ طول قناة فالوب ~10 سم وتُعد الأمبولا أوسع أجزائها ومكان الإخصاب، ويحدث الانغراس الطبيعي في جسم الرحم.</div>` },
+      { n: 3, sec: 233, cat: "essay", src: "[00:03:53 • Essay • Fertilization, Capacitation & Acrosome • Slides 47–48]", q: "Explain the site of fertilization, capacitation, acrosomal reaction, and zona reaction.", ansHtml: `<ul>
+        <li><strong>Site &amp; Capacitation:</strong> Fertilization occurs in the ampulla of the uterine tube; capacitation removes glycoprotein/inhibitory factors from the sperm head to prepare for the acrosomal reaction.</li>
+        <li><strong>Acrosomal &amp; Zona Reactions:</strong> Acrosomal reaction releases three enzymes to penetrate oocyte coverings; zona reaction alters/thickens the zona pellucida to block polyspermy and prevent triploidy (69 chromosomes).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يحدث الإخصاب في أمبولا قناة فالوب، وتهيئ الكاباسيتيشن رأس الحيوان المنوي، ويطلق تفاعل الأكروسوم الإنزيمات الثلاثة، بينما يمنع تفاعل المنطقة دخول حيوانات منوية إضافية وتجنّب الترايبلويد (69 كروموسوم).</div>` },
+      { n: 4, sec: 551, cat: "essay", src: "[00:09:11 • Essay • Abnormal Fertilization & Blastocyst • Slides 50–52]", q: "Contrast superfecundation, superfetation, parthenogenesis, and triploidy, and state the fates of embryoblast vs. trophoblast.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Term / Concept</th><th>Key Meaning &amp; Exam Point</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Superfecundation vs. Superfetation</strong></td><td>Superfecundation: fertilization of two oocytes in the same cycle; Superfetation: conception in a subsequent cycle during an existing pregnancy.</td></tr>
+          <tr><td><strong>Parthenogenesis &amp; Triploidy</strong></td><td>Parthenogenesis: development without sperm fertilization; Triploidy: 69 chromosomes (23 x 3) due to failed block to polyspermy.</td></tr>
+          <tr><td><strong>Blastocyst Components</strong></td><td>Embryoblast forms the embryo/fetus; trophoblast contributes to the placenta.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يفرّق الجدول بين إخصاب بويضتين في نفس الدورة (Superfecundation) أو في دورتين مختلفتين (Superfetation)، والتطور بلا إخصاب (Parthenogenesis)، والترايبلويد (69 كروموسوم)، ومصير الإمبريوبلاست (الجنين) والتروفوبلاست (المشيمة).</div>` },
+      { n: 5, sec: 758, cat: "essay", src: "[00:12:38 • Essay • Implantation & Abnormal Sites • Slides 54–57]", q: "Describe implantation, placenta previa, and ectopic pregnancy (including tubal vs. ovarian vs. abdominal).", ansHtml: `<ul>
+        <li><strong>Implantation &amp; Placenta Previa:</strong> Syncytiotrophoblast mediates endometrial invasion after hatching and adhesion; placenta previa occurs with low uterine implantation near the internal os, risking bleeding/abortion.</li>
+        <li><strong>Ectopic Pregnancy:</strong> Most commonly tubal (which can rupture and mimic acute appendicitis), alongside ovarian and abdominal sites.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يغزو السنسيشوتروفوبلاست بطانة الرحم أثناء الانغراس، وتحدث المشيمة المتقدمة قرب الفوهة الداخلية مع خطر النزيف، ويُعد الحمل الأنبوبي الأكثر شيوعاً بين أنواع الحمل خارج الرحم وقد يشابه التهاب الزائدة الدودية.</div>` },
+      { n: 6, sec: 1192, cat: "essay", src: "[00:19:52 • Essay • Decidua & Bilaminar Disc • Slides 58–59]", q: "Summarize the parts of the decidua (basalis, capsularis, parietalis) and their relation to the placenta.", ansHtml: `<ul>
+        <li><strong>Decidua Basalis &amp; Capsularis:</strong> Decidua basalis joins chorion frondosum to form the placenta; decidua capsularis covers the conceptus and degenerates as pregnancy advances.</li>
+        <li><strong>Clinical Link:</strong> Abnormal invasion into/through uterine layers leads to placenta accreta, increta, or percreta.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يشارك الساقط القاعدي مع الكوريون المشعري في تكوين المشيمة، ويضمر الساقط الغلافي لاحقاً، بينما يرتبط الغزو العميق أو المخترق لعضلة الرحم بحالات المشيمة الملتصقة أو المنغرسة أو المخترقة.</div>` },
+      { n: 7, sec: 1298, cat: "essay", src: "[00:21:38 • Essay • Gastrulation & Germ Layers • Slides 61–64]", q: "Summarize gastrulation, the prochordal plate, the primitive streak, and the three mesodermal subdivisions.", ansHtml: `<ul>
+        <li><strong>Gastrulation &amp; Streak:</strong> Forms ectoderm, mesoderm, and endoderm from the epiblast; prochordal plate (hypoblast) marks the future mouth; primitive streak is the main source of intraembryonic mesoderm (persistence can cause sacrococcygeal teratoma).</li>
+        <li><strong>Mesoderm Subdivisions:</strong> Paraxial (somites: sclerotome, myotome, dermatome), intermediate (urogenital system &amp; adrenal cortex), and lateral plate mesoderm.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تتكون الطبقات الجرثومية الثلاث من الإيبيبلاست عبر الجاستروليشن؛ ويمثل الخط البدائي المصدر الرئيسي للميزوديرم (وبقاؤه قد يسبب ورم ساكروكوكسيجيال تيراتوما)، وينقسم الميزوديرم إلى مجاور للمحور ومتوسط وجانبي.</div>` },
+      { n: 8, sec: 1474, cat: "bonus", src: "[00:24:34 • Bonus Essay • Somites & Mesoderm • Slide 63]", q: "Summarize paraxial mesoderm somite subdivisions and contrast them with intermediate and lateral plate mesoderm.", ansHtml: `<ul>
+        <li><strong>Somite Subdivisions:</strong> Paraxial mesoderm segments into somites (~44–45) giving rise to sclerotome, myotome, and dermatome.</li>
+        <li><strong>Intermediate vs. Lateral Plate:</strong> Intermediate mesoderm relates to urogenital and adrenal cortical development, whereas lateral plate mesoderm relates to body wall/serous linings.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تتجزأ السوميتات (~44–45) إلى إسكليروتوم ومايوتوم وديرماتوم، بينما يرتبط الميزوديرم المتوسط بالجهاز البولي التناسلي وقشرة الكظرية ويرتبط الصفيحي الجانبي بالطبقات الخارجية/الجدارية.</div>` },
+      { n: 9, sec: 1668, cat: "essay", src: "[00:27:48 • Essay • Notochord & Intervertebral Disc • Slide 66]", q: "Explain the role and fate of the notochord in forming the intervertebral disc.", ansHtml: `<ul>
+        <li><strong>Notochord Fate:</strong> Forms the <strong>nucleus pulposus</strong> of the intervertebral discs.</li>
+        <li><strong>Surrounding Ring:</strong> The surrounding <strong>annulus fibrosus</strong> is formed from sclerotome (paraxial mesoderm).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يكوّن النوتوكورد النواة اللبية (Nucleus pulposus) للقرص بين الفقرات، بينما تتكوّن الحلقة الليفية (Annulus fibrosus) المحيطة من الإسكليروتوم.</div>` },
+      { n: 10, sec: 1995, cat: "essay", src: "[00:33:15 • Essay • Neurulation, Neural Crest & Defects • Slides 70–72]", q: "Summarize neural tube formation/closure timing, neural crest derivatives, and spina bifida types.", ansHtml: `<ul>
+        <li><strong>Neural Tube &amp; Crest:</strong> Neural plate -> groove -> tube (cranial neuropore closes around day 25 -> brain; caudal around day 28 -> spinal cord); heart and CNS start in week 3 and continue into week 4; neural crest gives ganglia, pia/arachnoid, melanocytes, adrenal medulla, and Schwann cells.</li>
+        <li><strong>Spina Bifida:</strong> Spina bifida occulta is often hidden/asymptomatic unless manifested, whereas meningocele/myelomeningocele involve protruding sacs.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> ينغلق الأنبوب العصبي عند اليوم 25 رأسياً واليوم 28 ذنبياً، ويعطي العرف العصبي العقد والأم الحنون والعنكبوتية والميلانين ونخاع الكظرية وخلايا شوان، وتختلف المشقوقة الشوكية الخفية عن القيلات السحائية/النخاعية البارزة.</div>` },
+      { n: 11, sec: 2278, cat: "essay", src: "[00:37:58 • Essay • Embryonic Folding & Gut • Slides 74–75]", q: "Explain embryonic folding, its effect on the yolk sac and primordial gut, and vitelline duct anomalies.", ansHtml: `<ul>
+        <li><strong>Folding &amp; Gut:</strong> Cephalocaudal and lateral folds shape the embryo and divide the yolk sac into the primordial gut (foregut, midgut, hindgut) and yolk sac connected via the vitelline duct.</li>
+        <li><strong>Anomalies:</strong> Vitelline duct remnants/anomalies include vitelline fistula, sinus, cyst, or Meckel's diverticulum (and omphalocele around the umbilical ring).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يؤدي الانثناء الرأسي الذنبي والجانبي إلى تكوين المعي البدائي (أمامي، أوسط، خلفي) المتصل بكيس المح عبر القناة المحية، وقد تبقى شذوذات مثل الناسور أو الكيس أو رتج ميكل أو القيلة السرية.</div>` },
+      { n: 12, sec: 2515, cat: "essay", src: "[00:41:55 • Essay • Fetal Growth & Quickening • Slides 77–79]", q: "Summarize key fetal measurements and milestones: CR length, head-to-body proportion, birth weight, and quickening.", ansHtml: `<ul>
+        <li><strong>Length &amp; Weight:</strong> CR length is ~3 cm at week 8 and ~6 cm at week 12; birth weight is around 3–3.5 kg (after ~500 g around month 5), with proportional decrease in relative head size toward birth.</li>
+        <li><strong>Quickening:</strong> Felt around the 4th month in multipara and around the 5th month in nullipara.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يبلغ طول التاج إلى المقعدة ~3 سم في الأسبوع 8 و~6 سم في الأسبوع 12، ووزن الولادة ~3–3.5 كجم، وتُحس حركة الجنين غالباً في الشهر الرابع في متعددة الولادات والخامس في البكر.</div>` },
+      { n: 13, sec: 2884, cat: "essay", src: "[00:48:04 • Essay • Amniotic Fluid & Imbalances • Slide 81]", q: "State the normal amniotic fluid volume and contrast polyhydramnios and oligohydramnios.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Condition / Parameter</th><th>Volume &amp; Associated Clinical Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Normal Volume</strong></td><td>About 1.5 to 2 liters at term.</td></tr>
+          <tr><td><strong>Polyhydramnios (&gt;2 L)</strong></td><td>Associated with maternal diabetes or fetal esophageal/intestinal atresia; increased fetal mobility/risks.</td></tr>
+          <tr><td><strong>Oligohydramnios (&lt;0.5 L)</strong></td><td>Associated with placental insufficiency or fetal renal/urinary tract anomalies; risk of fetal adhesions.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> الكمية الطبيعية للسائل الأمنيوسي 1.5–2 لتر، وترتبط زيادته (>2 لتر) بالسكري أو انسداد المريء/الأمعاء، بينما يرتبط نقصه (&lt;0.5 لتر) بقصور المشيمة أو شذوذات الكلى واحتمال التصاقات الجنين.</div>` },
+      { n: 14, sec: 3079, cat: "bonus", src: "[00:51:19 • Bonus Essay • Vitelline Duct Anomalies • Slide 83]", q: "List and contrast the anomalies of the vitelline duct (fistula, sinus, cyst, Meckel's diverticulum).", ansHtml: `<ul>
+        <li><strong>Patency Patterns:</strong> Complete persistence forms a vitelline fistula; a closed segment between two ends forms a vitelline cyst; a blind remnant tract forms a sinus or Meckel's diverticulum depending on segment/location.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يختلف بقاء القناة المحية حسب استمرار كامل المسار (ناسور) أو جزء أوسط مغلق الطرفين (كيس) أو بقايا جزئية كرتج ميكل أو الجيب.</div>` },
+      { n: 15, sec: 3172, cat: "essay", src: "[00:52:52 • Essay • Chorionic Villi & Umbilical Cord • Slides 85–86]", q: "Explain the stages of chorionic villi, chorion frondosum vs. laeve, and umbilical cord features.", ansHtml: `<ul>
+        <li><strong>Villi &amp; Chorion:</strong> Primary villi become secondary (with mesoderm) and tertiary (with blood vessels); chorion frondosum bears villi for the placenta while chorion laeve is smooth/non-villous.</li>
+        <li><strong>Umbilical Cord:</strong> Measures about 50 cm, covered by amnion with Wharton's jelly and umbilical vessels; abnormal length or insertion may occur.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تتطور الزغابات المشيمية من أولية إلى ثانوية ثم ثالثية وعائية، ويحتفظ الكوريون المشعري بالزغابات بينما يكون الكوريون الأملس خالياً منها، ويبلغ طول الحبل السري حوالي 50 سم.</div>` },
+      { n: 16, sec: 3566, cat: "essay", src: "[00:59:26 • Essay • Placenta Structure, Barrier & Hormones • Slides 89–91]", q: "Describe placental dimensions/cotyledons, changes in the placental barrier after the 4th month, and key placental hormones/changes.", ansHtml: `<ul>
+        <li><strong>Dimensions &amp; Cotyledons:</strong> Discoid, ~20 cm diameter, ~3 cm thick, ~500 g weight, with maternal cotyledons formed by villous subdivisions/septa.</li>
+        <li><strong>Barrier &amp; Hormones:</strong> Barrier has 4 layers before month 4 and thins afterward for higher exchange; hCG is key to pregnancy tests, and pigmentation increases over the areola and nipple.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> المشيمة قرصية (~20 سم قطر و~3 سم سمك و~500 جم وزن) ذات فصوص أمومية، ويرق الحاجز المشيمي بعد الشهر الرابع لزيادة التبادل، ويرتبط hCG باختبار الحمل مع زيادة تصبغ الهالة والحلمة.</div>` },
+      { n: 17, sec: 3885, cat: "essay", src: "[01:04:45 • Essay • Placental & Cord Anomalies • Slide 92]", q: "Compare placenta accreta, increta, and percreta, and note cord insertion and placental shape variants.", ansHtml: `<ul>
+        <li><strong>Invasion Depth:</strong> Accreta involves deep/abnormal attachment to/into uterine wall, increta invades the myometrium, and percreta penetrates through the myometrium into adjacent organs.</li>
+        <li><strong>Cord &amp; Shape Variants:</strong> Cord insertion may be eccentric, marginal, or velamentous; placental variants include succenturiate, bilobed, zonary, and membranaceous placenta.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تتدرج المشيمة الملتصقة (Accreta) والمنغرسة (Increta) والمخترقة (Percreta) في عمق الغزو العضلي للرحم، وتشمل الاختلافات انغراس الحبل السري وأشكال المشيمة المتعددة.</div>` },
+      { n: 18, sec: 3933, cat: "bonus", src: "[01:05:33 • Bonus Essay • Cord & Placental Variants • Slide 92]", q: "Summarize umbilical cord attachment variants and morphological placental variants reviewed in the lecture.", ansHtml: `<ul>
+        <li><strong>Cord Insertion:</strong> May be eccentric, marginal, or velamentous rather than central.</li>
+        <li><strong>Placental Variants:</strong> Include succenturiate lobe, bilobed, zonary, and membranaceous placenta.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> قد يكون انغراس الحبل السري لا مركزياً أو هامشياً أو غشائياً، وتشمل الأشكال غير المعتادة للمشيمة الفص الإضافي أو ثنائية الفصوص أو الحلقية أو الغشائية.</div>` },
+      { n: 19, sec: 4000, cat: "essay", src: "[01:06:40 • Essay • Monozygotic vs Dizygotic Twins • Slide 93]", q: "Compare dizygotic and monozygotic twins, including membrane arrangements by stage of monozygotic splitting.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Twin Type / Stage</th><th>Origin &amp; Fetal Membranes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dizygotic (~70%)</strong></td><td>Two oocytes fertilized by two sperms; separate amnions and chorions (may fuse).</td></tr>
+          <tr><td><strong>Monozygotic — Inner Cell Mass</strong></td><td>Single zygote split at inner cell mass; two amnions, usually one chorion (often one placenta); amnion prevents adhesion.</td></tr>
+          <tr><td><strong>Monozygotic — Bilaminar Disc</strong></td><td>Split at bilaminar disc (days 8–12); single amnion, single chorion, single placenta; risk of conjoined twins (e.g., thoracopagus).</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> مقارنة بين التوائم ثنائية الزيجوت (~70%) والتوائم أحادية الزيجوت (~30%) وتوزيع الأغشية حسب مرحلة الانقسام (الكتلة الخلوية الداخلية أو القرص ثنائي الطبقات) واحتمال الالتصاق كالتصاق الصدر.</div>` },
+      { n: 20, sec: 4210, cat: "essay", src: "[01:10:10 • Essay • Superfetation vs Superfecundation • Slide 94]", q: "Compare superfetation and superfecundation in detail.", ansHtml: `<ul>
+        <li><strong>Superfecundation:</strong> Fertilization of two oocytes released during the same menstrual cycle (potentially involving different fathers).</li>
+        <li><strong>Superfetation:</strong> Conception occurring in a different/subsequent cycle while a pregnancy is already underway, leading to fetuses of different gestational ages.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> السوبرفيكونديشن إخصاب بويضتين في الدورة نفسها (وقد يختلف الأب)، بينما السوبرفيتيشن حدوث حمل ثانٍ في دورة لاحقة أثناء حمل قائم مما يجعل عمري الجنينين مختلفين.</div>` },
+      { n: 21, sec: 233, cat: "essay", src: "[00:03:53 • Essay • Fertilization Sequence • Slides 47–49]", q: "Outline the main events of fertilization from sperm conditioning to prevention of polyspermy.", ansHtml: `<ul>
+        <li><strong>Preparation &amp; Penetration:</strong> Occurs in the ampulla of the uterine tube after capacitation and acrosomal reaction (release of three enzymes) to penetrate oocyte layers.</li>
+        <li><strong>Block to Polyspermy:</strong> Cortical/zona reaction modifies/thickens the zona pellucida to prevent entry of additional sperms and avoid triploidy (69 chromosomes).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تبدأ العملية في أمبولا قناة فالوب بالكاباسيتيشن وتفاعل الأكروسوم واختراق الأغلفة، وتنتهي بتفاعل المنطقة لمنع دخول حيوان منوي إضافي وتفادي الترايبلويد.</div>` },
+      { n: 22, sec: 758, cat: "essay", src: "[00:12:38 • Essay • Implantation vs Ectopic Implantation • Slides 54–57]", q: "Compare normal uterine implantation with abnormal implantation sites (placenta previa and ectopic sites).", ansHtml: `<ul>
+        <li><strong>Normal vs. Previa:</strong> Normal implantation occurs in the uterine body; placenta previa occurs low near the internal os, preceding the fetus and risking bleeding/abortion.</li>
+        <li><strong>Ectopic Sites:</strong> Implantation outside the uterine cavity—most commonly tubal (risk of rupture mimicking appendicitis), as well as ovarian or abdominal sites.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يتم الانغراس الطبيعي في جسم الرحم، بينما تقع المشيمة المتقدمة منخفضة قرب الفوهة الداخلية، ويحدث الحمل خارج الرحم غالباً في القناة الأنبوبية مع احتمال الانفجار وتشابه الأعراض مع الزائدة الدودية.</div>` },
+      { n: 23, sec: 1298, cat: "essay", src: "[00:21:38 • Essay • Week 3 Gastrulation & Notochord • Slides 61–67]", q: "Summarize third-week gastrulation, germ layer origins, and the fate of the notochord and primitive streak.", ansHtml: `<ul>
+        <li><strong>Germ Layers &amp; Streak:</strong> Epiblast forms ectoderm, mesoderm, and endoderm via gastrulation; primitive streak is the main source of mesoderm (persisting remnants may form sacrococcygeal teratoma).</li>
+        <li><strong>Notochord:</strong> Forms the nucleus pulposus of intervertebral discs while sclerotome forms the annulus fibrosus.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> ينشأ الإكتوديرم والميزوديرم والإندوديرم من الإيبيبلاست عبر الجاستروليشن، ويمثل الخط البدائي المصدر الرئيسي للميزوديرم، ويكوّن النوتوكورد النواة اللبية للقرص بين الفقرات.</div>` },
+      { n: 24, sec: 2884, cat: "essay", src: "[00:48:04 • Essay • Amniotic Fluid, Cord & Placenta • Slides 81–92]", q: "Summarize key exam values and clinical correlations for amniotic fluid, umbilical cord, and placenta.", ansHtml: `<ul>
+        <li><strong>Amniotic Fluid &amp; Cord:</strong> Normal fluid is 1.5–2 L (polyhydramnios &gt;2 L; oligohydramnios &lt;0.5 L); umbilical cord is ~50 cm long with amnion, Wharton's jelly, and umbilical vessels.</li>
+        <li><strong>Placenta:</strong> Discoid (~20 cm diameter, ~3 cm thick, ~500 g) with maternal cotyledons; placental barrier thins after month 4; hCG relates to pregnancy tests and pigmentation changes occur over areola and nipple.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> ملخص شامل لقياسات السائل الأمنيوسي (1.5–2 لتر) وطول الحبل السري (~50 سم) وأبعاد المشيمة (~20 سم قطر و~3 سم سمك و~500 جم وزن) وتغيرات الحاجز المشيمي وهرمون hCG وتصبغ الهالة والحلمة.</div>` }
+    ];
+
+    VIDEO_ESSAYS.sort((a, b) => a.sec - b.sec || a.n - b.n);
+    VIDEO_ESSAYS.forEach((e, idx) => { e.n = idx + 1; });
+
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+      document.getElementById('scorePill').textContent = `Score: ${solvedSet.size} / ${VIDEO_MCQS.length}`;
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale-en"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+              <p class="rationale-ar"><strong>سبب الاختيار:</strong> ${escapeHtml(item.ratAr)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = VIDEO_ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(VIDEO_MCQS);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function handleViewChange() {
+      const select = document.getElementById('viewFilter');
+      if (select.value === 'chrono') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        solvedSet.clear();
+        allVisible = false;
+        document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+        displayedMcqs = VIDEO_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+        select.value = 'all';
+        renderAll();
+        playCorrectSound();
+        return;
+      }
+      applyFilter();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+      const mcqCats = ['genital_w1', 'w2_w3', 'fetal_placenta', 'bonus'];
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay' || view === 'bonus'), filterCat: view === 'bonus' ? 'bonus' : null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('physio-container-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('physio-container-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = VIDEO_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+    renderAll();
+  </script>
+</body>
+</html>

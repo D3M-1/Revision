@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Human Anatomy &amp; Embryology - Mansoura National University (Anatomy • 60 MCQs + 15 Essays)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #64748b; --text-option: #2c3a55; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #d6e0ee;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #0b1a33; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #e0e8f5; --text-strong: #f8fafc; --text-muted: #94a3b8; --text-option: #cbd5e1; --text-rationale: #ffffff;
+      --border-card: #1e3a6b; --border-note: #1e3a6b; --border-option: #1e3a6b;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #450a0a; --incorrect-border: #f87171; --incorrect-text: #fca5a5;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ TOOLBAR ============ */
+    .toolbar { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .btn { padding: 9px 14px; font-size: 13px; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease; }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.85; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; right: 0; top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 220px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: left; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .score-pill { padding: 8px 12px; border-radius: 6px; background: var(--bg-option); border: 1.5px solid var(--border-card); color: var(--text-strong); font-size: 12.5px; font-weight: 700; }
+
+    /* ============ HEADER ============ */
+    .header { background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%); color: #ffffff; border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; border-left: 6px solid #d4a017; position: relative; overflow: hidden; }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 2px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ VIP NOTES ============ */
+    .vip-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .vip-heading { font-size: 13px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 10px; }
+    .vip-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .vip-list li { font-size: 12.2px; color: var(--text-main); line-height: 1.48; display: flex; align-items: flex-start; gap: 8px; }
+    .vip-star { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .vip-list strong { color: var(--text-strong); }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #12264a; color: #f0b429; border-color: #1e3a6b; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 36px; line-height: 1.35; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.5); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 3px; }
+    .rationale { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; }
+    .essay-answer li { margin-bottom: 5px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .toolbar { justify-content: center; }
+      .btn { padding: 8px 12px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .vip-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header, .q-number, .exam-origin { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Toolbar -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Mansoura National University</h1>
+          <h2>Faculty of Medicine | Department of Human Anatomy and Embryology — Anatomy</h2>
+          <div class="exam-tag">HIGH-YIELD EXAM BANK (60 MCQS + 15 ESSAYS + VIP NOTES)</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>Human Anatomy &amp; Embryology</strong>
+        </div>
+        <div class="detail-item">
+          <span>TOPIC &amp; SCOPE</span>
+          <strong>Axial, Upper/Lower Limbs &amp; Body Systems</strong>
+        </div>
+        <div class="detail-item">
+          <span>PRACTICAL FORMAT</span>
+          <strong>5 Stations = 25 Marks (5 Qs Each)</strong>
+        </div>
+        <div class="detail-item">
+          <span>STANDARDS</span>
+          <strong>A4 Print • Dark/Light • TTS 0.65x</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search high-yield bones, landmarks, joints, nerves/vessels, systems, or notes..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="applyFilter()">
+        <option value="all">All Sections (VIP Notes + 60 MCQs + 15 Essays)</option>
+        <option value="notes">VIP Notes &amp; Exam Rules</option>
+        <option value="axial">Axial Skeleton (Thorax, Vertebrae, Skull, Mandible)</option>
+        <option value="upper">Upper Limb (Clavicle, Scapula, Humerus, Forearm, Hand)</option>
+        <option value="lower">Lower Limb (Sacrum, Hip Bone, Femur, Tibia, Fibula, Foot)</option>
+        <option value="systems">Body Systems (CVS, Respiratory, Digestive, Urogenital)</option>
+        <option value="essay">Essay &amp; Comparison Questions (15)</option>
+      </select>
+      <div class="score-pill" id="scorePill">Score: 0 / 60</div>
+    </div>
+
+    <!-- VIP NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>VIP Notes: High-Yield Exam Rules &amp; Essential Landmarks</span>
+        <span>Mansoura National University • Anatomy</span>
+      </div>
+      <div class="vip-box filterable-item">
+        <div class="vip-heading">ANATOMY — HIGH-YIELD EXAM NOTES &amp; CHECKLIST</div>
+        <ul class="vip-list">
+          <li><span class="vip-star">✦</span><div><strong>Practical Exam Structure:</strong> 5 stations = 25 marks total (5 questions per station).</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Bone First Rule:</strong> Whenever an arrow points to any part or feature on a bone, always state the <strong>bone name first</strong> (e.g., Humerus: greater/lesser tuberosity, deltoid tuberosity; Femur: greater/lesser trochanter; Ulna: olecranon, coronoid process, trochlear notch, radial notch; Radius: styloid process).</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Typical Rib Rule:</strong> Whenever a rib is shown or asked, specify <strong>Typical Rib</strong> (ribs 3rd–9th) when applicable, and distinguish true ribs (1–7), false ribs (8–10), and floating ribs (11–12).</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Tuberosity vs. Trochanter:</strong> Use <strong>tuberosity</strong> for Humerus (greater, lesser, deltoid tuberosity) and other bones; use <strong>trochanter</strong> (greater, lesser) for <strong>Femur</strong>.</div></li>
+          <li><span class="vip-star">✦</span><div><strong>ICA Full-Name Rule:</strong> Never write <strong>ICA</strong> as an abbreviation in the answer—always write <strong>Intercondylar area</strong> in full.</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Joint Name &amp; Type Rule:</strong> Always state the <strong>type</strong> after naming a joint: Sternoclavicular joint (synovial saddle), Acromioclavicular joint (synovial plane), Shoulder/glenohumeral joint (synovial ball and socket), Elbow joint (synovial hinge), Wrist joint (synovial ellipsoid), Superior radio-ulnar joint (synovial pivot), Sacroiliac joint (synovial plane), Sacrococcygeal joint &amp; Symphysis pubis (secondary cartilaginous).</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Malleoli Rule:</strong> <strong>Medial malleolus</strong> belongs to the <strong>Tibia</strong>; <strong>Lateral malleolus</strong> belongs to the <strong>Fibula</strong>.</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Carpals &amp; Tarsals Rule:</strong> Count hand carpals starting from the <strong>thumb</strong> side (especially the first three: Scaphoid, Lunate, Triquetrum, Pisiform; Trapezium, Trapezoid, Capitate, Hamate). In the foot, identify tarsals: Calcaneus, Talus, Navicular, Cuboid, Cuneiforms.</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Handwritten Abbreviations &amp; Cranial Points:</strong> <strong>PSIS</strong> = Posterior superior iliac spine; <strong>PIIS</strong> = Posterior inferior iliac spine; <strong>ASIS</strong> = Anterior superior iliac spine; <strong>AIIS</strong> = Anterior inferior iliac spine; <strong>ICA</strong> = Intercondylar area. Cranial points: Bregma (anterior fontanelle at birth), Lambda (posterior fontanelle at birth), Pterion (4 bones: frontal, parietal, temporal, greater wing of sphenoid), Asterion (3 bones: parietal, occipital, temporal).</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Right vs. Left Lung &amp; Bronchi:</strong> Right bronchus is shorter, wider, and more in line with the trachea (inhaled foreign bodies usually pass to the right lung). Right lung is short and broad with 2 fissures (oblique &amp; transverse) and 3 lobes (superior, middle, inferior); Left lung is tall and narrow with 1 fissure (oblique), 2 lobes (superior &amp; inferior), cardiac notch, and lingula.</div></li>
+          <li><span class="vip-star">✦</span><div><strong>Urethra Lengths &amp; Key Viscera:</strong> Male urethra measures about <strong>20 cm</strong> (3 parts: prostatic 4.5 cm, membranous 1.5 cm, penile/spongy 15 cm); Female urethra measures about <strong>4 cm</strong> (1.5 inches). Ureter ~25 cm; Esophagus ~25 cm; Small intestine ~6 m (duodenum ~25 cm, jejunum 2/5, ileum 3/5); Large intestine ~1.5 m; Liver ~1.5 kg; Uterine tube ~10 cm; Vagina anterior wall 7.5 cm and posterior wall 10 cm.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>High-Yield Multiple-Choice Questions (60 MCQs • Anatomy)</span>
+        <span>Mansoura National University</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>High-Yield Essay &amp; Comparison Questions (15 Questions • Anatomy)</span>
+        <span>Mansoura National University</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">Department of Human Anatomy and Embryology | Faculty of Medicine — Mansoura National University (Anatomy)</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const ANATOMY_MCQS = [
+      // ==================== AXIAL SKELETON (1 - 16) ====================
+      { n: 1, cat: "axial", src: "[Axial • Thoracic Cage]", q: "Which three components form the thoracic cage?", opts: ["Sternum, 12 pairs of ribs with costal cartilages, and 12 thoracic vertebrae", "Skull, mandible, and 7 cervical vertebrae", "Clavicle, scapula, and humerus", "Sacrum, hip bone, and femur"], ans: "A", rat: "The thoracic cage consists of the sternum, 12 pairs of ribs and their costal cartilages, and 12 thoracic vertebrae." },
+      { n: 2, cat: "axial", src: "[Axial • Sternum]", q: "Which costal cartilage joins the sternum at the manubrio-sternal junction, and which joins at the xiphi-sternal junction?", opts: ["2nd costal cartilage at manubrio-sternal; 7th costal cartilage at xiphi-sternal", "1st costal cartilage at manubrio-sternal; 10th at xiphi-sternal", "7th costal cartilage at manubrio-sternal; 2nd at xiphi-sternal", "5th costal cartilage at manubrio-sternal; 12th at xiphi-sternal"], ans: "A", rat: "The manubrio-sternal junction corresponds to the 2nd costal cartilage, and the xiphi-sternal junction corresponds to the 7th costal cartilage." },
+      { n: 3, cat: "axial", src: "[Axial • Ribs]", q: "Which ribs are classified as False ribs and Floating ribs by relation to the sternum, and which are Typical ribs structurally?", opts: ["False: 8th–10th; Floating: 11th–12th; Typical ribs: 3rd–9th", "False: 1st–7th; Floating: 8th–10th; Typical ribs: 1st–2nd", "False: 11th–12th; Floating: 1st–7th; Typical ribs: 10th–12th", "True: 8th–12th; Typical ribs: 1st, 2nd, 11th, 12th"], ans: "A", rat: "True ribs (1–7) join the sternum directly; false ribs (8–10) join each other and the 7th costal cartilage; floating ribs (11–12) have free anterior ends; typical ribs are 3rd–9th." },
+      { n: 4, cat: "axial", src: "[Axial • Typical Rib]", q: "When identifying a typical rib and its features in an exam, what must be stated first and which features characterize it?", opts: ["State Typical Rib and the bone name first; features include posterior end, costal groove, and cup-shaped anterior end", "Write only 'grooves' without specifying Typical Rib", "Classify typical ribs as 1st, 2nd, 11th, and 12th ribs", "State that typical ribs have no posterior or anterior ends"], ans: "A", rat: "Always state the bone name first and specify Typical Rib when applicable; typical rib features include posterior end, costal groove, and cup-shaped anterior end." },
+      { n: 5, cat: "axial", src: "[Axial • Atypical Ribs]", q: "Which ribs are classified as Atypical ribs because they have special features rather than general typical rib features?", opts: ["1st, 2nd, 10th, 11th, and 12th ribs", "3rd, 4th, 5th, 6th, and 7th ribs", "4th, 5th, 6th, 7th, and 8th ribs", "Only the 5th and 6th ribs"], ans: "A", rat: "Atypical ribs are the 1st, 2nd, 10th, 11th, and 12th ribs, whereas 3rd–9th are typical ribs." },
+      { n: 6, cat: "axial", src: "[Axial • Vertebral Column]", q: "How many vertebrae form the adult vertebral column, and what is its approximate length in an adult male?", opts: ["33 vertebrae in 5 regions; about 70 cm in an adult male", "24 vertebrae in 3 regions; about 40 cm in an adult male", "36 vertebrae in 4 regions; about 90 cm in an adult male", "26 vertebrae in 6 regions; about 50 cm in an adult male"], ans: "A", rat: "The vertebral column has 33 vertebrae (7 cervical, 12 thoracic, 5 lumbar, 5 fused sacral, 4 fused coccygeal) and measures about 70 cm in an adult male." },
+      { n: 7, cat: "axial", src: "[Axial • Vertebrae]", q: "Which two main parts form a typical vertebra, and what composes the vertebral arch?", opts: ["Vertebral body and vertebral arch (2 pedicles, 2 laminae, 2 transverse processes, 2 superior articular processes, 2 inferior articular processes, spinous process)", "Manubrium and xiphoid process only", "Head, neck, and acetabulum only", "Medial and lateral malleoli only"], ans: "A", rat: "A vertebra consists of the vertebral body and vertebral arch (2 pedicles, 2 laminae, 2 transverse processes, 2 superior articular processes, 2 inferior articular processes, and spinous process)." },
+      { n: 8, cat: "axial", src: "[Axial • Cervical & Thoracic]", q: "Which feature distinguishes all cervical vertebrae, and which facets articulate with ribs on thoracic vertebrae?", opts: ["Foramen in transverse process (all cervical); costal facets on body and transverse process (thoracic)", "Costal facets on all cervical vertebrae; no facets on thoracic vertebrae", "Single fused body in all cervical vertebrae; no spinous process in thoracic", "Absence of pedicles and laminae in thoracic vertebrae"], ans: "A", rat: "All cervical vertebrae have a foramen in the transverse process, while thoracic vertebral bodies and transverse processes have facets for articulation with ribs." },
+      { n: 9, cat: "axial", src: "[Axial • Norma Verticalis]", q: "In Norma verticalis, what is the Bregma and what occupies it at birth?", opts: ["Meeting of sagittal and coronal sutures; occupied at birth by the rhomboidal anterior fontanelle", "Meeting of sagittal and lambdoid sutures; occupied by the triangular posterior fontanelle", "Meeting of frontal and temporal bones; occupied by the mastoid process", "Inferior margin of the mandible"], ans: "A", rat: "Bregma is the meeting point of sagittal and coronal sutures (anterior fontanelle, rhomboidal at birth); Lambda is sagittal + lambdoid (posterior fontanelle, triangular at birth)." },
+      { n: 10, cat: "axial", src: "[Axial • Lambda]", q: "In Norma verticalis and Norma occipitalis, what is Lambda and what occupies it at birth?", opts: ["Point of meeting between sagittal and lambdoid sutures; occupied at birth by the triangular posterior fontanelle", "Point of meeting between coronal and metopic sutures; occupied by the anterior fontanelle", "Foramen at the base of the mandible", "Condylar process of the ramus"], ans: "A", rat: "Lambda is the meeting point of sagittal and lambdoid sutures, occupied at birth by the triangular posterior fontanelle." },
+      { n: 11, cat: "axial", src: "[Axial • Pterion & Asterion]", q: "Which four bones meet at the Pterion, and which three bones meet at the Asterion?", opts: ["Pterion: frontal, parietal, temporal, greater wing of sphenoid; Asterion: parietal, occipital, temporal", "Pterion: mandible, maxilla, nasal; Asterion: frontal, vomer, ethmoid", "Pterion: occipital, sacrum, coccyx; Asterion: clavicle, sternum, rib", "Pterion: 3 bones only; Asterion: 4 bones only"], ans: "A", rat: "Pterion is the meeting of 4 bones (frontal, parietal, temporal, greater wing of sphenoid); Asterion is the meeting of 3 bones (parietal, occipital, temporal)." },
+      { n: 12, cat: "axial", src: "[Axial • Norma Occipitalis]", q: "Which special features are seen in Norma occipitalis in the lecture slides?", opts: ["External occipital protuberance, highest/superior/inferior nuchal lines, lambda, mastoid process, and parietal emissary foramen", "Mental foramen, supraorbital foramen, and nasal septum", "Subclavian groove, conoid tubercle, and trapezoid line", "Obturator foramen and acetabular fossa"], ans: "A", rat: "Norma occipitalis shows the occipital and parietal bones, mastoid process, lambda, external occipital protuberance, and highest, superior, and inferior nuchal lines." },
+      { n: 13, cat: "axial", src: "[Axial • Norma Frontalis]", q: "Which foramina are labeled in Norma frontalis in the lecture slides?", opts: ["Supraorbital foramen, infraorbital foramen, and mental foramen", "Anterior and posterior sacral foramina only", "Retinacular foramina and obturator foramen only", "Intervertebral foramina only"], ans: "A", rat: "Norma frontalis shows the supraorbital foramen, infraorbital foramen, and mental foramen along with frontal, nasal, zygomatic, maxilla, inferior concha, nasal septum, and mandible." },
+      { n: 14, cat: "axial", src: "[Axial • Mandible Body]", q: "On the outer surface of the body of the mandible, which features are shown?", opts: ["Mental protuberance, mental foramen, and oblique line", "Lingula and mandibular foramen", "Pterygoid fovea and mandibular notch", "Sublingual and submandibular fossae"], ans: "A", rat: "The outer surface of the horseshoe-shaped mandibular body shows the mental protuberance, mental foramen, and oblique line, while the upper border is the alveolar margin." },
+      { n: 15, cat: "axial", src: "[Axial • Mandible Inner Body]", q: "On the inner surface of the body of the mandible, which two salivary gland fossae relate to the mylohyoid line?", opts: ["Sublingual fossa above and submandibular fossa below", "Submandibular fossa above and sublingual fossa below", "Pterygoid fovea above and mental foramen below", "Trochlear notch above and radial notch below"], ans: "A", rat: "The mylohyoid line divides the inner surface of the mandibular body with the sublingual fossa above and submandibular fossa below, near the genial tubercles." },
+      { n: 16, cat: "axial", src: "[Axial • Mandible Ramus]", q: "Which two processes are at the upper end of the mandibular ramus, and what is on the anterior surface of the condylar neck?", opts: ["Coronoid process anteriorly and condylar process posteriorly (separated by mandibular notch); pterygoid fovea on anterior neck", "Mastoid process and styloid process; lingual groove on neck", "Acromion and coracoid processes; glenoid cavity on neck", "Spinous and transverse processes; vertebral notch on neck"], ans: "A", rat: "The upper end of the ramus of the mandible has the coronoid process in front and condylar process behind (head, neck with pterygoid fovea anteriorly), separated by the mandibular notch." },
+
+      // ==================== UPPER LIMB (17 - 30) ====================
+      { n: 17, cat: "upper", src: "[Upper Limb • Clavicle Joints]", q: "What are the articulations and joint types at the medial and lateral ends of the clavicle?", opts: ["Medial end with manubrium sterni (sternoclavicular: synovial saddle); lateral end with acromion of scapula (acromioclavicular: synovial plane)", "Medial end with acromion (ball and socket); lateral end with manubrium (hinge)", "Both ends with humerus (pivot joint)", "Medial end with femur; lateral end with tibia"], ans: "A", rat: "The medial (sternal) end of the clavicle articulates with the manubrium sterni at the sternoclavicular joint (synovial saddle), and the lateral (acromial) end with the acromion at the acromioclavicular joint (synovial plane)." },
+      { n: 18, cat: "upper", src: "[Upper Limb • Clavicle Features]", q: "Which landmarks are located on the inferior surface of the clavicle?", opts: ["Costal tuberosity / impression for costoclavicular ligament, subclavian groove, conoid tubercle, and trapezoid line", "Olecranon fossa, coronoid fossa, and capitulum", "Greater and lesser trochanters", "Fovea for ligament of head and linea aspera"], ans: "A", rat: "The inferior surface of the clavicle shows the impression for costoclavicular ligament/costal tuberosity, subclavian groove, conoid tubercle, and trapezoid line." },
+      { n: 19, cat: "upper", src: "[Upper Limb • Clavicle Curvatures]", q: "How are the two convexities of the clavicle oriented, and which surfaces/borders does it have?", opts: ["Medial 2/3 convex anteriorly; lateral 1/3 convex posteriorly; superior (smooth) & inferior (rough) surfaces; anterior & posterior borders", "Medial 2/3 convex posteriorly; lateral 1/3 convex anteriorly", "Flat bone with 3 angles and 3 fossae", "Has greater and lesser trochanters"], ans: "A", rat: "The clavicle is a long bone with medial (sternal) and lateral (acromial) ends, smooth superior and rough inferior surfaces, anterior and posterior borders, and medial 2/3 convex anteriorly while lateral 1/3 is convex posteriorly." },
+      { n: 20, cat: "upper", src: "[Upper Limb • Scapula Joint]", q: "Which joint is formed between the glenoid cavity of the scapula and the head of the humerus, and what is its type?", opts: ["Glenohumeral (shoulder) joint — synovial ball and socket joint", "Elbow joint — synovial hinge joint", "Wrist joint — synovial ellipsoid joint", "Sacroiliac joint — secondary cartilaginous joint"], ans: "A", rat: "The glenoid cavity of the scapula articulates with the head of the humerus at the shoulder (glenohumeral) joint, a synovial ball and socket joint." },
+      { n: 21, cat: "upper", src: "[Upper Limb • Scapula Fossae]", q: "Which fossae are present on the ventral (costal) and dorsal surfaces of the scapula?", opts: ["Subscapular fossa (ventral); supraspinous and infraspinous fossae separated by spine of scapula (dorsal)", "Olecranon fossa (ventral); coronoid fossa (dorsal)", "Acetabular fossa (dorsal); iliac fossa (ventral)", "Trochlear notch (dorsal); radial notch (ventral)"], ans: "A", rat: "The ventral/costal surface of the scapula has the subscapular fossa, while the dorsal surface has the supraspinous and infraspinous fossae separated by the spine of the scapula." },
+      { n: 22, cat: "upper", src: "[Upper Limb • Scapula Borders/Angles]", q: "Which borders, processes, and angles characterize the flat scapula bone?", opts: ["3 borders (upper, medial, lateral), 3 processes (acromion, coracoid, spine), and 3 angles (superior, inferior, lateral with glenoid cavity)", "2 ends, 2 convexities, and 1 groove", "4 borders and 5 fused segments", "Greater and lesser trochanters and linea aspera"], ans: "A", rat: "The scapula is a flat bone with 2 surfaces (ventral/costal and dorsal), 3 borders (upper, medial, lateral), 3 processes (acromion, coracoid, spine), and 3 angles (superior, inferior, lateral)." },
+      { n: 23, cat: "upper", src: "[Upper Limb • Humerus Upper]", q: "Stating the bone name first, which features are on the upper end of the humerus?", opts: ["Humerus: head, anatomical neck, surgical neck, greater tuberosity (with upper, middle, lower impressions), lesser tuberosity, and intertubercular (bicipital) groove", "Femur: greater and lesser trochanters and trochanteric crest", "Ulna: olecranon and trochlear notch", "Tibia: medial malleolus and fibular notch"], ans: "A", rat: "Always state Humerus first: its upper end has the head, anatomical neck, surgical neck, greater tuberosity (with upper, middle, and lower impressions posteriorly), lesser tuberosity, and intertubercular/bicipital groove (medial and lateral lips)." },
+      { n: 24, cat: "upper", src: "[Upper Limb • Humerus Shaft/Lower]", q: "Stating the bone name first, which features are on the shaft and lower end of the humerus?", opts: ["Humerus: deltoid tuberosity and spiral/radial groove on shaft; capitulum, trochlea, medial/lateral epicondyles & supracondylar ridges, radial, coronoid, and olecranon fossae on lower end", "Radius: ulnar notch and anterior smooth surface", "Fibula: lateral malleolus and rough triangle", "Sacrum: sacral canal and sacral hiatus"], ans: "A", rat: "Always state Humerus first: shaft has deltoid tuberosity and spiral (radial) groove; lower end has capitulum, trochlea, medial and lateral epicondyles and supracondylar ridges, radial fossa, coronoid fossa, and olecranon fossa." },
+      { n: 25, cat: "upper", src: "[Upper Limb • Radius]", q: "Which bone is lateral in the forearm and bears the radial tuberosity proximally and styloid process and ulnar notch distally?", opts: ["Radius", "Ulna", "Fibula", "Humerus"], ans: "A", rat: "The radius is the lateral forearm bone, having upper end (head, neck, radial tuberosity), shaft (3 borders, 3 surfaces, interosseous border), and lower end (styloid process, ulnar notch, anterior smooth and posterior rough surfaces)." },
+      { n: 26, cat: "upper", src: "[Upper Limb • Styloid Radius]", q: "Stating the bone name first, where is the styloid process of the radius located?", opts: ["Radius: at the lower (distal) end of the radius on the lateral side", "Ulna: at the upper olecranon only", "Femur: on the greater trochanter", "Scapula: inside the subscapular fossa"], ans: "A", rat: "Always state Radius first: the styloid process of the radius is located at its lower (distal) end." },
+      { n: 27, cat: "upper", src: "[Upper Limb • Ulna]", q: "Stating the bone name first, which key features identify the upper end of the ulna?", opts: ["Ulna: olecranon, coronoid process, trochlear (semilunar) notch, and radial notch (plus ulnar tuberosity and supinator crest/fossa)", "Radius: lesser trochanter and linea aspera", "Humerus: glenoid cavity and acromion", "Tibia: medial malleolus and soleal line"], ans: "A", rat: "Always state Ulna first: pay special attention to the olecranon, coronoid process, trochlear (semilunar) notch, and radial notch at the upper end of the ulna." },
+      { n: 28, cat: "upper", src: "[Upper Limb • Forearm Joints]", q: "What are the types of the elbow joint, wrist joint, and superior radio-ulnar joint?", opts: ["Elbow: synovial hinge; Wrist: synovial ellipsoid; Superior radio-ulnar: synovial pivot", "Elbow: ball and socket; Wrist: pivot; Superior radio-ulnar: saddle", "All three are fibrous sutures", "Elbow: ellipsoid; Wrist: hinge; Superior radio-ulnar: plane"], ans: "A", rat: "The lecture slides specify Elbow joint = synovial hinge joint, wrist joint = synovial ellipsoid joint, and superior radio-ulnar joint = synovial pivot joint." },
+      { n: 29, cat: "upper", src: "[Upper Limb • Carpals Count]", q: "When counting the carpal bones of the hand from the thumb side, what is the proximal row?", opts: ["Scaphoid, Lunate, Triquetrum, and Pisiform", "Trapezium, Trapezoid, Capitate, and Hamate", "Talus, Calcaneus, Navicular, and Cuboid", "Medial, Intermediate, and Lateral cuneiforms"], ans: "A", rat: "Count carpals from the thumb side: proximal row has scaphoid, lunate, triquetrum, and pisiform; distal row has trapezium, trapezoid, capitate, and hamate." },
+      { n: 30, cat: "upper", src: "[Upper Limb • Distal Carpals]", q: "Counting from the thumb side, which four bones form the distal row of hand carpals?", opts: ["Trapezium, Trapezoid, Capitate, and Hamate", "Scaphoid, Lunate, Triquetrum, and Pisiform", "Calcaneus, Talus, Navicular, and Cuboid", "Radius, Ulna, Humerus, and Clavicle"], ans: "A", rat: "Starting from the thumb side, the distal row of carpal bones consists of trapezium, trapezoid, capitate, and hamate." },
+
+      // ==================== LOWER LIMB (31 - 44) ====================
+      { n: 31, cat: "lower", src: "[Lower Limb • Pelvic Joints]", q: "What are the names and types of the sacroiliac joint, sacrococcygeal joint, and pubic symphysis?", opts: ["Sacroiliac: synovial plane; Sacrococcygeal: secondary cartilaginous; Symphysis pubis: secondary cartilaginous", "Sacroiliac: ball and socket; Sacrococcygeal: hinge; Symphysis pubis: pivot", "All three are synovial hinge joints", "Sacroiliac: pivot; Sacrococcygeal: plane; Symphysis pubis: ball and socket"], ans: "A", rat: "The lecture slide specifies Sacroiliac joint = synovial plane, Sacrococcygeal joint = secondary cartilaginous, and Symphysis pubis = secondary cartilaginous." },
+      { n: 32, cat: "lower", src: "[Lower Limb • Sacrum Anterior]", q: "Which landmarks are labeled on the anterior surface of the sacrum?", opts: ["Promontory of sacrum, anterior sacral foramina, and ala of the sacrum", "Sacral hiatus and posterior sacral foramina only", "Greater and lesser trochanters", "Olecranon and coronoid processes"], ans: "A", rat: "The anterior surface of the sacrum shows the promontory of sacrum, anterior sacral foramina, and ala of the sacrum, leading inferiorly to the coccyx." },
+      { n: 33, cat: "lower", src: "[Lower Limb • Sacrum Posterior]", q: "Which structures are shown on the posterior surface of the sacrum in the lecture slides?", opts: ["Sacral canal, posterior sacral foramina, sacral hiatus, and coccyx", "Pterygoid fovea and mandibular notch", "Capitulum and radial fossa", "Intertubercular groove and surgical neck"], ans: "A", rat: "The posterior surface of the sacrum shows the sacral canal, posterior sacral foramina, sacral hiatus, and coccyx, while the lateral surface shows the auricular surface." },
+      { n: 34, cat: "lower", src: "[Lower Limb • Hip Bone]", q: "Which three bones form the hip bone and unite at the acetabulum?", opts: ["Ilium, ischium, and pubic bone", "Femur, tibia, and fibula", "Clavicle, scapula, and sternum", "Radius, ulna, and scaphoid"], ans: "A", rat: "The hip bone is formed of three bones—ilium, ischium, and pubic bone—articulating/uniting in the acetabulum (lunate surface, acetabular fossa, acetabular notch) alongside the obturator foramen." },
+      { n: 35, cat: "lower", src: "[Lower Limb • Spines Notes]", q: "What do PSIS, PIIS, ASIS, and AIIS stand for in the handwritten exam notes?", opts: ["PSIS = Posterior superior iliac spine; PIIS = Posterior inferior iliac spine; ASIS = Anterior superior iliac spine; AIIS = Anterior inferior iliac spine", "PSIS = Pubic superior spine; PIIS = Pubic inferior spine; ASIS = Sacral spine; AIIS = Iliac crest", "PSIS = Patellar spine; PIIS = Popliteal spine; ASIS = Ankle spine; AIIS = Acetabular spine", "None of these"], ans: "A", rat: "From the handwritten notes: PSIS = Posterior superior iliac spine, PIIS = Posterior inferior iliac spine, ASIS = Anterior superior iliac spine, AIIS = Anterior inferior iliac spine." },
+      { n: 36, cat: "lower", src: "[Lower Limb • Ilium Features]", q: "Which features belong to the ilium in the hip bone slides?", opts: ["Iliac crest (outer lip with tubercle, intermediate area, inner lip), ASIS, AIIS, PSIS, PIIS, greater sciatic notch, arcuate line, gluteal lines (posterior, anterior, inferior), iliac fossa, iliac tuberosity, auricular & pelvic surfaces, iliopubic eminence", "Olecranon, coronoid process, and trochlear notch", "Medial and lateral malleoli", "Head, neck, and styloid process of radius"], ans: "A", rat: "The ilium features the iliac crest (outer lip with tubercle, intermediate area, inner lip), ASIS, AIIS, PSIS, PIIS, greater sciatic notch, arcuate line, gluteal surface (3 gluteal lines), iliac fossa, iliac tuberosity, auricular surface, pelvic surface, and iliopubic eminence." },
+      { n: 37, cat: "lower", src: "[Lower Limb • Ischium & Pubis]", q: "Which features belong to the ischium and pubic bone?", opts: ["Ischium: ischial spine, lesser sciatic notch, ischial tuberosity, body, ramus; Pubis: superior & inferior pubic rami, body, pubic tubercle, pubic crest, pectineal line & surface", "Ischium: greater trochanter and linea aspera", "Pubis: trochlea and capitulum", "Ischium: deltoid tuberosity and spiral groove"], ans: "A", rat: "Ischium has ischial spine, lesser sciatic notch, ischial tuberosity, body, and ramus; pubic bone has superior and inferior pubic rami, body, pubic tubercle, pubic crest, pectineal line, and pectineal surface." },
+      { n: 38, cat: "lower", src: "[Lower Limb • Trochanter Rule]", q: "Stating the bone name first, which bone has the greater and lesser trochanters?", opts: ["Femur: greater trochanter and lesser trochanter", "Humerus: greater and lesser trochanters", "Ulna: greater and lesser trochanters", "Clavicle: greater and lesser trochanters"], ans: "A", rat: "Greater and lesser trochanters belong to the Femur (tuberosity is used for Humerus such as greater/lesser/deltoid tuberosity)." },
+      { n: 39, cat: "lower", src: "[Lower Limb • Femur Upper]", q: "Stating the bone name first, which features are on the upper end of the femur?", opts: ["Femur: head (with fovea for ligament of head), neck, greater and lesser trochanters, intertrochanteric line, trochanteric crest, quadrate tubercle, trochanteric fossa, retinacular foramina", "Femur: olecranon and trochlear notch", "Femur: medial malleolus and fibular facet", "Femur: acromion and coracoid processes"], ans: "A", rat: "State Femur first: its upper end has the head with fovea for ligament of head, neck, greater and lesser trochanters, intertrochanteric line anteriorly, and trochanteric crest, quadrate tubercle, and trochanteric fossa posteriorly." },
+      { n: 40, cat: "lower", src: "[Lower Limb • Femur Shaft & Lower]", q: "Stating the bone name first, which features are on the shaft and lower end of the femur?", opts: ["Femur: linea aspera, pectineal & spiral lines, gluteal tuberosity, popliteal surface, medial/lateral supracondylar ridges; lower end: medial/lateral condyles & epicondyles, patellar surface, intercondylar fossa/notch, groove for popliteus, adductor tubercle", "Tibia: soleal line and vertical line", "Fibula: lateral malleolus and rough triangle", "Radius: ulnar notch and styloid process"], ans: "A", rat: "State Femur first: shaft has linea aspera, pectineal and spiral lines, gluteal tuberosity, and popliteal surface between medial and lateral supracondylar ridges; lower end has medial/lateral condyles & epicondyles, patellar surface, intercondylar fossa/notch, groove for popliteus, and adductor tubercle." },
+      { n: 41, cat: "lower", src: "[Lower Limb • ICA Rule]", q: "In the tibial upper end slides and handwritten notes, how must ICA be written in the exam answer?", opts: ["Intercondylar area (written in full; never write the abbreviation ICA)", "ICA only", "Intertrochanteric crest", "Inferior costal angle"], ans: "A", rat: "Never write ICA as an abbreviation in the answer—always write Intercondylar area in full." },
+      { n: 42, cat: "lower", src: "[Lower Limb • Tibia Features]", q: "Stating the bone name first, which features belong to the tibia?", opts: ["Tibia: lateral and medial condyles, intercondylar area, tibial tuberosity, fibular facet proximally; anterior, medial, and interosseous/lateral borders plus soleal line, vertical line, and medial/lateral areas on shaft; medial malleolus and fibular notch distally", "Tibia: greater and lesser trochanters", "Tibia: head with facet for superior tibiofibular joint and lateral malleolus", "Tibia: glenoid cavity and spine"], ans: "A", rat: "State Tibia first: upper end has lateral and medial condyles, intercondylar area, tibial tuberosity, and fibular facet; shaft has anterior, medial, and interosseous borders and posterior surface with soleal line, vertical line, and medial/lateral areas; lower end has the medial malleolus and fibular notch." },
+      { n: 43, cat: "lower", src: "[Lower Limb • Malleoli]", q: "Which bone bears the medial malleolus, and which bone bears the lateral malleolus?", opts: ["Medial malleolus belongs to Tibia; Lateral malleolus belongs to Fibula", "Medial malleolus belongs to Fibula; Lateral malleolus belongs to Tibia", "Both belong to Femur", "Both belong to Radius"], ans: "A", rat: "Medial malleolus belongs to the Tibia, and lateral malleolus belongs to the Fibula." },
+      { n: 44, cat: "lower", src: "[Lower Limb • Fibula & Foot Tarsals]", q: "Which features belong to the fibula, and which tarsal bones form the foot skeleton in the slides?", opts: ["Fibula: head, neck, styloid process, facet for superior tibiofibular joint, lateral malleolus, articular facet for talus (ankle joint), rough triangle for inferior tibiofibular joint; Foot tarsals: calcaneus, talus, navicular, cuboid, cuneiforms", "Foot tarsals: scaphoid, lunate, triquetrum, pisiform", "Fibula: patellar surface and adductor tubercle", "Foot tarsals: manubrium, body, xiphoid"], ans: "A", rat: "Fibula has head, neck, styloid process, and facet for superior tibiofibular joint proximally, and lateral malleolus, articular facet for talus, and rough triangle for inferior tibiofibular joint distally; foot tarsals are calcaneus, talus, navicular, cuboid, and cuneiforms." },
+
+      // ==================== BODY SYSTEMS (45 - 60) ====================
+      { n: 45, cat: "systems", src: "[CVS • Heart Chambers]", q: "Which chambers form the base and the apex of the conical heart?", opts: ["Base is formed by both atria; apex is formed by the left ventricle", "Base is formed by the left ventricle; apex is formed by both atria", "Both base and apex are formed by the right atrium", "Apex is formed by the superior vena cava"], ans: "A", rat: "The heart is a hollow muscular conical organ with 4 chambers (2 atria, 2 ventricles), where the base is formed by both atria and the apex by the left ventricle." },
+      { n: 46, cat: "systems", src: "[CVS • Heart Vessels]", q: "Where do the right and left coronary arteries originate, and how do the three cardiac veins drain?", opts: ["Right and left coronary arteries arise from ascending aorta; great, middle, and small cardiac veins drain into coronary sinus -> right atrium", "Coronary arteries arise from descending aorta; veins drain into left ventricle", "Coronary arteries arise from pulmonary trunk; veins drain into left atrium", "Coronary arteries arise from radial artery; veins drain into aorta"], ans: "A", rat: "Arterial supply is via right and left coronary arteries from the ascending aorta; venous drainage is via great, middle, and small cardiac veins into the coronary sinus, which ends in the right atrium." },
+      { n: 47, cat: "systems", src: "[Respiratory • Tracts]", q: "How is the respiratory system divided into upper and lower respiratory tracts?", opts: ["Upper: nose, pharynx, larynx; Lower: trachea, bronchial tree, lungs", "Upper: trachea, bronchi, lungs; Lower: nose, pharynx, larynx", "Upper: alveoli and diaphragm only; Lower: nasal cavity only", "Upper: esophagus and stomach; Lower: liver and pancreas"], ans: "A", rat: "Upper respiratory tract = nose, pharynx, and larynx; Lower respiratory tract = trachea, bronchial tree, and lungs." },
+      { n: 48, cat: "systems", src: "[Respiratory • Pharynx & Larynx]", q: "What are the three subdivisions of the pharynx, and what connects the pharynx to the trachea?", opts: ["Nasopharynx (behind nose), oropharynx (behind mouth), laryngopharynx (behind larynx); larynx connects pharynx to trachea", "Nasopharynx, bronchioles, alveoli; esophagus connects pharynx to trachea", "Hard palate, soft palate, tongue; epiglottis connects pharynx to stomach", "Cardia, fundus, pylorus; trachea connects mouth to stomach"], ans: "A", rat: "The pharynx extends from the base of the skull to the 6th cervical vertebra and has 3 parts (nasopharynx behind nose, oropharynx behind mouth, laryngopharynx behind larynx), while the larynx in the neck connects pharynx to trachea." },
+      { n: 49, cat: "systems", src: "[Respiratory • Bronchi]", q: "Why do inhaled foreign bodies usually pass into the right lung, and what forms the trachea?", opts: ["Right principal bronchus is shorter, wider, and more in line with the trachea; trachea has 15–20 C-shaped hyaline cartilage rings", "Left bronchus is wider and straighter; trachea has complete bony rings", "Right bronchus is longer and narrower; trachea has no cartilage", "Trachea divides into three bronchi"], ans: "A", rat: "The trachea consists of 15–20 C-shaped hyaline cartilage rings and divides into right and left principal bronchi; the right bronchus is shorter, wider, and more in line with the trachea, so inhaled foreign bodies usually pass to the right lung." },
+      { n: 50, cat: "systems", src: "[Respiratory • Lungs]", q: "How do the right lung and left lung differ in length, thickness, fissures, and lobes?", opts: ["Right lung: short, broad, 2 fissures (oblique & transverse), 3 lobes (superior, middle, inferior); Left lung: tall, narrow, 1 fissure (oblique), 2 lobes (superior & inferior) with cardiac notch & lingula", "Right lung: tall, narrow, 1 fissure, 2 lobes; Left lung: short, broad, 2 fissures, 3 lobes", "Both lungs have 3 lobes and a cardiac notch", "Left lung has a transverse fissure and 3 lobes"], ans: "A", rat: "Right lung is short and broad with 2 fissures (oblique and transverse) and 3 lobes (superior, middle, inferior); left lung is tall and narrow with 1 fissure (oblique), 2 lobes (superior and inferior), cardiac notch, and lingula." },
+      { n: 51, cat: "systems", src: "[Digestive • Parts]", q: "What are the two main divisions of the digestive system in the lecture slides?", opts: ["Alimentary canal (mouth, pharynx, esophagus, stomach, small and large intestine) and digestive glands (liver, pancreas, salivary glands)", "Trachea and lungs only", "Kidneys and urinary bladder only", "Testes and ovaries only"], ans: "A", rat: "The digestive system comprises the alimentary canal (mouth/oral cavity, pharynx, esophagus, stomach, small intestine, large intestine) and digestive glands (liver, pancreas, salivary glands)." },
+      { n: 52, cat: "systems", src: "[Digestive • Stomach]", q: "Which shape, location, ends, and curvatures characterize the stomach?", opts: ["J-shaped in upper left abdomen; cardiac (upper) & pyloric (lower) ends; lesser curvature (right) & greater curvature (left); cardiac (fundus & body) & pyloric parts; HCl and digestive enzymes", "C-shaped in right lower abdomen; 4 parts only; no acid secretion", "Straight 25 cm tube in thorax; secretes bile only", "Located in pelvic cavity behind bladder"], ans: "A", rat: "The stomach is the most dilated part of the alimentary canal in the upper left abdomen, J-shaped with cardiac and pyloric ends, lesser (right) and greater (left) curvatures, cardiac (fundus and body) and pyloric parts, secreting HCl and digestive enzymes." },
+      { n: 53, cat: "systems", src: "[Digestive • Intestines]", q: "What are the lengths and parts of the esophagus, small intestine, and large intestine?", opts: ["Esophagus ~25 cm; small intestine ~6 m (duodenum ~25 cm C-shaped/4 parts, jejunum ~2/5, ileum ~3/5 ending at cecum); large intestine ~1.5 m around small intestine", "Esophagus ~6 m; small intestine ~25 cm; large intestine ~6 m", "Small intestine is ~1.5 m; large intestine is ~6 m", "Duodenum is the distal 3/5 of the small intestine"], ans: "A", rat: "Esophagus is ~25 cm; small intestine is a coiled tube ~6 m long (duodenum ~25 cm C-shaped in 4 parts, jejunum ~2/5, ileum ~3/5 ending at cecum); large intestine is ~1.5 m around the small intestine with sacculations (cecum, vermiform appendix, ascending colon, right colic flexure, transverse colon, left colic flexure, descending colon, pelvic/sigmoid colon, rectum, anal canal)." },
+      { n: 54, cat: "systems", src: "[Digestive • Glands]", q: "Compare the parotid, submandibular, and sublingual salivary glands in site, size, duct opening, and secretion.", opts: ["Parotid: largest, side of face behind mandible, watery secretion, duct to vestibule of mouth; Submandibular: below mandible, viscid; Sublingual: smallest, floor of mouth, viscid", "Sublingual: largest, watery; Parotid: smallest, viscid", "All three have watery secretion and open under the tongue", "Parotid lies below the diaphragm"], ans: "A", rat: "Of the 3 pairs of salivary glands: Parotid is largest (side of face behind mandible, watery secretion, opens into vestibule of mouth); Submandibular is below mandible (viscid); Sublingual is smallest on floor of mouth (viscid)." },
+      { n: 55, cat: "systems", src: "[Digestive • Liver & Pancreas]", q: "What are the weight, site, and gallbladder relation of the liver, and the parts of the pancreas?", opts: ["Liver ~1.5 kg in right upper abdomen with pear-shaped gallbladder on inferior surface; pancreas is soft lobulated organ across posterior abdominal wall with head, neck, body, and tail", "Liver ~6 kg in left lower abdomen; pancreas has only head and tail", "Gallbladder lies on superior surface of liver; pancreas lies in thorax", "Liver is smaller than the pancreas"], ans: "A", rat: "The liver is the largest gland (~1.5 kg) in the right upper abdomen with the pear-shaped gallbladder on its inferior surface; the pancreas lies transversely across the posterior abdominal wall with head, neck, body, and tail." },
+      { n: 56, cat: "systems", src: "[Urogenital • Urinary Tract]", q: "What are the parts of the urinary tract, the length of each ureter, and the shape/surfaces/angles of the urinary bladder?", opts: ["Kidneys (2, bean-shaped), ureters (2, ~25 cm), pyramidal urinary bladder (4 angles: anterior/apex, inferior/neck, 2 posterosuperior; 4 triangular surfaces: posterior/base, superior, 2 inferolateral), and urethra", "Kidneys (1), ureters (~4 cm), spherical bladder with 2 surfaces", "Ureters are ~6 m long and carry urine from bladder to kidney", "Bladder has 6 angles and 6 square surfaces"], ans: "A", rat: "The urinary tract has 2 bean-shaped kidneys, 2 ureters (~25 cm fibromuscular tubes from kidney to bladder), pyramidal urinary bladder (4 angles and 4 triangular surfaces), and urethra." },
+      { n: 57, cat: "systems", src: "[Urogenital • Male Urethra]", q: "What is the approximate length of the male urethra, and what are its three parts and their lengths?", opts: ["About 20 cm total: Prostatic (4.5 cm), Membranous (1.5 cm), and Penile / spongy (15 cm)", "About 4 cm total: Prostatic (1 cm), Membranous (2 cm), and Penile (1 cm)", "About 25 cm total: 2 parts only", "About 10 cm total: 4 parts"], ans: "A", rat: "The male urethra measures about 20 cm and is divided into 3 parts: prostatic (4.5 cm), membranous (1.5 cm), and penile/spongy (15 cm), whereas the female urethra measures about 4 cm (1.5 inches)." },
+      { n: 58, cat: "systems", src: "[Urogenital • Female Urethra]", q: "What is the approximate length of the female urethra?", opts: ["About 4 cm (1.5 inches)", "About 20 cm (8 inches)", "About 25 cm (10 inches)", "About 10 cm (4 inches)"], ans: "A", rat: "The female urethra measures about 4 cm (1.5 inches), compared with about 20 cm in the male." },
+      { n: 59, cat: "systems", src: "[Urogenital • Male Genital]", q: "In the male genital system, what are the 1ry sex organs, 2ry sex organs, and accessory glands?", opts: ["1ry: 2 testes in scrotum (sperms & testosterone); 2ry: epididymis (head, body, tail), vas deferens (joins seminal vesicle duct -> ejaculatory duct), ejaculatory ducts, urethra, accessory glands (seminal vesicle, prostate, bulbourethral/Cowper)", "1ry: prostate and epididymis; 2ry: 2 testes only", "Seminal vesicle duct joins vas deferens to form ureter", "Prostate ducts open into the gallbladder"], ans: "A", rat: "Male 1ry sex organs are two testes in the scrotum (sperm production & testosterone secretion); 2ry sex organs include epididymis (head, body, tail), vas deferens (unites with seminal vesicle duct to form ejaculatory duct), ejaculatory ducts, urethra (carries sperms to exterior), and accessory glands (seminal vesicle, prostate, bulbourethral/Cowper)." },
+      { n: 60, cat: "systems", src: "[Urogenital • Female Genital]", q: "In the female genital system, what are the 1ry and 2ry sex organs, uterine tube length/parts, and vaginal wall lengths?", opts: ["1ry: 2 ovaries in pelvis; 2ry: uterine tubes (~10 cm: infundibulum, ampulla, isthmus, intramural), uterus (fundus, body/corpus, cervix), vagina (anterior wall 7.5 cm, posterior wall 10 cm)", "Uterine tube ~25 cm; vagina anterior wall 20 cm and posterior wall 4 cm", "1ry: uterus; 2ry: ovaries", "Uterus has only body and cervix with no fundus"], ans: "A", rat: "Female 1ry sex organs are two ovaries in the pelvis; 2ry sex organs are uterine tubes (~10 cm: infundibulum, ampulla, isthmus, intramural part), uterus (fundus, body/corpus, cervix), and vagina (anterior wall 7.5 cm, posterior wall 10 cm), plus external genital organs." }
+    ];
+
+    const ANATOMY_ESSAYS = [
+      { n: 1, cat: "essay", src: "[Essay • Exam Rules]", q: "State all practical and written exam rules from the notes and handwritten sheet.", ansHtml: `<ul>
+        <li><strong>Practical Stations:</strong> 5 stations = 25 marks total (5 questions per station).</li>
+        <li><strong>Bone First &amp; Typical Rib:</strong> Whenever an arrow points to any part or feature on a bone, state the <strong>bone name first</strong>; when a rib is involved, specify <strong>Typical Rib</strong> when applicable (3rd–9th ribs).</li>
+        <li><strong>Tuberosity vs. Trochanter &amp; ICA Rule:</strong> Tuberosity is on Humerus (greater, lesser, deltoid) and other bones; Trochanter (greater, lesser) is on Femur. Never write <strong>ICA</strong> as an abbreviation in the answer—always write <strong>Intercondylar area</strong> in full.</li>
+        <li><strong>Joints, Malleoli &amp; Handwritten Abbreviations:</strong> Always state the <strong>type</strong> after naming a joint. Medial malleolus = Tibia; Lateral malleolus = Fibula. PSIS = Posterior superior iliac spine, PIIS = Posterior inferior iliac spine, ASIS = Anterior superior iliac spine, AIIS = Anterior inferior iliac spine, ICA = Intercondylar area.</li>
+      </ul>` },
+      { n: 2, cat: "essay", src: "[Essay • Thoracic Cage]", q: "Describe the components of the thoracic cage, parts/junctions of the sternum, and classification of ribs.", ansHtml: `<ul>
+        <li><strong>Thoracic Cage:</strong> Formed of the sternum, 12 pairs of ribs and their costal cartilages, and 12 thoracic vertebrae.</li>
+        <li><strong>Sternum:</strong> Consists of manubrium, body, and xiphoid process; manubrio-sternal junction aligns with the 2nd costal cartilage, xiphi-sternal junction with the 7th costal cartilage, and 2nd–7th ribs attach along the sternum/costal cartilages.</li>
+        <li><strong>Rib Classification:</strong> By relation to sternum: True ribs (1–7, join sternum directly via costal cartilages), False ribs (8–10, costal cartilages join each other and 7th costal cartilage), Floating ribs (11–12, anterior ends free). By structure: Typical ribs (3rd–9th, general features including posterior end, costal groove, cup-shaped anterior end) vs. Atypical ribs (1st, 2nd, 10th, 11th, 12th, special features).</li>
+      </ul>` },
+      { n: 3, cat: "essay", src: "[Essay • Vertebral Column]", q: "Describe the vertebral column structure, length, functions, general parts of a vertebra, and regional features.", ansHtml: `<ul>
+        <li><strong>Vertebral Column:</strong> About 70 cm long in an adult male, formed of 33 vertebrae in 5 regions: Cervical (7), Thoracic (12), Lumbar (5), Sacrum (5, fused), and Coccyx (4, fused). Functions: central body axis, protects spinal cord against trauma, transmits body weight to lower limbs.</li>
+        <li><strong>Vertebra Structure:</strong> Vertebral body and vertebral arch (2 pedicles, 2 laminae, 2 transverse processes, 2 superior articular processes, 2 inferior articular processes, spinous process).</li>
+        <li><strong>Regional Features:</strong> All cervical vertebrae have a foramen in the transverse process (including atlas 1st and axis 2nd); thoracic vertebrae have costal facets on bodies and transverse processes for ribs; lumbar vertebrae have large bodies and spinous/transverse/articular processes; sacrum is formed of 5 fused sacral vertebrae.</li>
+      </ul>` },
+      { n: 4, cat: "essay", src: "[Essay • Skull Normae]", q: "List the five skull normae and summarize the key features of Norma verticalis, Norma occipitalis, Norma frontalis, and Norma lateralis.", ansHtml: `<ul>
+        <li><strong>Skull &amp; Five Normae:</strong> Skull = cranium (united by sutural joints) + mandible; viewed from Norma verticalis (above), Norma occipitalis (behind), Norma frontalis (front), Norma lateralis (side), and Norma basalis (base).</li>
+        <li><strong>Norma Verticalis &amp; Occipitalis:</strong> Verticalis has frontal, 2 parietal, and occipital bones, coronal, sagittal, and lambdoid sutures, Bregma (anterior fontanelle at birth), Lambda (posterior fontanelle at birth), and parietal emissary foramen. Occipitalis shows parietal, occipital, and temporal (mastoid) bones, sagittal, lambdoid, parieto-mastoid, and occipito-mastoid sutures, external occipital protuberance, highest/superior/inferior nuchal lines, mastoid foramen, external occipital crest, and asterion.</li>
+        <li><strong>Norma Frontalis &amp; Lateralis:</strong> Frontalis shows frontal, nasal, zygomatic, maxilla, inferior concha, nasal septum, and mandible with supraorbital, infraorbital, and mental foramina. Lateralis shows Pterion (meeting of 4 bones: frontal, parietal, temporal, greater wing of sphenoid) and Asterion (meeting of 3 bones: parietal, occipital, temporal), external auditory meatus, mastoid process, and styloid process.</li>
+      </ul>` },
+      { n: 5, cat: "essay", src: "[Essay • Mandible]", q: "Describe the body and ramus of the mandible and their key anatomical features.", ansHtml: `<ul>
+        <li><strong>Mandible Overview:</strong> Skeleton of the lower jaw formed of a horseshoe-shaped body and 2 rami connected at the angle.</li>
+        <li><strong>Body of Mandible:</strong> Upper border = alveolar margin (carries teeth); lower border = base. Outer surface: mental protuberance, mental foramen, oblique line. Inner surface: mylohyoid line, sublingual fossa above (for sublingual salivary gland), submandibular fossa below (for submandibular salivary gland), and genial tubercles.</li>
+        <li><strong>Ramus of Mandible:</strong> Anterior and posterior borders; outer surface (flat); inner surface (mandibular foramen leading to mandibular canal ending at mental foramen, lingula overlapping mandibular foramen, mylohyoid groove); upper end with coronoid process anteriorly and condylar process posteriorly (head, neck, and pterygoid fovea anteriorly on neck), separated by the mandibular notch.</li>
+      </ul>` },
+      { n: 6, cat: "essay", src: "[Essay • Clavicle & Scapula]", q: "Compare the features, articulations, and joint types of the clavicle and scapula.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Bone</th><th>Type &amp; Key Features</th><th>Articulations &amp; Joint Types</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Clavicle</strong></td><td>Long bone; medial (sternal) and lateral (acromial) ends; smooth superior and rough inferior surfaces; anterior and posterior borders; 2 convexities (medial 2/3 convex anteriorly, lateral 1/3 convex posteriorly); inferior features: costal tuberosity/impression for costoclavicular ligament, subclavian groove, conoid tubercle, trapezoid line.</td><td>Medial end with manubrium sterni at <strong>sternoclavicular joint</strong> (synovial saddle); lateral end with acromion of scapula at <strong>acromioclavicular joint</strong> (synovial plane).</td></tr>
+          <tr><td><strong>Scapula</strong></td><td>Flat bone; 2 surfaces (ventral/costal with subscapular fossa; dorsal with supraspinous and infraspinous fossae separated by spine), 3 borders (upper, medial, lateral), 3 processes (acromion, coracoid, spine), 3 angles (superior, inferior, lateral with glenoid cavity).</td><td>Acromion with clavicle (acromioclavicular joint — synovial plane); glenoid cavity with head of humerus at <strong>shoulder (glenohumeral) joint</strong> (synovial ball and socket).</td></tr>
+        </tbody>
+      </table></div>` },
+      { n: 7, cat: "essay", src: "[Essay • Humerus]", q: "Describe the upper end, shaft, lower end, and articulations of the humerus (stating the bone name first).", ansHtml: `<ul>
+        <li><strong>Humerus Upper End:</strong> Head, anatomical neck, surgical neck, greater tuberosity (with upper, middle, and lower impressions posteriorly), lesser tuberosity, and intertubercular (bicipital) groove with medial and lateral lips.</li>
+        <li><strong>Humerus Shaft &amp; Lower End:</strong> Shaft has 3 borders (anterior, medial, lateral) and 3 surfaces, featuring deltoid tuberosity and spiral (radial) groove. Lower end features capitulum, trochlea, medial and lateral epicondyles, medial and lateral supracondylar ridges, radial fossa, coronoid fossa, and olecranon fossa.</li>
+        <li><strong>Articulations:</strong> Head articulates with glenoid cavity of scapula at the <strong>shoulder joint</strong> (synovial ball and socket); lower end (trochlea, capitulum) articulates with forearm bones (trochlear notch of ulna, head of radius) at the <strong>elbow joint</strong> (synovial hinge).</li>
+      </ul>` },
+      { n: 8, cat: "essay", src: "[Essay • Radius, Ulna & Hand]", q: "Compare the radius and ulna, state the forearm joint types, and list the carpal bones from the thumb side.", ansHtml: `<ul>
+        <li><strong>Radius (Lateral Forearm Bone):</strong> Long bone with upper end (head, neck, radial tuberosity), shaft (3 borders, 3 surfaces, interosseous border), and lower end (styloid process, ulnar notch, anterior smooth surface, posterior rough surface).</li>
+        <li><strong>Ulna (Medial Forearm Bone):</strong> Long bone with upper end (olecranon, coronoid process, trochlear/semilunar notch, radial notch), shaft (3 borders, 3 surfaces), and lower end (head of ulna, styloid process).</li>
+        <li><strong>Forearm &amp; Wrist Joints:</strong> Elbow joint (synovial hinge), superior radio-ulnar joint (synovial pivot), intermediate radio-ulnar (interosseous membrane), inferior radio-ulnar joint, and wrist joint (synovial ellipsoid).</li>
+        <li><strong>Carpals (Counted from Thumb):</strong> Proximal row: Scaphoid, Lunate, Triquetrum, Pisiform; Distal row: Trapezium, Trapezoid, Capitate, Hamate.</li>
+      </ul>` },
+      { n: 9, cat: "essay", src: "[Essay • Sacrum & Hip Bone]", q: "Summarize the sacrum, hip bone components, pelvic joints with their types, and handwritten spine/knee abbreviations.", ansHtml: `<ul>
+        <li><strong>Sacrum &amp; Pelvic Joints:</strong> Formed by fusion of 5 sacral vertebrae; anterior surface has promontory, anterior sacral foramina, and ala; posterior surface has sacral canal, posterior sacral foramina, sacral hiatus, and coccyx; lateral surface has auricular surface. Sacroiliac joint = synovial plane; sacrococcygeal joint = secondary cartilaginous; symphysis pubis = secondary cartilaginous.</li>
+        <li><strong>Hip Bone:</strong> Formed of ilium, ischium, and pubic bone meeting at the acetabulum (lunate surface, acetabular fossa, acetabular notch) with obturator foramen. Ilium has iliac crest (outer lip with tubercle, intermediate area, inner lip), ASIS, AIIS, PSIS, PIIS, greater sciatic notch, arcuate line, gluteal surface (posterior, anterior, inferior gluteal lines), iliac fossa, iliac tuberosity, auricular surface, pelvic surface, iliopubic eminence. Ischium has spine, lesser sciatic notch, tuberosity, body, ramus; Pubis has superior/inferior rami, body, pubic tubercle, pubic crest, pectineal line/surface.</li>
+        <li><strong>Handwritten Notes:</strong> PSIS = Posterior superior iliac spine; PIIS = Posterior inferior iliac spine; ASIS = Anterior superior iliac spine; AIIS = Anterior inferior iliac spine; ICA = Intercondylar area (write in full, never as abbreviation).</li>
+      </ul>` },
+      { n: 10, cat: "essay", src: "[Essay • Femur, Tibia & Fibula]", q: "Compare the femur, tibia, and fibula, including trochanters vs. tuberosities, intercondylar area, and medial vs. lateral malleolus.", ansHtml: `<ul>
+        <li><strong>Femur:</strong> Longest bone of the body (thigh). Upper end: head with fovea for ligament of head, neck, greater and lesser trochanters, intertrochanteric line, trochanteric crest, quadrate tubercle, trochanteric fossa. Shaft: linea aspera, gluteal tuberosity, pectineal and spiral lines, popliteal surface, medial/lateral supracondylar ridges. Lower end: medial and lateral condyles and epicondyles, patellar surface, intercondylar fossa/notch, groove for popliteus, adductor tubercle.</li>
+        <li><strong>Tibia:</strong> Upper end has lateral and medial condyles, intercondylar area (write in full, not ICA), tibial tuberosity, and fibular facet; shaft has anterior, medial, and interosseous/lateral borders and posterior surface with soleal line, vertical line, and medial/lateral areas; lower end has the <strong>medial malleolus</strong> and fibular notch.</li>
+        <li><strong>Fibula:</strong> Upper end has head, neck, styloid process, and facet for superior tibiofibular joint; shaft has borders/surfaces and interosseous membrane relation; lower end has the <strong>lateral malleolus</strong>, articular facet for talus (ankle joint), and rough triangle for inferior tibiofibular joint.</li>
+      </ul>` },
+      { n: 11, cat: "essay", src: "[Essay • Foot Tarsals]", q: "Identify the tarsal bones of the foot shown in the lecture slides and distinguish foot tarsals from hand carpals.", ansHtml: `<ul>
+        <li><strong>Foot Tarsals:</strong> Calcaneus, Talus, Navicular, Cuboid, and Cuneiforms (articulating anteriorly with metatarsals).</li>
+        <li><strong>Hand Carpals vs. Foot Tarsals:</strong> Hand carpals are counted from the thumb side (proximal: scaphoid, lunate, triquetrum, pisiform; distal: trapezium, trapezoid, capitate, hamate), whereas foot tarsals form the hindfoot/midfoot (calcaneus, talus, navicular, cuboid, cuneiforms).</li>
+      </ul>` },
+      { n: 12, cat: "essay", src: "[Essay • Heart]", q: "Describe the shape, chambers, base/apex, arterial supply, and venous drainage of the heart.", ansHtml: `<ul>
+        <li><strong>Shape &amp; Chambers:</strong> Hollow muscular conical organ with 4 chambers (2 atria and 2 ventricles), apex, base, 4 surfaces, and 4 borders; base is formed by both atria and apex by the left ventricle.</li>
+        <li><strong>Blood Supply:</strong> Right and left coronary arteries arise from the ascending aorta; venous drainage is via 3 cardiac veins (great, middle, and small cardiac veins) draining into the coronary sinus, which ends in the right atrium.</li>
+      </ul>` },
+      { n: 13, cat: "essay", src: "[Essay • Respiratory]", q: "Compare the right and left lungs and principal bronchi, and outline the parts of the respiratory tract.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Feature</th><th>Right Lung &amp; Bronchus</th><th>Left Lung &amp; Bronchus</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Shape &amp; Size</strong></td><td>Short and broad; right bronchus is shorter, wider, and more in line with trachea (foreign bodies usually enter right lung).</td><td>Tall and narrow; has cardiac notch and lingula.</td></tr>
+          <tr><td><strong>Fissures &amp; Lobes</strong></td><td>Two fissures (oblique and transverse); three lobes (superior, middle, inferior).</td><td>One fissure (oblique); two lobes (superior and inferior).</td></tr>
+          <tr><td><strong>Tract Overview</strong></td><td colspan="2">Upper tract: nose, pharynx (nasopharynx, oropharynx, laryngopharynx), larynx. Lower tract: trachea (15–20 C-shaped hyaline cartilage rings), bronchial tree, lungs.</td></tr>
+        </tbody>
+      </table></div>` },
+      { n: 14, cat: "essay", src: "[Essay • Digestive]", q: "Summarize the alimentary canal (esophagus, stomach, small and large intestines) and digestive glands (liver, pancreas, salivary glands).", ansHtml: `<ul>
+        <li><strong>Esophagus &amp; Stomach:</strong> Esophagus ~25 cm; J-shaped stomach in upper left abdomen has cardiac (upper) and pyloric (lower) ends, lesser (right) and greater (left) curvatures, cardiac part (fundus and body) and pyloric part, secreting HCl and digestive enzymes.</li>
+        <li><strong>Small &amp; Large Intestine:</strong> Coiled small intestine ~6 m (duodenum ~25 cm C-shaped in 4 parts, jejunum ~2/5, ileum ~3/5 ending at cecum); large intestine ~1.5 m surrounding small intestine with sacculations (cecum, vermiform appendix, ascending colon, right colic flexure, transverse colon, left colic flexure, descending colon, pelvic/sigmoid colon, rectum, anal canal).</li>
+        <li><strong>Glands:</strong> Liver (~1.5 kg, largest gland, right upper abdomen, pear-shaped gallbladder on inferior surface); pancreas transversely across posterior abdominal wall (head, neck, body, tail); 3 pairs of salivary glands: parotid (largest, behind mandible, watery, opens into vestibule of mouth), submandibular (below mandible, viscid), sublingual (smallest, floor of mouth, viscid).</li>
+      </ul>` },
+      { n: 15, cat: "essay", src: "[Essay • Urogenital]", q: "Summarize the urinary system (including male and female urethra lengths) and the male and female genital systems.", ansHtml: `<ul>
+        <li><strong>Urinary System:</strong> 2 bean-shaped kidneys, 2 ureters (~25 cm from kidney to bladder), pyramidal urinary bladder (4 angles: anterior/apex, inferior/neck, 2 posterosuperior; 4 triangular surfaces: posterior/base, superior, 2 inferolateral), and urethra: male urethra ~20 cm (prostatic 4.5 cm, membranous 1.5 cm, penile/spongy 15 cm); female urethra ~4 cm (1.5 inches).</li>
+        <li><strong>Male Genital System:</strong> 1ry: 2 testes in scrotum (sperms &amp; testosterone); 2ry: epididymis (head, body, tail along posterior border of testis), vas deferens (continuation of epididymal tail, joins seminal vesicle duct to form ejaculatory duct), ejaculatory ducts, urethra (carries sperms to exterior), and accessory glands (seminal vesicle, prostate, bulbourethral/Cowper gland), plus scrotum and penis.</li>
+        <li><strong>Female Genital System:</strong> 1ry: 2 ovaries in pelvis; 2ry: uterine tubes (~10 cm: infundibulum, ampulla, isthmus, intramural part), uterus (fundus, body/corpus, cervix), vagina (anterior wall 7.5 cm, posterior wall 10 cm), and external genital organs.</li>
+      </ul>` }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+      document.getElementById('scorePill').textContent = `Score: ${solvedSet.size} / ${ANATOMY_MCQS.length}`;
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = ANATOMY_ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(ANATOMY_MCQS);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || ['axial', 'upper', 'lower', 'systems'].includes(view)), filterCat: ['axial', 'upper', 'lower', 'systems'].includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay'), filterCat: null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('physio-container-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('physio-container-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = shuffleArray(ANATOMY_MCQS);
+    renderAll();
+  </script>
+</body>
+</html>

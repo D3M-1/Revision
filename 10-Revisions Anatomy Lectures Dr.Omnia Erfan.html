@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anatomy Revision (Dr. Omnia Sameer Erfan) - Complete Chronological Exam Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #475569; --text-option: #1e293b; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #cbd5e1;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #13294b; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #f1f5f9; --text-strong: #ffffff; --text-muted: #cbd5e1; --text-option: #f8fafc; --text-rationale: #ffffff;
+      --border-card: #244375; --border-note: #244375; --border-option: #2c528c;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #5c1414; --incorrect-border: #f87171; --incorrect-text: #fecaca;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ SINGLE-ROW 5-BUTTON CENTERED TOOLBAR ============ */
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .btn {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.88; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-flex; justify-content: center; }
+    .dropdown-content { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 210px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: center; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .score-pill { padding: 8px 12px; border-radius: 6px; background: var(--bg-option); border: 1.5px solid var(--border-card); color: var(--text-strong); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+    /* ============ CENTERED HEADER ============ */
+    .header {
+      background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #d4a017;
+      border-right: 6px solid #d4a017;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info { width: 100%; text-align: center; }
+    .institution-info h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 3px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; text-align: center; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ NOTES SECTION ============ */
+    .notes-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .notes-heading { font-size: 13px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 10px; text-align: center; }
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .notes-list li { font-size: 12.2px; color: var(--text-main); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
+    .note-bullet { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .note-ar-sub { display: block; direction: rtl; text-align: right; color: var(--text-muted); font-size: 11.8px; margin-top: 2px; font-weight: 500; }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); color: var(--text-main); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background-color: #0b1a33; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background-color: #f0b429; background-image: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #162e54; color: #f0b429; border-color: #2c528c; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; direction: ltr; text-align: left; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; direction: ltr; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 40px; line-height: 1.35; direction: ltr; text-align: left; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.65); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .rationale-en { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; direction: ltr; text-align: left; }
+    .rationale-ar { color: var(--text-rationale); font-size: 12px; line-height: 1.55; direction: rtl; text-align: right; margin-top: 4px; font-weight: 600; border-top: 1px dashed rgba(212,160,23,0.4); padding-top: 4px; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; direction: ltr; text-align: left; }
+    .essay-answer li { margin-bottom: 6px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; direction: ltr; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .notes-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale-en, .rationale-ar { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-number { background-color: #0b1a33 !important; background-image: none !important; color: #ffffff !important; border: 1.5px solid #d4a017 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-origin { background-color: #eef4fb !important; color: #1e3a6b !important; border-color: #b8c8de !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Single-Row 5-Button Centered Toolbar -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Anatomy Revision (Dr. Omnia Sameer Erfan)</h1>
+          <h2>MedRecap | Complete Chronological Exam Bank &amp; Study Guide</h2>
+          <div class="exam-tag">NOTES + 72 MCQS + 18 ESSAYS • CHRONOLOGICAL [00:02:55 – 01:43:42]</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>General Anatomy</strong>
+        </div>
+        <div class="detail-item">
+          <span>INSTRUCTOR</span>
+          <strong>Dr. Omnia Sameer Erfan</strong>
+        </div>
+        <div class="detail-item">
+          <span>ORDERING</span>
+          <strong>Chronological [HH:MM:SS]</strong>
+        </div>
+        <div class="detail-item">
+          <span>ANSWER KEYS</span>
+          <strong>Randomized A/B/C/D • Balanced</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search timestamp [HH:MM:SS], skin, joints, heart, vessels, respiratory, CNS, endocrine, GIT, scalp, face..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="handleViewChange()">
+        <option value="all">All Sections (Notes + 72 MCQs + 18 Essays)</option>
+        <option value="chrono">Reset Chronological Order</option>
+        <option value="notes">Notes (Intro, Exam Strategy &amp; Key Highlights)</option>
+        <option value="basics_joints">Terminology, Skeleton, Skin, Fascia, Muscles &amp; Joints</option>
+        <option value="cardio_resp">Cardiovascular &amp; Respiratory Systems</option>
+        <option value="nervous_viscera">Nervous, Endocrine, GIT, Lymphatic &amp; Urinary</option>
+        <option value="head_limbs_cases">Scalp, Face, Great Vessels, Limbs &amp; High-Yield Cases</option>
+        <option value="essay">Essay &amp; Comparison Questions (18)</option>
+      </select>
+      <div class="score-pill" id="scorePill">Score: 0 / 72</div>
+    </div>
+
+<!-- NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>Notes: Key Highlights</span>
+        <span>Dr. Omnia Sameer Erfan • Anatomy</span>
+      </div>
+      <div class="notes-box filterable-item" data-cat="notes">
+        <div class="notes-heading">NOTES — QUICK REVISION SUMMARY</div>
+        <ul class="notes-list">
+          <li><span class="note-bullet">✦</span><div><strong>Exam Tip:</strong> Dissect multi-part questions, stay calm on unfamiliar case words, avoid mixing nerves with vessels, and repeat the post-scalp section (scalp, face, vessels, joints).<span class="note-ar-sub">فصّص المطلوب في السؤال ولا تتوتر من الكلمات الصعبة، ولا تخلط الأعصاب بالأوعية، وكرر الجزء الأخير (الاسكالب، الوجه، الأوعية، المفاصل).</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Skin, Fascia, Muscles &amp; Joints:</strong> Epidermis is avascular; dermis has glands/follicles/vessels and Langer's lines (circumferential on trunk, vertical on limbs). Deep fascia forms septa, retinacula, and aponeuroses. Joints are fibrous, cartilaginous (primary hyaline/no movement vs. secondary fibrocartilage/slight movement), or synovial (plane, ball-and-socket, hinge, pivot, ellipsoid/condyloid, saddle, bicondylar).<span class="note-ar-sub">البشرة بلا أوعية والأدمة بها الغدد والشعر وخطوط لانجر؛ والفاشيا العميقة تصنع الحواجز والقوابض والأبونيوروزيس؛ والمفاصل ليفية وغضروفية وزلالية.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Systems Overview:</strong> Right heart is deoxygenated and left is oxygenated (pulmonary vessels opposite). Respiratory runs nose/sinuses → pharynx → larynx → trachea (C6–T4) → bronchi (right shorter/wider/more vertical) → lungs. Brainstem top-to-bottom: midbrain, pons, medulla; spinal cord ends at L1 (31 pairs). Endocrine, GIT (~6 m; ileum to cecum via ileocecal valve), lymph nodes, and urinary (ureter ~25 cm; male urethra ~20 cm, female ~4 cm).<span class="note-ar-sub">القلب يمين غير مؤكسج ويسار مؤكسج؛ التنفسي بالترتيب والشعبة اليمنى أوسع وأقصر وأكثر استقامة؛ جذع الدماغ من أعلى لأسفل؛ والحبل الشوكي ينتهي عند L1، مع ملخص الغدد والهضمي واللمفاوي والبولي.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Scalp, Face, Great Vessels &amp; Limb Joints:</strong> Scalp = S-C-A-L-P (loose tissue = danger layer). Facial muscles via CN VII; sensory face via trigeminal (ophthalmic, maxillary, mandibular) &amp; cervical plexus. Common carotid bifurcates at C3–C4; SVC forms at right 1st costal cartilage; subtalar joint handles inversion/eversion.<span class="note-ar-sub">طبقات الاسكالب، عضلات الوجه بالعصب السابع والإحساس بالثلاثي التوائم والضفيرة العنقية، وانقسام السباتي عند C3–C4، والوريد الأجوف العلوي، والانقلاب للداخل والخارج في المفصل تحت الطللي.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>Multiple-Choice Questions (72 MCQs • Randomized Keys A/B/C/D)</span>
+        <span>Dr. Omnia Sameer Erfan • Anatomy</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>Essay &amp; Comparison Questions (18 Questions • Chronological)</span>
+        <span>Dr. Omnia Sameer Erfan • Anatomy</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">Anatomy Revision (Dr. Omnia Sameer Erfan) | MedRecap Exam Bank</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const RAW_MCQS = [
+      { n: 1, sec: 175, cat: "basics_joints", src: "[00:02:55 • Intro & Terminology]", opts: ["Terminology is largely MCQ-oriented and straightforward by the end of the course", "Terminology requires memorizing only essay definitions", "Terminology is completely excluded from all exam formats", "Terminology replaces all system anatomy"], ans: "A", q: "How does Dr. Omnia characterize terminology at the beginning of the revision lecture?", rat: "Dr. Omnia notes that terminology is straightforward by the end of the year and mainly comes as MCQs.", ratAr: "توضح د. أمنية أن المصطلحات التشريحية أصبحت واضحة في نهاية العام وغالب أسئلتها تأتي على هيئة MCQ." },
+      { n: 2, sec: 205, cat: "basics_joints", src: "[00:03:25 • Skeleton • Focus Areas]", opts: ["Bone classification by shape and parts of a long bone", "Individual facial sutures only", "Microscopic osteocyte canaliculi counts", "Carpal bone ossification ages in months"], ans: "A", q: "Which skeleton topics does Dr. Omnia highlight as the main things to review alongside familiar axial/appendicular bones?", rat: "She specifically points to bone classification according to shape and the parts of a long bone.", ratAr: "تشير د. أمنية إلى أن أبرز ما يُراجع في الهيكل العظمي هو تصنيف العظام حسب الشكل وأجزاء العظمة الطويلة." },
+      { n: 3, sec: 247, cat: "basics_joints", src: "[00:04:07 • Skin • Epidermis vs Dermis]", opts: ["Epidermis is superficial and avascular; dermis lies deeper and contains vessels, glands, and hair follicles", "Dermis is superficial and avascular; epidermis contains sweat glands", "Both epidermis and dermis contain blood vessels", "Neither layer contains nerve endings"], ans: "A", q: "How do the epidermis and dermis compare in vascularity and structures?", rat: "The epidermis is superficial and avascular (though it has nerve endings), whereas the deeper dermis contains vessels, hair follicles, and sweat/sebaceous glands.", ratAr: "البشرة سطحية ولا تحتوي أوعية دموية (رغم وجود نهايات عصبية)، بينما الأدمة أعمق وتحوي الأوعية وبصيلات الشعر والغدد." },
+      { n: 4, sec: 263, cat: "basics_joints", src: "[00:04:23 • Skin • Dermis Sublayers]", opts: ["Superficial keratinized portion and deeper rapidly dividing portion replacing lost cells", "Only one uniform non-dividing cell layer", "Cartilaginous inner plate only", "Striated muscle layer"], ans: "A", q: "How does Dr. Omnia describe the superficial and deep parts of the dermis/skin renewal?", rat: "She highlights a superficial keratinized layer and a deeper rapidly dividing layer that compensates for shed/lost cells.", ratAr: "توضح وجود جزء سطحي غني بالكيراتين وجزء عميق ينقسم سريعاً لتعويض ما يُفقد." },
+      { n: 5, sec: 298, cat: "basics_joints", src: "[00:04:58 • Skin • Langer's Lines & Incisions]", opts: ["Circumferential on trunk (incise parallel) and vertical/longitudinal on upper/lower limbs", "Vertical on trunk and circumferential on limbs", "Absent in the dermis", "Running diagonally across the neck only"], ans: "A", q: "How do Langer's (cleavage) lines run on the trunk versus the limbs, guiding surgical incisions?", rat: "Langer's lines are circumferential on the trunk (incise parallel) and vertical/longitudinal on upper and lower limbs.", ratAr: "تكون خطوط لانجر عرضية/دائرية في الجذع (فنفتح موازياً لها) وطولية في الأطراف العلوية والسفلية." },
+      { n: 6, sec: 352, cat: "basics_joints", src: "[00:05:52 • Skin Appendages • Hair & Arrector Pili]", opts: ["Hair follicle is buried below and shaft projects above; arrector pili is autonomic/sympathetic and erects hair + squeezes secretion", "Hair shaft is buried below skin; arrector pili is voluntary somatic muscle", "Arrector pili is supplied by cranial nerve XII", "Hair has no root or follicle"], ans: "A", q: "Which features describe hair and the arrector pili muscle in the lecture?", rat: "The follicle lies below and the shaft above; arrector pili is involuntary, sympathetically innervated, erects the hair, and helps express secretion.", ratAr: "الجريب (Follicle) مدفون والساق (Shaft) ظاهر؛ وعضلة أريكتور بايلي لا إرادية بتغذية سمبثاوية وترفع الشعرة وتساعد في خروج الإفراز." },
+      { n: 7, sec: 385, cat: "basics_joints", src: "[00:06:25 • Skin Appendages • Sebaceous vs Sweat Glands]", opts: ["Sebaceous glands open into hair follicles; sweat glands open onto the skin surface", "Sweat glands open exclusively into hair follicles", "Sebaceous glands secrete sweat onto palms only", "Neither gland has a duct"], ans: "A", q: "How do sebaceous glands and sweat glands differ in where they open?", rat: "Sebaceous glands are associated with hair and open into the hair follicle, whereas sweat glands open onto the skin surface.", ratAr: "تفتح الغدد الدهنية في جريب الشعر، بينما تفتح الغدد العرقية على سطح الجلد." },
+      { n: 8, sec: 403, cat: "basics_joints", src: "[00:06:43 • Skin Appendages • Nail Location]", opts: ["Dorsal surface of the terminal phalanx of fingers and toes", "Palmar surface of the wrist", "Ventral surface of the tongue", "Anterior surface of the patella"], ans: "A", q: "Where are nails located according to Dr. Omnia?", rat: "Nails lie on the dorsal aspect of the terminal phalanx of fingers and toes.", ratAr: "تقع الأظافر على السطح الظهري للسلامية الطرفية للأصابع في اليد والقدم." },
+      { n: 9, sec: 431, cat: "basics_joints", src: "[00:07:11 • Fascia • Superficial vs Deep Fascia]", opts: ["Superficial fascia contains fat; deep fascia is dense fibrous tissue forming investing layers, septa, retinacula, and aponeuroses", "Deep fascia consists mainly of fat; superficial fascia forms intermuscular septa", "Retinacula are fat pads in the axilla", "Aponeuroses occur only in the brain"], ans: "A", q: "How do superficial fascia and deep fascia contrast in structure and roles?", rat: "Superficial fascia is rich in fat, whereas deep fascia is dense fibrous tissue forming investing fascia, septa (limiting spread of infection/hemorrhage), retinacula (holding tendons), and aponeuroses (palm/sole).", ratAr: "الفاشيا السطحية غنية بالدهون، بينما الفاشيا العميقة نسيج ليفي كثيف يشكّل الأغلفة والحواجز (تمنع انتشار العدوى والنزيف) والقوابض والأبونيوروزيس (في راحة اليد وأخمص القدم)." },
+      { n: 10, sec: 537, cat: "basics_joints", src: "[00:08:57 • Muscles • Functional Roles]", opts: ["Prime mover (main action), antagonist (opposes), fixator/stabilizer (fixes), and synergist (assists)", "Only prime mover and antagonist exist", "Antagonist always performs the exact same action as prime mover", "Fixator contracts to lengthen the bone"], ans: "A", q: "Which four functional muscle roles are defined in the anatomy section?", rat: "The four roles are prime mover (produces main action), antagonist (opposes it), fixator/stabilizer (steadies/fixes), and synergist (assists).", ratAr: "الأنواع الوظيفية الأربعة للعضلات هي: المحرك الأساسي (Prime mover)، والمضاد (Antagonist)، والمثبت (Fixator/Stabilizer)، والمساعد (Synergist)." },
+      { n: 11, sec: 620, cat: "basics_joints", src: "[00:10:20 • Injections • Angles & Depth]", opts: ["Increasing the injection angle increases depth: shallow/intradermal → subcutaneous (superficial fascia) → intramuscular (90°)", "Decreasing the angle to 5° reaches deep muscle", "Intramuscular injection stays inside the epidermis", "Subcutaneous injection lies above the epidermis"], ans: "A", q: "How does injection angle relate to tissue depth in the lecture?", rat: "Increasing the angle reaches deeper layers—from shallow/intradermal, to subcutaneous (into superficial fascia), to intramuscular (90° through skin and fascia into muscle).", ratAr: "كلما زادت زاوية الحقن زاد العمق من الحقن السطحي/داخل الأدمة إلى تحت الجلد (الفاشيا السطحية) ثم داخل العضلة (90 درجة)." },
+      { n: 12, sec: 677, cat: "basics_joints", src: "[00:11:17 • Joints • Three Main Classes]", opts: ["Fibrous, cartilaginous, and synovial joints", "Skeletal, smooth, and cardiac joints", "Axial, appendicular, and visceral joints", "Arterial, venous, and lymphatic joints"], ans: "A", q: "Which three structural classes of joints are reviewed?", rat: "Joints are classified into fibrous (dense fibrous tissue), cartilaginous (cartilage), and synovial (joint cavity with synovial fluid).", ratAr: "تنقسم المفاصل إلى ليفية (Fibrous)، وغضروفية (Cartilaginous)، وزلالية (Synovial)." },
+      { n: 13, sec: 709, cat: "basics_joints", src: "[00:11:49 • Joints • Fibrous Joint Types]", opts: ["Sutures (skull), gomphoses (teeth), and syndesmoses (tibiofibular/interosseous)", "Synchondroses, symphyses, and ball-and-socket", "Hinge, pivot, and saddle only", "Menisci, labra, and bursae"], ans: "A", q: "Which three subtypes and locations represent fibrous joints?", rat: "Fibrous joints include sutures (skull), gomphoses (teeth in sockets), and syndesmoses (e.g., distal/superior tibiofibular or interosseous).", ratAr: "أنواع المفاصل الليفية هي: الدروز (Sutures) في الجمجمة، والوتدية (Gomphoses) للأسنان، والرباطية (Syndesmoses)." },
+      { n: 14, sec: 736, cat: "basics_joints", src: "[00:12:16 • Joints • Primary vs Secondary Cartilaginous]", opts: ["Primary: hyaline cartilage, no movement, ossifies/fuses (epiphyseal plate, 1st sternocostal); Secondary: fibrocartilage, slight movement (midline joints like intervertebral & symphysis pubis)", "Primary has fibrocartilage and wide movement; secondary fuses completely in youth", "Both types have large fluid-filled joint cavities", "Secondary cartilaginous joints occur only in the skull"], ans: "A", q: "How do primary and secondary cartilaginous joints differ in cartilage type, movement, and examples?", rat: "Primary cartilaginous joints use hyaline cartilage with no movement and fuse/ossify (epiphyseal plate, 1st sternocostal); secondary use fibrocartilage with slight movement at midline joints (intervertebral discs, symphysis pubis, manubriosternal).", ratAr: "الغضروفية الأولية زجاجية (Hyaline) بلا حركة وتلتحم (كالصفيحة المشاشية والضلع الأول)، والثانوية غضروفية ليفية (Fibrocartilage) بحركة طفيفة في مفاصل الخط الأوسط (كالأقراص الفقرية والارتفاق العاني)." },
+      { n: 15, sec: 852, cat: "basics_joints", src: "[00:14:12 • Joints • Synovial Shapes & Axes]", opts: ["Plane (gliding), ball-and-socket (multiaxial), hinge & pivot (uniaxial), ellipsoid/condyloid & saddle (biaxial), and bicondylar", "All synovial joints are strictly uniaxial", "Ball-and-socket allows gliding only without rotation", "Pivot joints are found only in the knee"], ans: "A", q: "Which synovial joint shapes and axis classifications are emphasized in the lecture?", rat: "Key synovial shapes include plane (gliding), ball-and-socket (multiaxial), hinge and pivot (uniaxial), ellipsoid/condyloid and saddle (biaxial), plus bicondylar.", ratAr: "من أشكال المفاصل الزلالية: المسطح (Plane/Gliding)، والكرة والحُق (Ball-and-socket متعدد المحاور)، والرزي (Hinge) والمحوري (Pivot) وكلاهما أحادي المحور، والبيضاوي/اللقمي (Ellipsoid/Condyloid) والسرجي (Saddle) وكلاهما ثنائي المحور، وثنائي اللقم (Bicondylar)." },
+      { n: 16, sec: 968, cat: "basics_joints", src: "[00:16:08 • Joints • Saddle Joint Example]", opts: ["First carpometacarpal joint of the thumb (and sternoclavicular joint noted in lecture)", "Distal radioulnar joint", "Intervertebral disc joint", "Coronal suture of the skull"], ans: "A", q: "Which joint is highlighted as the classic saddle joint example?", rat: "The first carpometacarpal joint of the thumb is the classic saddle joint (with concavoconvex surfaces), alongside the sternoclavicular joint mentioned in the lecture.", ratAr: "المفصل السرجي (Saddle) الكلاسيكي هو المفصل السنعي الرسغي الأول للإبهام، كما أُشير إلى المفصل القصي الترقوي." },
+      { n: 17, sec: 1084, cat: "cardio_resp", src: "[00:18:04 • Heart • Apex, Base & Pericardium]", opts: ["Apex is formed by the left ventricle; base by the two atria; covered by pericardium", "Apex is formed by the right atrium; base by the left ventricle", "Pericardium is a skeletal muscle layer", "Both atria form the apex of the heart"], ans: "A", q: "Which heart structures form the apex and base, and what covers the heart?", rat: "The heart's apex is formed by the left ventricle, its base by the two atria, and it is enclosed by the pericardium.", ratAr: "تتكوّن قمة القلب (Apex) من البطين الأيسر وقاعدته (Base) من الأذينين، ويحيط به غشاء التامور (Pericardium)." },
+      { n: 18, sec: 1110, cat: "cardio_resp", src: "[00:18:30 • Heart • Right vs Left Blood Oxygenation]", opts: ["Right chambers carry deoxygenated blood; left chambers carry oxygenated blood (pulmonary vessels are the exception)", "Left chambers carry deoxygenated blood; right chambers carry oxygenated blood", "All four chambers carry oxygenated blood", "Blood oxygenation is identical on both sides"], ans: "A", q: "Which general rule applies to blood oxygenation in the right versus left chambers of the heart?", rat: "Right-sided heart chambers hold deoxygenated blood and left-sided chambers hold oxygenated blood, with pulmonary vessels acting as the classic vascular exception.", ratAr: "تحتوي حجرات الجانب الأيمن على دم غير مؤكسج وحجرات الجانب الأيسر على دم مؤكسج (باستثناء الأوعية الرئوية كاستثناء شائع)." },
+      { n: 19, sec: 1120, cat: "cardio_resp", src: "[00:18:40 • Heart • Chambers & Valves]", opts: ["Right atrium receives SVC/IVC → tricuspid → right ventricle → pulmonary trunk; left atrium receives 4 pulmonary veins → mitral → left ventricle → aorta", "Left ventricle pumps blood into the superior vena cava", "Mitral valve lies between right atrium and right ventricle", "Aortic valve lies between left atrium and left ventricle"], ans: "A", q: "Which pathway and valve arrangement accurately trace blood flow through the heart chambers?", rat: "Right atrium receives SVC and IVC and empties via the tricuspid valve into the right ventricle (which exits via the pulmonary trunk); left atrium receives four pulmonary veins and empties via the mitral valve into the left ventricle (which exits via the aorta).", ratAr: "الأذين الأيمن يستقبل الأجوف العلوي والسفلي ويعبر للصمام ثلاثي الشرفات إلى البطين الأيمن ثم الجذع الرئوي؛ والأذين الأيسر يستقبل الأوردة الرئوية الأربعة ويعبر للميترالي إلى البطين الأيسر ثم الأورطى." },
+      { n: 20, sec: 1187, cat: "cardio_resp", src: "[00:19:47 • Heart • Coronary Vessels & Sinus]", opts: ["Coronary arteries arise from ascending aorta; coronary sinus drains into the right atrium", "Coronary sinus drains into the left ventricle", "Coronary arteries arise from the descending abdominal aorta", "The heart has no venous drainage"], ans: "A", q: "How are the coronary blood supply and coronary sinus characterized in the lecture?", rat: "Coronary arteries arise from the ascending aorta, and the coronary sinus opens into the right atrium.", ratAr: "تخرج الشرايين التاجية من الأورطى الصاعد، ويفتح الجيب التاجي (Coronary sinus) في الأذين الأيمن." },
+      { n: 21, sec: 1212, cat: "cardio_resp", src: "[00:20:12 • Vessels • Arteries vs Veins]", opts: ["Arteries carry blood away from heart (usually oxygenated except pulmonary) and lack valves except aortic/pulmonary; veins return blood to heart (usually deoxygenated except pulmonary) and have valves against gravity", "Veins carry blood away from the heart under high arterial pulse", "Arteries always have valves along their entire length", "Pulmonary veins carry deoxygenated blood"], ans: "A", q: "How do arteries and veins compare in direction of flow, oxygenation, and valves?", rat: "Arteries carry blood away from the heart (usually oxygenated except pulmonary artery), whereas veins carry blood toward the heart (usually deoxygenated except pulmonary veins) and possess valves to oppose gravity.", ratAr: "الشرايين تحمل الدم بعيداً عن القلب (غالباً مؤكسج عدا الرئوي)، والأوردة تعيده للقلب (غالباً غير مؤكسج عدا الأوردة الرئوية) وتحتوي على صمامات لمقاومة الجاذبية." },
+      { n: 22, sec: 1261, cat: "cardio_resp", src: "[00:21:01 • Vessels • Types of Arteries & Capillaries]", opts: ["Anastomotic (joints/palm/foot), end arteries (single supply like cerebral, coronary, splenic, renal, retinal), tortuous (facial, lingual, splenic, uterine), and thin-walled capillaries for exchange", "End arteries have rich collateral anastomoses that prevent infarction", "Capillaries have thick muscular walls that block diffusion", "Tortuous arteries never occur in the uterus or spleen"], ans: "A", q: "Which artery types and capillary functions are highlighted in the lecture?", rat: "Anastomotic arteries form collateral networks (joints, palm, foot); end arteries are sole supplies (cerebral, coronary, splenic, renal, retinal) so occlusion affects the target; tortuous arteries accommodate size/movement changes (facial, lingual, splenic, uterine); thin-walled capillaries allow nutrient/gas exchange.", ratAr: "الشرايين التفاغرية (Anastomotic) حول المفاصل وراحة اليد والقدم، والنهائية (End arteries) وحيدة الإمداد (مثل الدماغية والتاجية والطحالية والكلوية والشبكية)، والمتعرجة (Tortuous مثل الوجهية واللسانية والطحالية والرحمية)، والشعيرات الدموية رقيقة الجدار لتبادل الغازات والمواد." },
+      { n: 23, sec: 1456, cat: "cardio_resp", src: "[00:24:16 • Respiratory • Pathway Order & Nose/Sinuses]", opts: ["Nose & paranasal sinuses → pharynx → larynx → trachea → bronchi → lungs; nose warms, moistens, filters, and smells, while sinuses provide voice resonance and lighten skull", "Larynx lies above the nose and below the diaphragm", "Paranasal sinuses block voice resonance and make the skull heavier", "Trachea lies superior to the pharynx"], ans: "A", q: "Which respiratory pathway sequence and nose/paranasal sinus functions are given?", rat: "Air passes nose → pharynx → larynx → trachea → bronchi → lungs; the nose performs olfaction/smell, warming, moistening, and filtration, while paranasal sinuses (maxillary, frontal, ethmoid, sphenoid) lighten the skull and add voice resonance.", ratAr: "يمر الهواء من الأنف والجيوب الأنفية ← البلعوم ← الحنجرة ← القصبة الهوائية ← الشعب الهوائية ← الرئتين؛ والأنف للشم والترطيب والتدفئة والفلترة، والجيوب الأنفية تخفف وزن الجمجمة وتمنح رنين الصوت." },
+      { n: 24, sec: 1519, cat: "cardio_resp", src: "[00:25:19 • Respiratory • Pharynx, Larynx & Trachea]", opts: ["Pharynx (skull to C6; naso/oro/laryngopharynx) is a common food/air passage; larynx (C3–C6) is cartilaginous for air passage and voice production; trachea (C6 to T4/sternal angle) has 15–20 C-shaped rings", "Trachea extends from C1 to the diaphragm with complete bony rings", "Larynx is longer than the pharynx and carries food to the stomach", "Voice production occurs inside the paranasal sinuses"], ans: "A", q: "How do the pharynx, larynx, and trachea compare in boundaries, structure, and function?", rat: "Pharynx runs from skull base to C6 (naso-, oro-, laryngopharynx) as a common air/food conduit; shorter larynx (around C3–C6) is cartilaginous for airway and voice production; trachea (C6 to T4/sternal angle) has 15–20 C-shaped cartilaginous rings.", ratAr: "البلعوم من قاعدة الجمجمة حتى C6 ممر مشترك للهواء والطعام؛ والحنجرة (حول C3–C6) غضروفية لممر الهواء وإنتاج الصوت؛ والقصبة الهوائية (من C6 حتى T4/زاوية القص) ذات 15–20 حلقة غضروفية على شكل حرف C." },
+      { n: 25, sec: 1632, cat: "cardio_resp", src: "[00:27:12 • Respiratory • Bronchi & Lungs Comparison]", opts: ["Right bronchus/lung is shorter, wider, and more vertical (making inhaled foreign bodies more common on the right); right lung has 3 lobes with oblique & horizontal fissures while left lung has 2 lobes with oblique fissure", "Left bronchus is wider and more vertical than the right bronchus", "Right lung has two lobes and left lung has three lobes", "Lungs have their apex on the diaphragm and base in the neck"], ans: "A", q: "Which comparison between right and left bronchi and lungs is emphasized for exams?", rat: "The right bronchus is shorter, wider, and more vertical—so aspirated foreign bodies more commonly enter the right side; the right lung has 3 lobes (oblique and horizontal fissures) and the left lung has 2 lobes (oblique fissure), with a conical shape (apex in neck, base on diaphragm).", ratAr: "الشعبة الهوائية اليمنى أقصر وأوسع وأكثر استقامة (لذا تدخل الأجسام الغريبة لليمين أكثر)؛ والرئة اليمنى 3 فصوص وشقان (مائل وأفقي) واليسرى فصان وشق مائل، وشكلها مخروطي (القمة في الرقبة والقاعدة على الحجاب الحاجز)." },
+      { n: 26, sec: 1722, cat: "nervous_viscera", src: "[00:28:42 • Nervous System • CNS, PNS & Terminology]", opts: ["CNS = brain & spinal cord; PNS = somatic (cranial/spinal nerves) & autonomic; nucleus = cell bodies in CNS, ganglion = outside CNS, tract = matching bundle in CNS, synapse = junction", "Ganglion is a collection of neuron cell bodies inside the CNS", "Tract is a synapse between a neuron and a gland", "Autonomic nervous system is part of the central nervous system"], ans: "A", q: "Which nervous system divisions and neuroanatomy terms are defined in the lecture?", rat: "CNS comprises brain and spinal cord; PNS comprises somatic and autonomic divisions. Within definitions: nucleus (cell bodies in CNS), ganglion (cell bodies outside CNS), tract (fiber bundle with common origin/termination/function in CNS), synapse (transmission junction).", ratAr: "الجهاز العصبي المركزي (الدماغ والحبل الشوكي) والطرفي (الجسدي والذاتي)؛ والنواة (تجمع أجسام خلايا عصبية داخل CNS) والعقدة (خارج CNS) والمسار (حزمة متشابهة البداية والنهاية والوظيفة) والمشبك (مكان نقل السيال)." },
+      { n: 27, sec: 1766, cat: "nervous_viscera", src: "[00:29:26 • Nervous System • Brain Parts & Brainstem Order]", opts: ["Brain = cerebrum (higher cortical motor/sensory), cerebellum (equilibrium, muscle tone, coordination), and brainstem ordered top-to-bottom as midbrain, pons, medulla", "Brainstem ordered top-to-bottom is medulla, pons, midbrain", "Cerebellum controls only visual reflexes in the cornea", "Cerebrum has no motor or sensory functions"], ans: "A", q: "Which brain divisions and top-to-bottom brainstem order must be written accurately?", rat: "The brain has cerebrum (higher motor/sensory centers), cerebellum (equilibrium, muscle tone, coordination), and brainstem ordered from above downward as midbrain, pons, and medulla.", ratAr: "يتكوّن الدماغ من المخ (مراكز حسية وحركية عليا)، والمخيخ (التوازن وتوتر العضلات والتناسق الحركي)، وجذع الدماغ بالترتيب من أعلى لأسفل: الدماغ المتوسط ثم الجسر ثم النخاع المستطيل." },
+      { n: 28, sec: 1840, cat: "nervous_viscera", src: "[00:30:40 • Nervous System • Spinal Cord End & 31 Segments]", opts: ["Spinal cord ends at L1 (conus medullaris) and has 31 segments/nerve pairs: C8, T12, L5, S5, Co1", "Spinal cord ends at S5 with 24 segments total", "Cervical spinal segments number 7 like cervical vertebrae", "Coccygeal segments number 5"], ans: "A", q: "Where does the spinal cord end, and how are the 31 spinal cord segments/nerve pairs distributed?", rat: "The spinal cord ends at L1 (conus medullaris) and gives 31 pairs of spinal nerves: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, and 1 coccygeal.", ratAr: "ينتهي الحبل الشوكي عند L1 (المخروط النخاعي) وله 31 زوجاً من الأعصاب الشوكية: 8 عنقية، 12 صدرية، 5 قطنية، 5 عجزية، و1 عصعصي." },
+      { n: 29, sec: 1912, cat: "nervous_viscera", src: "[00:31:52 • Nervous System • Dorsal vs Ventral Root & ANS]", opts: ["Dorsal root carries sensory fibers (supplies back only, no plexuses/sympathetic chain); ventral root carries motor fibers (supplies limbs/trunk wall/viscera, forms plexuses, communicates with sympathetic chain); sympathetic = thoracolumbar (fight/flight), parasympathetic = craniosacral (rest/digest)", "Dorsal root forms limb plexuses and supplies anterior abdominal muscles", "Sympathetic outflow is craniosacral and parasympathetic is thoracolumbar", "Parasympathetic activation is the fight-or-flight emergency response"], ans: "A", q: "How do dorsal and ventral roots and sympathetic vs. parasympathetic divisions compare?", rat: "Dorsal root is sensory and supplies only the back (no plexuses or sympathetic chain communication), whereas ventral root is motor, supplies non-back regions, forms plexuses, and links to the sympathetic chain. Sympathetic is thoracolumbar (fight/flight); parasympathetic is craniosacral (rest/digest).", ratAr: "الجذر الظهري حسي ويغذي الظهر فقط دون ضفائر أو اتصال بالسلسلة السمبثاوية، بينما الجذر البطني حركي ويشارك في الضفائر ويتصل بالسلسلة السمبثاوية. السمبثاوي صدري-قطني (الكر والفر)، والباراسمبثاوي قحفي-عجزي (الراحة والهضم)." },
+      { n: 30, sec: 2021, cat: "nervous_viscera", src: "[00:33:41 • Endocrine • Pituitary, Thyroid, Parathyroid, Thymus & Adrenal]", opts: ["Posterior pituitary releases oxytocin & ADH; anterior makes GH, prolactin, FSH, LH, TSH, ACTH; thyroid makes T3/T4/calcitonin; 4 parathyroids make PTH (Ca/phosphate); thymus is retrosternal for T-cell maturation & involutes at puberty; adrenal cortex makes aldosterone/cortisol/androgens & medulla makes adrenaline/noradrenaline", "Posterior pituitary synthesizes GH and TSH de novo", "Parathyroid hormone lowers serum calcium by inhibiting bone resorption", "Thymus enlarges markedly after puberty into old age"], ans: "A", q: "Which hormone and gland pairings are highlighted in the endocrine overview?", rat: "Posterior pituitary stores/releases hypothalamic oxytocin and ADH; anterior pituitary produces GH, prolactin, FSH, LH, TSH, and ACTH; thyroid produces T3, T4, and calcitonin; 4 parathyroids secrete PTH regulating calcium/phosphate; retrosternal thymus matures T cells and involutes around puberty; adrenal cortex secretes aldosterone, cortisol, and androgens while medulla secretes catecholamines (adrenaline/noradrenaline).", ratAr: "الفص الخلفي للنخامية يفرز الأوكسيتوسين وADH، والأمامي يفرز GH والبرولاكتين وFSH وLH وTSH وACTH؛ والدرقية تفرز T3 وT4 والكالسيتونين؛ والجاردرقية الأربع تفرز PTH لتنظيم الكالسيوم والفوسفات؛ والتوتة خلف القص لنضج الخلايا التائية وتضمر عند البلوغ؛ والكظرية قشرتها تفرز الألدوستيرون والكورتيزول والأندروجينات ونخاعها الأدرينالين والنورأدرينالين." },
+      { n: 31, sec: 2152, cat: "nervous_viscera", src: "[00:35:52 • GIT • Esophagus, Stomach & Small Intestine]", opts: ["Esophagus is ~25 cm; stomach has fundus, body, pylorus and cardiac/pyloric ends; small intestine is ~6 m with proximal duodenum (~25 cm), middle jejunum, and distal ileum joining cecum at ileocecal valve", "Duodenum is the distal 3/5 of the small intestine", "Esophagus is ~6 meters long", "Ileum opens directly into the ascending colon bypassing the cecum"], ans: "A", q: "Which lengths, divisions, and junctions describe the esophagus, stomach, and small intestine?", rat: "Esophagus is ~25 cm; stomach has fundus, body, and pylorus with cardiac and pyloric ends; small intestine is ~6 m comprising proximal duodenum (~25 cm), middle jejunum, and distal ileum entering the cecum at the ileocecal valve.", ratAr: "المريء طوله حوالي 25 سم؛ والمعدة لها قاع وجسم وبواب ونهايتان فؤادية وبوابية؛ والأمعاء الدقيقة طولها حوالي 6 أمتار وتضم الاثني عشر القريب (حوالي 25 سم) والصائم الأوسط واللفائفي البعيد الذي يفتح في الأعور عبر الصمام اللفائفي الأعوري." },
+      { n: 32, sec: 2260, cat: "nervous_viscera", src: "[00:37:40 • GIT & Lymphatic/Urinary • Large Intestine, Liver, Pancreas, Salivary & Urinary]", opts: ["Large intestine starts at cecum and ends at anal canal; liver (largest gland, RUQ) secretes bile stored in gallbladder; pancreas has exocrine enzymes (to duodenum) & endocrine islets (insulin/glucagon); 3 salivary pairs (parotid, submandibular, sublingual); urinary runs kidney → ureter (~25 cm) → bladder (3 openings) → urethra (~20 cm in male, ~4 cm in female)", "Cecum is the terminal part of the large intestine; anal canal is first", "Male urethra is shorter than female urethra", "Gallbladder synthesizes bile while liver only stores it"], ans: "A", q: "Which key facts cover the large intestine, hepatobiliary/pancreatic/salivary glands, lymphatic organs, and urinary tract?", rat: "Large intestine begins at cecum and ends at anal canal; liver (largest gland, RUQ) produces bile stored in gallbladder and delivered to duodenum; pancreas has exocrine enzymes and endocrine insulin/glucagon; salivary glands are 3 pairs (parotid, submandibular, sublingual); lymphatic includes nodes (axillary, cervical, mediastinal, inguinal), spleen, tonsils, and thymus; urinary tract runs kidney (urine, erythropoietin, fluid/electrolyte balance, nephron) → ureter (~25 cm) → bladder (inverted pyramid, 3 openings) → urethra (~20 cm male: prostatic widest, membranous shortest/narrowest, penile longest; ~4 cm female).", ratAr: "الأمعاء الغليظة تبدأ بالأعور وتنتهي بالقناة الشرجية؛ والكبد (أكبر غدة في الربع العلوي الأيمن) ينتج الصفراء وتخزنها المرارة وتصل للاثني عشر؛ والبنكرياس خارجي الإفراز (إنزيمات للاثني عشر) وداخلي الإفراز (أنسولين وجلوكاجون)؛ والغدد اللعابية 3 أزواج (النكفية وتحت الفكية وتحت اللسانية)؛ واللمفاوي يشمل العقد والطحال واللوزتين والتوتة؛ والبولي يمتد من الكلية (البول والإريثروبويتين وتوازن السوائل والأملاح والنفرون) ← الحالب (~25 سم) ← المثانة (3 فتحات) ← الإحليل (~20 سم في الذكر: البروستاتي الأوسع، الغشائي الأقصر والأضيق، القضيبـي الأطول؛ وحوالي 4 سم في الأنثى)." },
+      { n: 33, sec: 2514, cat: "head_limbs_cases", src: "[00:41:54 • Scalp • S-C-A-L-P Layers & Danger Layer]", opts: ["Skin, dense connective tissue (vessels & nerves), epicranial aponeurosis/occipitofrontalis, loose connective tissue (danger layer where fluid/infection reaches eyelids), and pericranium", "Loose connective tissue lies superficial to the skin", "Pericranium is the most superficial layer of the scalp", "Vessels and nerves of the scalp travel inside the pericranium"], ans: "A", q: "Which five layers form the scalp (S-C-A-L-P), and which layer poses the classic spread hazard?", rat: "The five scalp layers are skin, dense connective tissue (containing vessels/nerves), epicranial aponeurosis (with occipitofrontalis), loose connective tissue (danger layer allowing spread toward the eyelids), and pericranium.", ratAr: "طبقات فروة الرأس الخمس هي: الجلد، والنسيج الضام الكثيف (الذي يحوي الأوعية والأعصاب)، والسفاق القحفي مع العضلة الجبهية القذالية، والنسيج الضام الرخو (طبقة الخطورة التي قد يمتد فيها السائل أو العدوى للجفون)، وسمحاق القحف." },
+      { n: 34, sec: 2600, cat: "head_limbs_cases", src: "[00:43:20 • Face • Facial Nerve & Key Facial Muscles]", opts: ["All facial expression muscles are innervated by the facial nerve (CN VII): occipitofrontalis raises eyebrows/wrinkles forehead; buccinator prevents food accumulation in oral vestibule; orbicularis oris closes/purses lips; orbicularis oculi has orbital (full ring, forceful closure), palpebral (half-ring, gentle closure), and lacrimal (tear drainage) parts", "Facial muscles are innervated by the trigeminal motor root only", "Buccinator widens the oral vestibule to trap food in the cheek", "Orbicularis oculi palpebral part forms a complete circle around the orbit"], ans: "A", q: "Which innervation and muscle actions apply to occipitofrontalis, buccinator, orbicularis oris, and orbicularis oculi?", rat: "Facial expression muscles are supplied by the facial nerve: occipitofrontalis elevates eyebrows and causes horizontal forehead wrinkles; buccinator (from upper/lower molar jaws and pterygomandibular raphe) prevents food pooling in the vestibule; orbicularis oris closes/purses lips; orbicularis oculi has orbital (forceful closure), palpebral (gentle closure), and lacrimal (tear drainage) parts.", ratAr: "عضلات تعابير الوجه يغذيها العصب الوجهي (السابع): الجبهية القذالية ترفع الحواجب وتُحدث تجاعيد عرضية بالجبهة؛ والمبوّقة تمنع تجمع الطعام في الدهليز؛ والدائرية الفموية تغلق الشفاه وتضمها؛ والدائرية العينية لها جزء حجاجي (إغلاق قوي) وجفني (إغلاق لطيف) ودمعي (تصريف الدموع)." },
+      { n: 35, sec: 2700, cat: "head_limbs_cases", src: "[00:45:00 • Face • Sensory Innervation (Trigeminal & Cervical Plexus)]", opts: ["Anterior to ear: trigeminal nerve—ophthalmic (supratrochlear, supraorbital, lacrimal, infratrochlear, external nasal), maxillary (infraorbital, zygomaticotemporal, zygomaticofacial), mandibular (buccal for cheek, mental for lower lip/chin, auriculotemporal in front of ear); behind ear & angle of mandible: cervical plexus (great auricular, lesser/greater/third occipital)", "Lower lip and chin are supplied by the ophthalmic nerve", "Cheek skin is supplied by the buccal nerve from the mandibular division", "Angle of the mandible is supplied by the facial nerve"], ans: "A", q: "How is sensory innervation of the face and scalp divided between trigeminal branches and cervical plexus?", rat: "Anterior to the ear is trigeminal: ophthalmic (supratrochlear, supraorbital, lacrimal, infratrochlear, external nasal), maxillary (infraorbital, zygomaticotemporal, zygomaticofacial), and mandibular (buccal for cheek, mental for lower lip/chin, auriculotemporal in front of ear). Behind the ear and over the angle of the mandible is cervical plexus (great auricular for lower ear/angle of mandible, plus lesser, greater, and third occipital).", ratAr: "أمام الأذن يغذي العصب الثلاثي التوائم: العيني (فوق البكري، فوق الحجاجي، الدمعي، تحت البكري، الأنفي الخارجي)، والفكي العلوي (تحت الحجاجي، الوجني الصدغي، الوجني الوجهي)، والفكي السفلي (الشدقي للخد، الذقني للشفة السفلية والذقن، الأذني الصدغي أمام الأذن)؛ وخلف الأذن وزاوية الفك تغذي الضفيرة العنقية (الأذني الكبير، والقذالي الأصغر والأكبر والثالث)." },
+      { n: 36, sec: 2841, cat: "head_limbs_cases", src: "[00:47:21 • Great Vessels • Carotids, Veins, Aorta, SVC & Limb Joints]", opts: ["Common carotid bifurcates at C3–C4 disc into internal (no extracranial branches) & external (2 terminal: maxillary & superficial temporal; posterior auricular & occipital behind ear; facial supplies tonsil/lips/angular); SVC forms at right 1st costal cartilage from R/L brachiocephalic veins & enters right atrium; limb joints include shoulder girdle (SC saddle, AC plane + coracoclavicular), shoulder (ball-and-socket), elbow (hinge, capitulum–radius & trochlea–ulna), radioulnar (pivot + annular; syndesmosis), wrist (ellipsoid/condyloid, biaxial), hip (ball-and-socket, iliofemoral/pubofemoral/ischiofemoral + labrum/transverse acetabular/ligament of head of femur), knee (bicondylar/modified hinge, menisci/collaterals/cruciates), ankle (hinge, talus + tibia/fibula, dorsiflexion/plantarflexion), and subtalar joint (inversion & eversion)", "External carotid terminates as the internal carotid and facial arteries", "Inversion and eversion of the foot occur primarily at the subtalar joint rather than the ankle hinge", "Superior vena cava is formed by the union of the internal and external jugular veins at T10"], ans: "A", q: "Which synthesis accurately captures the carotids, SVC, facial danger area, and major limb joints from the lecture?", rat: "Common carotid divides at C3–C4 into internal (no extracranial branches) and external (2 terminal branches: maxillary and superficial temporal; posterior auricular and occipital behind ear; facial supplies tonsil/lips/angular; dangerous area links to cavernous sinus). SVC forms at right 1st costal cartilage from brachiocephalic veins and enters right atrium. Limb joints include SC (saddle) and AC (plane + coracoclavicular) in shoulder girdle; shoulder (ball-and-socket); elbow (hinge: capitulum with radius, trochlea with ulna); radioulnar (pivot + annular; syndesmosis); wrist (ellipsoid/condyloid, biaxial); hip (ball-and-socket with capsular & non-capsular ligaments); knee (bicondylar/modified hinge with menisci, collaterals, cruciates); ankle (hinge: dorsiflexion/plantarflexion) vs. subtalar joint (inversion/eversion).", ratAr: "السباتي العام ينقسم عند C3–C4 إلى داخلي (بلا فروع خارج القحف) وخارجي (نهايتاه: الفكي العلوي والصدغي السطحي؛ وخلف الأذن: الأذني الخلفي والقذالي؛ والوجهي يغذي اللوزة والشفاه والزاوي؛ والمنطقة الخطرة تتصل بالكافيرنوس ساينس). الوريد الأجوف العلوي يتكون عند الغضروف الضلعي الأول الأيمن من اتحاد العضديين الرأسيين ويصب في الأذين الأيمن. ومفاصل الأطراف تشمل حزام الكتف والمفصل الكتفي والكوع والكعبري الزندي والرسغ والورك والركبة والكاحل والمفصل تحت الطللي (Subtalar) للانقلاب للداخل والخارج." }
+    ];
+
+    const EXTRA_MCQS = [
+      { n: 37, sec: 255, cat: "basics_joints", src: "[00:04:15 • Skin • Epidermis Nerves & Vessels]", opts: ["Nerve endings present, blood vessels absent", "Both blood vessels and nerve endings present", "Blood vessels present, nerve endings absent", "Neither present"], ans: "A", q: "What is the vascular and sensory status of the epidermis?", rat: "The epidermis is avascular (no blood vessels) but contains nerve endings.", ratAr: "تخلو البشرة من الأوعية الدموية ولكن توجد بها نهايات عصبية." },
+      { n: 38, sec: 320, cat: "basics_joints", src: "[00:05:20 • Skin • Limb Incision Direction]", opts: ["Vertical (longitudinal) along the limb", "Circumferential around the limb", "Transverse across the joint line only", "Spiral around the bone"], ans: "A", q: "In which direction are surgical incisions made along an upper or lower limb relative to Langer's lines?", rat: "Incisions on upper or lower limbs follow the vertical/longitudinal orientation of Langer's lines.", ratAr: "تكون الفتحات الجراحية في الطرف العلوي أو السفلي طولية (Vertical) لتتوافق مع خطوط لانجر." },
+      { n: 39, sec: 485, cat: "basics_joints", src: "[00:08:05 • Muscles • Attachment vs Belly]", opts: ["Attachment (origin fixed, insertion mobile) is fibrous/white; belly is contractile/fleshy", "Belly is non-contractile tendon; origin always moves most", "Insertion is always fixed to the skull", "Muscle belly contains no contractile fibers"], ans: "A", q: "How does a muscle's fibrous attachment (origin/insertion) differ from its contractile belly?", rat: "Attachments connect to bone (origin is typically fixed, insertion moves), whereas the belly has the contractile fibers that shorten/lengthen to produce action.", ratAr: "الارتباط ليفي (الأصل ثابت غالباً والانغراس يتحرك)، بينما بطن العضلة يحتوي الألياف المنقبضة المسؤولة عن الحركة." },
+      { n: 40, sec: 575, cat: "basics_joints", src: "[00:09:35 • Muscles • Fixator/Stabilizer vs Synergist]", opts: ["Fixator/stabilizer steadies a part/joint so action is focused/effective; synergist assists/modifies action", "Synergist blocks all muscle contraction", "Fixator lengthens tendons across every joint", "Both terms mean opposing muscle"], ans: "A", q: "How are fixator/stabilizer and synergist muscles distinguished in the lecture?", rat: "A fixator/stabilizer fixes/stabilizes a joint or structure so the prime mover acts effectively, while a synergist assists the action.", ratAr: "المثبّت (Fixator/Stabilizer) يثبّت مفصلاً أو جزءاً ليقوم المحرك الأساسي بعمله بكفاءة، بينما المساعد (Synergist) يعاون في إتمام الحركة." },
+      { n: 41, sec: 760, cat: "basics_joints", src: "[00:12:40 • Joints • Epiphyseal Plate & 1st Sternocostal]", opts: ["Primary cartilaginous joints (hyaline cartilage, no movement)", "Secondary cartilaginous joints (fibrocartilage, wide movement)", "Synovial ball-and-socket joints", "Fibrous suture joints"], ans: "A", q: "To which joint category do the epiphyseal plate of a long bone and the first sternocostal joint belong?", rat: "Both are primary cartilaginous joints composed of hyaline cartilage with no movement and eventual fusion.", ratAr: "كلاهما من المفاصل الغضروفية الأولية (غضروف زجاجي بلا حركة ويلتحم مع العمر)." },
+      { n: 42, sec: 810, cat: "basics_joints", src: "[00:13:30 • Joints • Synovial Joint Components]", opts: ["Joint cavity with synovial fluid, articular cartilage, fibrous capsule, and synovial membrane", "Continuous bone fusion with no space", "Hyaline cartilage plate only with zero fluid", "Purely skeletal muscle bridge"], ans: "A", q: "Which components define a typical synovial joint?", rat: "A synovial joint has a joint cavity containing synovial fluid, articular cartilage on bony ends, an outer fibrous capsule, and an inner synovial membrane.", ratAr: "يتميز المفصل الزلالي بوجود تجويف مفصلي به سائل زلالي، وغضروف مفصلي، وكبسولة ليفية، وغشاء زلالي مبطن." },
+      { n: 43, sec: 880, cat: "basics_joints", src: "[00:14:40 • Joints • Hinge vs Pivot Joint]", opts: ["Hinge allows flexion/extension like a door/book (elbow/ankle); pivot allows rotation around an axis (radioulnar)", "Pivot allows flexion/extension only; hinge allows 360° spin", "Hinge joints are always multiaxial", "Pivot joints have no synovial fluid"], ans: "A", q: "How do hinge and pivot synovial joints differ in movement?", rat: "Hinge joints permit flexion/extension (like a door/book), whereas pivot joints permit rotation around a longitudinal axis.", ratAr: "المفصل الرزي (Hinge) يسمح بالثني والبسط كالمفصلة، بينما المحوري (Pivot) يسمح بالدوران حول محور." },
+      { n: 44, sec: 1160, cat: "cardio_resp", src: "[00:19:20 • Heart • Four Heart Valves]", opts: ["Tricuspid (right AV), mitral/bicuspid (left AV), pulmonary valve, and aortic valve", "Tricuspid (left AV), mitral (right AV), carotid valve, and jugular valve", "Only two valves exist in the human heart", "Aortic valve lies between right atrium and right ventricle"], ans: "A", q: "Which four valves are present in the heart?", rat: "The four valves are the tricuspid valve (right atrioventricular), mitral valve (left atrioventricular), pulmonary valve, and aortic valve.", ratAr: "صمامات القلب الأربعة هي: ثلاثي الشرفات، والميترالي، والرئوي، والأورطي." },
+      { n: 45, sec: 1320, cat: "cardio_resp", src: "[00:22:00 • Vessels • End Arteries Examples]", opts: ["Cerebral, coronary, splenic, renal, and retinal arteries", "Radial, ulnar, palmar arch, and plantar arch arteries", "Capillary beds only", "Pulmonary veins only"], ans: "A", q: "Which group of arteries is given as examples of end arteries in the lecture?", rat: "Dr. Omnia highlights cerebral, coronary, splenic, renal, and retinal arteries as end arteries.", ratAr: "من أمثلة الشرايين النهائية (End arteries) المذكورة: الدماغية والتاجية والطحالية والكلوية والشبكية." },
+      { n: 46, sec: 1360, cat: "cardio_resp", src: "[00:22:40 • Vessels • Capillary Exchange]", opts: ["Thin wall enabling exchange of nutrients, metabolites, and gases with tissues", "Thick elastic wall preventing diffusion", "Valve-lined trunk carrying blood to the aorta", "Lymphoid organ producing red blood cells"], ans: "A", q: "What structural feature enables capillaries to exchange substances with tissues?", rat: "Capillaries have a thin wall suited for exchanging nutrients, metabolic products, and gases with surrounding tissues.", ratAr: "تتميز الشعيرات الدموية بجدار رقيق يسمح بتبادل المواد الغذائية والمخلفات والغازات مع الأنسجة." },
+      { n: 47, sec: 1560, cat: "cardio_resp", src: "[00:26:00 • Respiratory • Voice Production vs Resonance]", opts: ["Larynx produces voice; paranasal sinuses provide voice resonance", "Paranasal sinuses produce voice; larynx is for smell", "Trachea produces voice; diaphragm provides resonance", "Esophagus produces voice"], ans: "A", q: "How do voice production and voice resonance differ in the respiratory lecture?", rat: "The larynx is responsible for voice production, whereas paranasal sinuses act as resonating chambers for the voice.", ratAr: "الحنجرة مسؤولة عن إنتاج الصوت، بينما الجيوب الأنفية مسؤولة عن رنين الصوت." },
+      { n: 48, sec: 1660, cat: "cardio_resp", src: "[00:27:40 • Respiratory • Pleura]", opts: ["Serous covering/lining associated with the lung", "Cartilaginous ring of the trachea", "Valve between right atrium and ventricle", "Dorsal root of a spinal nerve"], ans: "A", q: "What is the pleura in the respiratory system?", rat: "The pleura is the serous membrane/covering related to the lung.", ratAr: "البلورة (Pleura) هي الغشاء المصلي المحيط بالرئة." },
+      { n: 49, sec: 1830, cat: "nervous_viscera", src: "[00:30:30 • Nervous System • Brain Ventricles & CSF]", opts: ["Cavities/spaces within the brain containing cerebrospinal fluid (CSF)", "Arteries supplying the lower limb", "Lymph nodes in the groin", "Bile ducts in the liver"], ans: "A", q: "What are the ventricles of the brain?", rat: "Ventricles are fluid-filled cavities within the brain containing cerebrospinal fluid (CSF).", ratAr: "بطينات الدماغ تجاويف داخل الدماغ تحتوي على السائل الدماغي الشوكي (CSF)." },
+      { n: 50, sec: 1960, cat: "nervous_viscera", src: "[00:32:40 • Nervous System • Cranial Nerves Count]", opts: ["12 pairs", "8 pairs", "31 pairs", "5 pairs"], ans: "A", q: "How many pairs of cranial nerves are mentioned in the lecture?", rat: "There are 12 pairs of cranial nerves.", ratAr: "عدد الأعصاب القحفية 12 زوجاً." },
+      { n: 51, sec: 2050, cat: "nervous_viscera", src: "[00:34:10 • Endocrine • Thyroid & Parathyroid]", opts: ["Thyroid (anterior neck at lower larynx/upper trachea) secretes T3, T4, calcitonin; 4 parathyroids on posterior thyroid secrete PTH", "Parathyroids secrete insulin and glucagon", "Thyroid is located behind the sacrum", "Parathyroids lower blood calcium by secreting calcitonin"], ans: "A", q: "Which locations and secretions distinguish the thyroid and parathyroid glands?", rat: "The butterfly-shaped thyroid lies in the anterior neck (lower larynx/upper trachea) and secretes T3, T4, and calcitonin; four parathyroids on its posterior aspect secrete PTH to regulate calcium and phosphate.", ratAr: "الغدة الدرقية في مقدمة الرقبة وتفرز T3 وT4 والكالسيتونين، والغدد الجاردرقية الأربع على سطحها الخلفي تفرز PTH لضبط الكالسيوم والفوسفات." },
+      { n: 52, sec: 2110, cat: "nervous_viscera", src: "[00:35:10 • Endocrine • Adrenal Cortex vs Medulla]", opts: ["Cortex secretes aldosterone, cortisol, and sex androgens; medulla secretes catecholamines (adrenaline & noradrenaline)", "Medulla secretes cortisol and aldosterone; cortex secretes adrenaline only", "Adrenal gland has no cortex", "Adrenal gland lies inside the cranial cavity"], ans: "A", q: "How do the adrenal (suprarenal) cortex and medulla differ in their hormones?", rat: "The adrenal cortex secretes aldosterone, cortisol, and sex androgens, whereas the adrenal medulla secretes adrenaline and noradrenaline.", ratAr: "قشرة الغدة الكظرية تفرز الألدوستيرون والكورتيزول والأندروجينات، بينما النخاع يفرز الأدرينالين والنورأدرينالين." },
+      { n: 53, sec: 2215, cat: "nervous_viscera", src: "[00:36:55 • GIT • Small Intestine Parts & Ileocecal Junction]", opts: ["Proximal duodenum (~25 cm), middle jejunum, and distal ileum (~3/5) joining cecum via ileocecal valve", "Distal duodenum, proximal ileum, and middle cecum", "Jejunum is ~25 cm and duodenum is 3 meters", "Ileum joins the transverse colon directly"], ans: "A", q: "How are the three parts of the small intestine ordered and where does the terminal part open?", rat: "The small intestine (~6 m) consists of proximal duodenum (~25 cm), middle jejunum, and distal ileum (about three-fifths), which opens into the cecum at the ileocecal junction/valve.", ratAr: "تتكوّن الأمعاء الدقيقة من الاثني عشر القريب (~25 سم)، والصائم الأوسط، واللفائفي البعيد (~3/5) الذي يفتح في الأعور عند الوصلة اللفائفية الأعورية." },
+      { n: 54, sec: 2300, cat: "nervous_viscera", src: "[00:38:20 • GIT • Liver & Gallbladder]", opts: ["Liver produces bile; gallbladder (on inferior surface of liver) stores/concentrates bile and delivers it via biliary ducts to duodenum", "Gallbladder produces bile; liver stores it exclusively", "Bile enters the urinary bladder directly", "Liver is located in the left iliac fossa"], ans: "A", q: "How do the liver and gallbladder work together regarding bile?", rat: "The liver produces bile, while the gallbladder on the inferior surface of the liver stores bile to be conveyed via biliary ducts to the duodenum.", ratAr: "يفرز الكبد العصارة الصفراوية وتخزنها المرارة (على السطح السفلي للكبد) وتنتقل عبر القنوات الصفراوية إلى الاثني عشر." },
+      { n: 55, sec: 2380, cat: "nervous_viscera", src: "[00:39:40 • Lymphatic • Lymph Nodes & Organs]", opts: ["Lymph nodes (axillary, cervical, mediastinal, inguinal) filter lymph and produce lymphocytes/antibodies; spleen, tonsils, and thymus also belong to lymphoid tissue", "Lymph nodes secrete digestive pepsin into the stomach", "Inguinal nodes drain the scalp and forehead", "Axillary nodes are located in the popliteal fossa"], ans: "A", q: "Which lymph node groups and lymphoid organs are highlighted in the lecture?", rat: "Lymph nodes (such as axillary, cervical, mediastinal, and inguinal) filter lymph and provide lymphocytes/antibodies, alongside lymphoid structures like the spleen, tonsils, and thymus.", ratAr: "تقوم العقد اللمفاوية (كالإبطية والعنقية والمنصفية والأربية) بفلترة اللمف وإنتاج الخلايا اللمفاوية والأجسام المضادة، إلى جانب الطحال واللوزتين والتوتة." },
+      { n: 56, sec: 2450, cat: "nervous_viscera", src: "[00:40:50 • Urinary • Kidney, Ureter, Bladder & Urethra]", opts: ["Kidney (urine, erythropoietin, fluid/electrolyte balance, nephron) → ureter (~25 cm) → urinary bladder (inverted pyramid, 3 openings) → male urethra (~20 cm: prostatic widest, membranous shortest/narrowest, penile longest) / female urethra (~4 cm)", "Female urethra is ~20 cm long and divided into prostatic and penile parts", "Urinary bladder has four openings with two urethras", "Ureter is ~5 cm long and carries urine from bladder to kidney"], ans: "A", q: "Which details describe the urinary organs, lengths, and urethral features in the lecture?", rat: "Kidneys (nephron unit) excrete wastes in urine, secrete erythropoietin, and balance fluids/electrolytes; ureters (~25 cm) carry urine to the urinary bladder (inverted pyramid with two ureteric and one urethral opening); male urethra (~20 cm) has prostatic (widest), membranous (shortest and narrowest), and penile (longest) parts, while female urethra is ~4 cm.", ratAr: "الكلية (وحدتها النفرون) تفرز البول والإريثروبويتين وتوازن السوائل والأملاح؛ والحالب (~25 سم) ينقل البول للمثانة (هرم مقلوب بثلاث فتحات)؛ وإحليل الذكر (~20 سم: البروستاتي الأوسع، الغشائي الأقصر والأضيق، القضيبـي الأطول) وإحليل الأنثى (~4 سم)." },
+      { n: 57, sec: 2635, cat: "head_limbs_cases", src: "[00:43:55 • Face • Orbicularis Oris & Lacrimal Part]", opts: ["Orbicularis oris has intrinsic and extrinsic fibers and closes/purses lips; lacrimal part of orbicularis oculi aids tear drainage from lacrimal sac", "Orbicularis oris is innervated by the optic nerve", "Lacrimal part of orbicularis oculi blocks tear drainage permanently", "Orbicularis oris has no extrinsic fibers from surrounding muscles"], ans: "A", q: "Which roles belong to orbicularis oris and the lacrimal part of orbicularis oculi?", rat: "Orbicularis oris (intrinsic and extrinsic fibers) closes and purses the lips, while the lacrimal part of orbicularis oculi attaches near the lacrimal bone/sac and aids tear drainage.", ratAr: "العضلة الدائرية الفموية (بأليافها الذاتية والخارجية) تغلق الشفاه وتضمها، والجزء الدمعي للدائرية العينية يساعد في تصريف الدموع عبر الكيس الدمعي." },
+      { n: 58, sec: 2770, cat: "head_limbs_cases", src: "[00:46:10 • Face • Mental, Buccal & Auriculotemporal Nerves]", opts: ["Mental nerve supplies lower lip and chin; buccal nerve supplies cheek skin; auriculotemporal lies in front of the ear (all from mandibular division of trigeminal)", "Mental nerve supplies the forehead; buccal nerve supplies the big toe", "Auriculotemporal nerve lies behind the angle of the mandible", "All three arise from the cervical plexus"], ans: "A", q: "Which facial regions are supplied by the mental, buccal, and auriculotemporal nerves?", rat: "From the mandibular division of the trigeminal nerve: mental nerve supplies the lower lip and chin, buccal nerve supplies the cheek, and auriculotemporal lies anterior to the ear.", ratAr: "من فرع الفكي السفلي للعصب الثلاثي التوائم: العصب الذقني (Mental) للشفة السفلية والذقن، والشدقي (Buccal) للخد، والأذني الصدغي (Auriculotemporal) أمام الأذن." },
+      { n: 59, sec: 2880, cat: "head_limbs_cases", src: "[00:48:00 • Great Vessels • External Carotid Branches]", opts: ["Terminates as maxillary and superficial temporal arteries; gives posterior auricular and occipital behind the ear, and facial (tonsil, lips, angular) anteriorly", "Gives off the internal carotid as a branch in the neck", "Has no branches in the head or neck", "Terminates as the ascending aorta"], ans: "A", q: "Which terminal and regional branches of the external carotid artery are emphasized?", rat: "The external carotid artery terminates as the maxillary and superficial temporal arteries, gives posterior auricular and occipital behind the ear, and gives facial (supplying tonsil, lips, and angular) anteriorly.", ratAr: "ينتهي الشريان السباتي الخارجي بفرعين نهائيين هما الفكي العلوي والصدغي السطحي، ويعطي خلف الأذن الأذني الخلفي والقذالي، ومن فروعه الوجهي الذي يغذي اللوزة والشفاه وينتهي بالزاوي." },
+      { n: 60, sec: 2995, cat: "head_limbs_cases", src: "[00:49:55 • Great Vessels • Facial Veins & Cavernous Sinus]", opts: ["Dangerous area of face connects via facial/ophthalmic veins with the intracranial cavernous sinus, risking spread of infection", "Facial veins drain directly into the femoral vein without cranial connection", "Cavernous sinus lies inside the urinary bladder", "Facial infections never reach intracranial venous sinuses"], ans: "A", q: "Why is the triangular dangerous area of the face clinically significant?", rat: "Because venous connections link the central/dangerous area of the face with the intracranial cavernous sinus, infection here can spread intracranially.", ratAr: "لأن المنطقة الخطرة في الوجه تتصل وريدياً بالجيب الكهفي (Cavernous sinus) داخل الجمجمة مما قد ينقل العدوى للداخل." },
+      { n: 61, sec: 3140, cat: "head_limbs_cases", src: "[00:52:20 • Great Vessels • Aorta & Brachiocephalic Artery]", opts: ["Ascending aorta arises from left ventricle (left 3rd ICS) → right 2nd costal cartilage; arch gives brachiocephalic, left common carotid, left subclavian → T4/sternal angle; brachiocephalic divides at right sternoclavicular joint into right common carotid & right subclavian", "Brachiocephalic artery has both a right and a left trunk", "Ascending aorta arises from the right ventricle", "Arch of aorta ends at the sacral promontory"], ans: "A", q: "Which origins, terminations, and branches describe the ascending aorta, aortic arch, and brachiocephalic artery?", rat: "Ascending aorta starts from left ventricle (at left 3rd ICS) to right 2nd costal cartilage; aortic arch gives brachiocephalic, left common carotid, and left subclavian and ends at T4/sternal angle; the single brachiocephalic trunk divides at the right sternoclavicular joint into right common carotid and right subclavian.", ratAr: "الأورطى الصاعد يبدأ من البطين الأيسر عند الفضاء الوربي الثالث الأيسر وينتهي عند الغضروف الضلعي الثاني الأيمن؛ والقوس يعطي الجذع العضدي الرأسي والسباتي الأيسر وتحت الترقوة الأيسر وينتهي عند T4/زاوية القص؛ والجذع العضدي الرأسي ينقسم خلف المفصل القصي الترقوي الأيمن إلى السباتي الأيمن وتحت الترقوة الأيمن." },
+      { n: 62, sec: 3290, cat: "head_limbs_cases", src: "[00:54:50 • Limb Joints • Shoulder Girdle vs Shoulder Joint]", opts: ["Shoulder girdle = sternoclavicular (synovial saddle) + acromioclavicular (synovial plane + coracoclavicular ligament); shoulder joint = synovial ball-and-socket (humeral head + glenoid cavity)", "Shoulder joint is a fibrous suture with no capsule", "Acromioclavicular joint is a ball-and-socket joint", "Shoulder girdle has only one joint with no ligaments"], ans: "A", q: "How do the shoulder girdle joints differ from the glenohumeral (shoulder) joint?", rat: "The shoulder girdle comprises sternoclavicular (synovial saddle) and acromioclavicular (synovial plane + coracoclavicular ligament) joints, whereas the shoulder joint is a multiaxial synovial ball-and-socket joint between humeral head and glenoid cavity.", ratAr: "حزام الكتف يضم القصي الترقوي (زلالي سرجي) والأخرمي الترقوي (زلالي مسطح مع الرباط الغرابي الترقوي)، بينما مفصل الكتف مفصل زلالي كروي حُقي متعدد المحاور بين رأس العضد والتجويف الحقاني." },
+      { n: 63, sec: 3380, cat: "head_limbs_cases", src: "[00:56:20 • Limb Joints • Elbow & Radioulnar Joints]", opts: ["Elbow is synovial hinge (capitulum with radius head, trochlea with ulna trochlear notch; flexion/extension; radial & ulnar collateral ligaments); superior & inferior radioulnar are synovial pivot (supination/pronation) + annular ligament; middle is syndesmosis", "Elbow allows wide abduction and adduction like a ball-and-socket", "Annular ligament stabilizes the hip joint", "Supination and pronation occur at the hip joint"], ans: "A", q: "Which articular surfaces, movements, and ligaments characterize the elbow and radioulnar joints?", rat: "Elbow is a synovial hinge (capitulum with radial head, trochlea with ulnar trochlear notch; flexion/extension; radial and ulnar collateral ligaments); superior/inferior radioulnar are synovial pivot joints for supination/pronation (with annular ligament), and the middle joint is a syndesmosis.", ratAr: "الكوع مفصل زلالي رزي (رأس الكعبرة مع الرؤيس وثلمة الزند مع البكرة؛ ثني وبسط؛ أربطة كعبرية وزندية جانبية)؛ والكعبري الزندي العلوي والسفلي محوريان للاستلقاء والانكباب مع الرباط الحلقي، والأوسط ليفي رباطي (Syndesmosis)." },
+      { n: 64, sec: 3440, cat: "head_limbs_cases", src: "[00:57:20 • Limb Joints • Wrist Joint]", opts: ["Synovial ellipsoid/condyloid (biaxial: flexion/extension, abduction/adduction) between lower radius, articular disc (excluding ulna), and proximal carpal row", "Synovial ball-and-socket with ulna directly articulating with carpal bones", "Uniaxial hinge joint allowing rotation only", "Fibrous syndesmosis with no movement"], ans: "A", q: "Which type, movements, and surfaces define the wrist (radiocarpal) joint?", rat: "The wrist is a biaxial synovial ellipsoid/condyloid joint (flexion, extension, abduction, adduction) between the lower end of the radius + articular disc and the proximal carpal row, supported by palmar and dorsal radiocarpal ligaments.", ratAr: "الرسغ مفصل زلالي بيضاوي/لقمي ثنائي المحور (ثني، بسط، إبعاد، تقريب) بين النهاية السفلية للكعبرة والقرص المفصلي والصف القريب لعظام الرسغ مع أربطة أمامية وخلفية." },
+      { n: 65, sec: 3500, cat: "head_limbs_cases", src: "[00:58:20 • Limb Joints • Hip Joint Ligaments & Surfaces]", opts: ["Synovial ball-and-socket between femoral head and acetabular lunate surface; capsular ligaments = iliofemoral, pubofemoral, ischiofemoral; non-capsular = acetabular labrum, transverse acetabular, ligament of head of femur", "Hip joint is a uniaxial hinge with no labrum", "Iliofemoral ligament is a non-capsular ligament inside the knee", "Femoral head articulates with the fibular head"], ans: "A", q: "Which surfaces and capsular/non-capsular ligaments belong to the hip joint?", rat: "The hip is a synovial ball-and-socket joint (femoral head and acetabular lunate surface) with capsular iliofemoral, pubofemoral, and ischiofemoral ligaments and non-capsular labrum, transverse acetabular, and ligament of head of femur.", ratAr: "الورك مفصل زلالي كروي حُقي بين رأس الفخذ والسطح الهلالي للحُق؛ أربطته الكبسولية: الحرقفي الفخذي والعاني الفخذي والإسكي الفخذي؛ وغير الكبسولية: الشفة الحقية والرباط الحقي المستعرض ورباط رأس الفخذ." },
+      { n: 66, sec: 3560, cat: "head_limbs_cases", src: "[00:59:20 • Limb Joints • Knee & Ankle / Subtalar Joints]", opts: ["Knee is synovial bicondylar/modified hinge (flexion/extension + slight rotation in flexion; menisci, collateral & cruciate ligaments); ankle is synovial hinge (talus + lower tibia/fibula; dorsiflexion/plantarflexion); subtalar joint handles inversion & eversion", "Ankle joint performs inversion and eversion as its primary hinge motion", "Knee has no menisci or cruciate ligaments", "Knee rotation is greatest when fully locked in hyperextension"], ans: "A", q: "How do the knee, ankle, and subtalar joints differ in structure and movement?", rat: "Knee is a synovial bicondylar/modified hinge joint (flexion/extension plus slight rotation clearer in flexion; menisci, collateral, cruciate ligaments); ankle is a synovial hinge (talus with lower tibia and fibula; dorsiflexion and plantarflexion); inversion and eversion occur at the subtalar joint.", ratAr: "الركبة مفصل زلالي ثنائي اللقم/رزي معدل (ثني وبسط مع دوران طفيف أوضح في الثني؛ هلالات وأربطة جانبية وصليبية)؛ والكاحل مفصل رزي (عطف ظهري وأخمصي)؛ بينما الانقلاب للداخل والخارج يحدث على المفصل تحت الطللي (Subtalar)." },
+      { n: 67, sec: 3730, cat: "head_limbs_cases", src: "[01:02:10 • Case Drill • Epiphyseal Plate Injury]", opts: ["Primary cartilaginous joint (hyaline cartilage), no movement", "Secondary cartilaginous joint (fibrocartilage), wide movement", "Synovial ball-and-socket joint", "Fibrous suture joint"], ans: "A", q: "In a case of epiphyseal plate damage, how is the joint classified, what tissue joins it, and is there movement?", rat: "As Dr. Omnia demonstrates, the epiphyseal plate is a primary cartilaginous joint made of hyaline cartilage with no movement.", ratAr: "الصفيحة المشاشية مفصل غضروفي أولي (غضروف زجاجي) ولا توجد عليه حركة." },
+      { n: 68, sec: 3850, cat: "head_limbs_cases", src: "[01:04:10 • Case Drill • Forearm Rotation & Ligament]", opts: ["Superior radioulnar joint; supination and pronation", "Hip joint; flexion and extension", "Ankle joint; plantarflexion", "Temporomandibular joint; protrusion"], ans: "A", q: "If a ligament stabilizing forearm rotation is injured, which joint and which movements are affected?", rat: "Superior radioulnar stabilization relates to supination and pronation of the forearm.", ratAr: "يرتبط ذلك بالمفصل الكعبري الزندي العلوي، وتتأثر حركتا الاستلقاء والانكباب (Supination وPronation)." },
+      { n: 69, sec: 4090, cat: "head_limbs_cases", src: "[01:08:10 • Case Drill • Elbow Articulations]", opts: ["Capitulum with head of radius, and trochlea with trochlear notch of ulna", "Capitulum with ulna, and trochlea with radius", "Acromion with head of radius", "Patella with talus"], ans: "A", q: "When a question specifically asks how the parts of the elbow articulate, which pairing is required?", rat: "You must specify capitulum articulating with the head of the radius and trochlea articulating with the trochlear notch of the ulna.", ratAr: "يجب تحديد أن الرؤيس (Capitulum) يتمفصل مع رأس الكعبرة، والبكرة (Trochlea) تتمفصل مع الثلمة البكرية للزند." },
+      { n: 70, sec: 4670, cat: "head_limbs_cases", src: "[01:17:50 • Case Drill • Cerebellar Dysfunction]", opts: ["Cerebellum; equilibrium and muscle tone (alongside coordination)", "Medulla oblongata; visual refraction", "Pons; glomerular filtration", "Cerebrum; bile secretion"], ans: "A", q: "If a patient has impaired coordination with preserved strength, which brain region is involved and which two additional functions belong to it?", rat: "The cerebellum is affected, and its functions include equilibrium, muscle tone, and coordination.", ratAr: "الجزء المتأثر هو المخيخ (Cerebellum)، ومن وظائفه الاتزان (Equilibrium) وتوتر العضلات (Muscle tone) والتناسق الحركي." },
+      { n: 71, sec: 4920, cat: "head_limbs_cases", src: "[01:22:00 • Case Drill • Forehead & Upper Eyelid Numbness]", opts: ["Ophthalmic division of trigeminal nerve; e.g., supratrochlear, supraorbital, or lacrimal nerves", "Mandibular division; mental nerve", "Cervical plexus; great auricular nerve", "Facial nerve; chorda tympani"], ans: "A", q: "For numbness over the forehead and upper eyelid, which trigeminal division and branches apply?", rat: "The ophthalmic division of the trigeminal nerve supplies this region via branches such as supratrochlear, supraorbital, and lacrimal nerves.", ratAr: "الفرع العيني (Ophthalmic) للعصب الثلاثي التوائم يغذي الجبهة والجفن العلوي عبر فروع مثل فوق البكري وفوق الحجاجي والدمعي." },
+      { n: 72, sec: 5000, cat: "head_limbs_cases", src: "[01:23:20 • Case Drill • Male Urethra Parts & Dimensions]", opts: ["Prostatic (widest), membranous (shortest and narrowest), and penile (longest)", "Penile (shortest and narrowest), prostatic (longest)", "Membranous (widest and longest), prostatic (shortest)", "All three parts have identical length and diameter"], ans: "A", q: "Which three parts form the male urethra, and which are shortest/narrowest, widest, and longest?", rat: "The male urethra has prostatic (widest), membranous (shortest and narrowest), and penile (longest) parts.", ratAr: "أجزاء إحليل الذكر الثلاثة هي: البروستاتي (الأوسع)، والغشائي (الأقصر والأضيق)، والقضيبي (الأطول)." }
+    ];
+
+    const ALL_RAW_MCQS = RAW_MCQS.concat(EXTRA_MCQS);
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function randomizeOptionKeys(list) {
+      return list.map((item, i) => {
+        const currentCorrectIdx = LETTERS.indexOf(item.ans);
+        const correctText = item.opts[currentCorrectIdx];
+        const distractors = item.opts.filter((_, idx) => idx !== currentCorrectIdx);
+        const targetIdx = (i * 3 + (i % 2 ? 1 : 2)) % 4;
+        const newOpts = [];
+        let dIdx = 0;
+        for (let slot = 0; slot < 4; slot++) {
+          if (slot === targetIdx) {
+            newOpts.push(correctText);
+          } else {
+            newOpts.push(distractors[dIdx++]);
+          }
+        }
+        return {
+          ...item,
+          n: i + 1,
+          opts: newOpts,
+          ans: LETTERS[targetIdx]
+        };
+      });
+    }
+
+    const ANATOMY_MCQS = randomizeOptionKeys(
+      ALL_RAW_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n)
+    );
+
+    const ANATOMY_ESSAYS = [
+      { n: 1, sec: 175, cat: "basics_joints", src: "[00:02:55 • Essay • Intro & Exam Strategy]", q: "Summarize Dr. Omnia's key exam-taking strategies for reading questions, handling unfamiliar terms, and revising.", ansHtml: `<ul>
+        <li><strong>Read &amp; Dissect Multi-Part Prompts:</strong> Identify every required item (such as classification, tissue, movement, or exact branches) so no sub-part is missed.</li>
+        <li><strong>Stay Calm &amp; Revise High-Yield Areas:</strong> If a case has an unfamiliar word, focus on the actual question asked; keep extra details accurate, do not mix nerves with vessels, and give extra revision passes to the post-scalp section (scalp, face, great vessels, and limb joints).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص السؤال نصائح د. أمنية في تفكيك المطلوب من السؤال، وعدم التوتر عند وجود كلمة غير مألوفة في حالة سريرية، وتجنب الخلط بين الأعصاب والأوعية، وتكرار مراجعة الجزء الأخير (من أول الاسكالب والوجه والأوعية ومفاصل الأطراف).</div>` },
+      { n: 2, sec: 247, cat: "basics_joints", src: "[00:04:07 • Essay • Epidermis vs Dermis & Langer's Lines]", q: "Compare epidermis and dermis, and explain Langer's lines and surgical incision direction on trunk vs. limbs.", ansHtml: `<ul>
+        <li><strong>Epidermis vs. Dermis:</strong> Epidermis is superficial and avascular (with nerve endings), with superficial keratinized cells and deeper rapidly dividing cells replacing shed ones; dermis lies deeper and contains vessels, hair follicles, and sweat/sebaceous glands.</li>
+        <li><strong>Langer's Lines:</strong> Run circumferential on the trunk (incise parallel) and vertical/longitudinal on upper and lower limbs.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يقارن بين البشرة والأدمة، ويوضح خطوط لانجر واتجاه الفتح الجراحي (عرضياً في الجذع وطولياً في الأطراف).</div>` },
+      { n: 3, sec: 352, cat: "basics_joints", src: "[00:05:52 • Essay • Hair, Glands & Fascia]", q: "Compare superficial fascia and deep fascia, and summarize skin appendages (hair, glands, nails).", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Structure</th><th>Key Features &amp; Functions</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Superficial vs. Deep Fascia</strong></td><td>Superficial fascia contains fat; deep fascia is dense fibrous tissue forming investing layers, septa (limiting spread of infection/hemorrhage), retinacula (holding tendons), and aponeuroses (palm/sole).</td></tr>
+          <tr><td><strong>Hair &amp; Glands</strong></td><td>Follicle buried below, shaft above; arrector pili (sympathetic/involuntary) erects hair and aids secretion; sebaceous glands open into hair follicles, sweat glands onto skin surface.</td></tr>
+          <tr><td><strong>Nails</strong></td><td>Located on dorsal aspect of terminal phalanges of fingers and toes.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> مقارنة بين الفاشيا السطحية والعميقة وملحقات الجلد (الشعر والغدد العرقية والدهنية والأظافر).</div>` },
+      { n: 4, sec: 537, cat: "basics_joints", src: "[00:08:57 • Essay • Muscle Roles & Injection Angles]", q: "Define functional muscle roles (prime mover, antagonist, fixator/stabilizer, synergist) and how injection angle relates to depth.", ansHtml: `<ul>
+        <li><strong>Functional Muscle Roles:</strong> Prime mover produces the main action, antagonist opposes it, fixator/stabilizer steadies/fixes a structure for effective action, and synergist assists.</li>
+        <li><strong>Injection Depth vs. Angle:</strong> Increasing angle increases depth from shallow/intradermal to subcutaneous (superficial fascia) and intramuscular (90°).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح الأدوار الوظيفية للعضلات (المحرك الأساسي، المضاد، المثبت، المساعد) وعلاقة زاوية الحقن بالعمق.</div>` },
+      { n: 5, sec: 677, cat: "basics_joints", src: "[00:11:17 • Essay • Classification of Joints]", q: "Classify joints into fibrous, cartilaginous, and synovial, including subtypes, examples, and movements.", ansHtml: `<ul>
+        <li><strong>Fibrous Joints:</strong> Sutures (skull), gomphoses (teeth), and syndesmoses (tibiofibular/interosseous).</li>
+        <li><strong>Cartilaginous Joints:</strong> Primary (hyaline cartilage, no movement, fuses—epiphyseal plate, 1st sternocostal) vs. secondary (fibrocartilage, slight movement, midline joints—intervertebral discs, symphysis pubis).</li>
+        <li><strong>Synovial Joints:</strong> Cavity with synovial fluid, articular cartilage, fibrous capsule, synovial membrane; classified by shape/axes (plane/gliding, ball-and-socket multiaxial, hinge &amp; pivot uniaxial, ellipsoid/condyloid &amp; saddle biaxial, bicondylar).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يصنف المفاصل إلى ليفية وغضروفية (أولية وثانوية) وزلالية مع أمثلتها وحركاتها ومحاورها.</div>` },
+      { n: 6, sec: 1084, cat: "cardio_resp", src: "[00:18:04 • Essay • Heart Chambers, Valves & Coronary Vessels]", q: "Describe heart apex/base, right vs. left blood oxygenation, chamber flow and valves, and coronary supply/drainage.", ansHtml: `<ul>
+        <li><strong>Apex, Base &amp; Blood Flow:</strong> Apex is left ventricle, base is two atria, covered by pericardium. Right chambers carry deoxygenated blood (SVC/IVC → right atrium → tricuspid → right ventricle → pulmonary trunk); left chambers carry oxygenated blood (4 pulmonary veins → left atrium → mitral → left ventricle → aorta), with pulmonary vessels as the oxygenation exception.</li>
+        <li><strong>Coronary Vessels:</strong> Coronary arteries arise from ascending aorta; coronary sinus drains into right atrium.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح قمة وقاعدة القلب، وتوزيع الدم المؤكسج وغير المؤكسج ومساره عبر الحجرات والصمامات، والتروية التاجية ومصب الجيب التاجي.</div>` },
+      { n: 7, sec: 1212, cat: "cardio_resp", src: "[00:20:12 • Essay • Arteries vs Veins & Artery Types]", q: "Compare arteries and veins on both sides, and explain anastomotic, end, and tortuous arteries plus capillaries.", ansHtml: `<ul>
+        <li><strong>Arteries vs. Veins:</strong> Arteries carry blood away from heart (usually oxygenated except pulmonary) and generally lack valves; veins carry blood toward heart (usually deoxygenated except pulmonary) and have valves against gravity.</li>
+        <li><strong>Artery Types &amp; Capillaries:</strong> Anastomotic (joints, palm, foot), end arteries (single supply like cerebral, coronary, splenic, renal, retinal), tortuous (facial, lingual, splenic, uterine), and thin-walled capillaries for exchange.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يقارن بين الشرايين والأوردة من الجانبين ويوضح الشرايين التفاغرية والنهائية والمتعرجة والشعيرات الدموية.</div>` },
+      { n: 8, sec: 1456, cat: "cardio_resp", src: "[00:24:16 • Essay • Respiratory Pathway & Right vs Left Lung/Bronchus]", q: "Trace the respiratory pathway and compare right vs. left main bronchus and lung.", ansHtml: `<ul>
+        <li><strong>Pathway &amp; Upper/Middle Tract:</strong> Nose &amp; paranasal sinuses (voice resonance, lighten skull) → pharynx (skull to C6; common pathway) → larynx (C3–C6; air passage &amp; voice production) → trachea (C6 to T4/sternal angle; 15–20 C-shaped rings) → bronchi → lungs &amp; pleura.</li>
+        <li><strong>Right vs. Left Bronchus &amp; Lung:</strong> Right bronchus/lung is shorter, wider, and more vertical (foreign bodies more common on right); right lung has 3 lobes with oblique and horizontal fissures, while left lung has 2 lobes with an oblique fissure.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يرتب مسار الجهاز التنفسي ويقارن بين الشعبة الهوائية والرئة اليمنى واليسرى من حيث الأبعاد والزاوية والفصوص والشقوق.</div>` },
+      { n: 9, sec: 1722, cat: "nervous_viscera", src: "[00:28:42 • Essay • CNS, Brainstem Order, Spinal Cord & ANS]", q: "Summarize CNS/PNS terms, brainstem order (top to bottom), spinal cord end and 31 segments, dorsal vs. ventral roots, and sympathetic vs. parasympathetic.", ansHtml: `<ul>
+        <li><strong>Brain, Brainstem &amp; Spinal Cord:</strong> Brain has cerebrum, cerebellum (equilibrium, muscle tone, coordination), and brainstem ordered top-to-bottom as midbrain, pons, medulla; ventricles hold CSF. Spinal cord ends at L1 (conus medullaris) with 31 nerve pairs (C8, T12, L5, S5, Co1).</li>
+        <li><strong>Roots &amp; ANS:</strong> Dorsal root is sensory (back only; no plexuses/sympathetic chain); ventral root is motor (limbs/trunk/viscera, plexuses, sympathetic chain). Sympathetic = thoracolumbar (fight/flight); parasympathetic = craniosacral (rest/digest).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص مصطلحات الجهاز العصبي وترتيب جذع الدماغ من أعلى لأسفل ونهاية الحبل الشوكي (L1) والأقسام الـ 31 والفرق بين الجذرين الظهري والبطني والسمبثاوي والباراسمبثاوي.</div>` },
+      { n: 10, sec: 2021, cat: "nervous_viscera", src: "[00:33:41 • Essay • Endocrine Glands & Hormones]", q: "Summarize the main endocrine glands and their hormones (pituitary, thyroid, parathyroid, thymus, pancreas, adrenal).", ansHtml: `<ul>
+        <li><strong>Pituitary, Thyroid &amp; Parathyroid:</strong> Posterior pituitary releases oxytocin &amp; ADH; anterior makes GH, prolactin, FSH, LH, TSH, ACTH. Thyroid makes T3, T4, calcitonin; 4 parathyroids make PTH (calcium/phosphate).</li>
+        <li><strong>Thymus, Pancreas &amp; Adrenal:</strong> Retrosternal thymus matures T cells and involutes at puberty; pancreas has exocrine enzymes and endocrine insulin/glucagon; adrenal cortex makes aldosterone, cortisol, androgens and medulla makes adrenaline/noradrenaline.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص الغدد الصماء وهرموناتها (النخامية، الدرقية، الجاردرقية، التوتة، البنكرياس، الكظرية).</div>` },
+      { n: 11, sec: 2152, cat: "nervous_viscera", src: "[00:35:52 • Essay • GIT, Liver, Pancreas, Lymphatic & Urinary]", q: "Summarize GIT segments (esophagus, stomach, small & large intestine), liver/gallbladder/pancreas, lymphatic structures, and urinary tract.", ansHtml: `<ul>
+        <li><strong>GIT &amp; Glands:</strong> Esophagus (~25 cm), stomach (fundus, body, pylorus; cardiac &amp; pyloric ends), small intestine (~6 m: proximal duodenum ~25 cm, middle jejunum, distal ileum → ileocecal valve → large intestine from cecum to anal canal); liver (largest gland, RUQ) makes bile stored in gallbladder; pancreas has exocrine &amp; endocrine roles; 3 salivary pairs (parotid, submandibular, sublingual).</li>
+        <li><strong>Lymphatic &amp; Urinary:</strong> Lymph nodes (axillary, cervical, mediastinal, inguinal), spleen, tonsils, thymus. Urinary: kidney (urine, erythropoietin, fluid/electrolyte balance, nephron) → ureter (~25 cm) → bladder (3 openings) → male urethra (~20 cm: prostatic widest, membranous shortest/narrowest, penile longest) / female urethra (~4 cm).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص الجهاز الهضمي والكبد والمرارة والبنكرياس والغدد اللعابية والجهاز اللمفاوي والجهاز البولي وأطوال وأجزاء الإحليل.</div>` },
+      { n: 12, sec: 2514, cat: "head_limbs_cases", src: "[00:41:54 • Essay • Scalp Layers & Danger Area]", q: "List the five layers of the scalp (S-C-A-L-P) and explain the clinical importance of the loose connective tissue layer.", ansHtml: `<ul>
+        <li><strong>Five Layers:</strong> Skin, dense connective tissue (vessels &amp; nerves), epicranial aponeurosis/occipitofrontalis, loose connective tissue, and pericranium.</li>
+        <li><strong>Danger Layer:</strong> Loose connective tissue permits easy spread of fluid, blood, or infection toward the eyelids/orbit.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعدد طبقات فروة الرأس الخمس ويوضح خطورة طبقة النسيج الضام الرخو في انتشار السوائل أو العدوى نحو الجفون.</div>` },
+      { n: 13, sec: 2600, cat: "head_limbs_cases", src: "[00:43:20 • Essay • Facial Muscles & Facial Nerve]", q: "Summarize facial nerve innervation and the attachments/actions of occipitofrontalis, buccinator, orbicularis oris, and orbicularis oculi.", ansHtml: `<ul>
+        <li><strong>Innervation &amp; Key Muscles:</strong> All facial expression muscles are supplied by the facial nerve. Occipitofrontalis elevates eyebrows and creates forehead wrinkles; buccinator (upper/lower molar jaws + pterygomandibular raphe) prevents food accumulation in the oral vestibule; orbicularis oris (intrinsic + extrinsic) closes/purses lips; orbicularis oculi has orbital (forceful closure), palpebral (gentle closure), and lacrimal (tear drainage) parts.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص تغذية العصب الوجهي ووظائف الجبهية القذالية والمبوقة والدائرية الفموية والدائرية العينية وأجزائها.</div>` },
+      { n: 14, sec: 2700, cat: "head_limbs_cases", src: "[00:45:00 • Essay • Sensory Innervation of Face & Scalp]", q: "Map sensory innervation of the face and scalp across trigeminal divisions (ophthalmic, maxillary, mandibular) and cervical plexus.", ansHtml: `<ul>
+        <li><strong>Trigeminal (Anterior to Ear):</strong> Ophthalmic (supratrochlear, supraorbital, lacrimal, infratrochlear, external nasal), maxillary (infraorbital, zygomaticotemporal, zygomaticofacial), and mandibular (buccal for cheek, mental for lower lip/chin, auriculotemporal in front of ear).</li>
+        <li><strong>Cervical Plexus (Behind Ear &amp; Angle of Mandible):</strong> Great auricular (lower ear &amp; angle of mandible), plus lesser, greater, and third occipital nerves.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح التغذية الحسية للوجه وفروة الرأس عبر فروع العصب الثلاثي التوائم الثلاثة والضفيرة العنقية خلف الأذن وعند زاوية الفك.</div>` },
+      { n: 15, sec: 2841, cat: "head_limbs_cases", src: "[00:47:21 • Essay • Carotids, Facial Danger Area, Aorta & SVC]", q: "Summarize common/internal/external carotid arteries, facial dangerous area, ascending/arch aorta, and superior vena cava.", ansHtml: `<ul>
+        <li><strong>Carotids &amp; Facial Danger Area:</strong> Common carotid bifurcates at C3–C4 disc into internal carotid (no extracranial branches) and external carotid (2 terminal branches: maxillary &amp; superficial temporal; posterior auricular &amp; occipital behind ear; facial supplies tonsil/lips/angular). The dangerous area of the face communicates with the cavernous sinus.</li>
+        <li><strong>Aorta &amp; SVC:</strong> Ascending aorta (left ventricle at left 3rd ICS to right 2nd costal cartilage) → arch (brachiocephalic, left common carotid, left subclavian; ends at T4/sternal angle). SVC forms at right 1st costal cartilage from right &amp; left brachiocephalic veins and drains into right atrium.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص الشريان السباتي العام والداخلي والخارجي والمنطقة الخطرة في الوجه، والأورطى الصاعد والقوس، والوريد الأجوف العلوي.</div>` },
+      { n: 16, sec: 3290, cat: "head_limbs_cases", src: "[00:54:50 • Essay • Upper Limb Joints]", q: "Compare shoulder girdle vs. shoulder joint, and summarize elbow, radioulnar, and wrist joints.", ansHtml: `<ul>
+        <li><strong>Shoulder Girdle vs. Shoulder:</strong> Girdle includes sternoclavicular (synovial saddle) and acromioclavicular (synovial plane + coracoclavicular ligament); shoulder joint is a multiaxial synovial ball-and-socket (humeral head + glenoid cavity).</li>
+        <li><strong>Elbow, Radioulnar &amp; Wrist:</strong> Elbow is a synovial hinge (capitulum–radius, trochlea–ulna; flexion/extension; radial &amp; ulnar collateral ligaments); superior/inferior radioulnar are synovial pivot (supination/pronation + annular ligament) with middle syndesmosis; wrist is biaxial synovial ellipsoid/condyloid (lower radius + articular disc + proximal carpal row).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يقارن بين حزام الكتف ومفصل الكتف، ويلخص مفاصل الكوع والكعبري الزندي والرسغ من حيث النوع والأسطح والحركات والأربطة.</div>` },
+      { n: 17, sec: 3500, cat: "head_limbs_cases", src: "[00:58:20 • Essay • Hip, Knee, Ankle & Subtalar Joints]", q: "Summarize hip, knee, ankle, and subtalar joints (types, surfaces, movements, and key ligaments/structures).", ansHtml: `<ul>
+        <li><strong>Hip &amp; Knee:</strong> Hip is synovial ball-and-socket (femoral head + acetabular lunate surface; capsular iliofemoral/pubofemoral/ischiofemoral + non-capsular labrum/transverse acetabular/ligament of head of femur). Knee is synovial bicondylar/modified hinge (femoral &amp; tibial condyles + patellar surface/patella; flexion/extension + slight rotation in flexion; menisci, collateral &amp; cruciate ligaments).</li>
+        <li><strong>Ankle vs. Subtalar:</strong> Ankle is synovial hinge (talus + lower tibia/fibula; dorsiflexion/plantarflexion); subtalar joint handles inversion and eversion.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص مفاصل الورك والركبة والكاحل والمفصل تحت الطللي (Subtalar) والفرق بين حركة الكاحل وحركة الانقلاب للداخل والخارج.</div>` },
+      { n: 18, sec: 3730, cat: "head_limbs_cases", src: "[01:02:10 • Essay • Multi-Part Clinical Case Synthesis]", q: "Demonstrate how to break down a multi-part clinical anatomy question (e.g., epiphyseal plate injury, forearm rotation loss, or joint trauma) into complete answers.", ansHtml: `<ul>
+        <li><strong>Step 1 — Separate Every Sub-Question:</strong> Underline each requested item (classification, tissue/articulating surfaces, movements, or ligaments/branches).</li>
+        <li><strong>Step 2 — Answer Each Item Completely &amp; Accurately:</strong> For example, on epiphyseal plate injury state primary cartilaginous joint (hyaline cartilage, no movement); on forearm rotation loss identify superior radioulnar joint and supination/pronation; on elbow trauma pair capitulum with radial head and trochlea with ulnar trochlear notch.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح كيفية تفكيك الأسئلة السريرية المركبة إلى عناصر مستقلة والإجابة عن كل جزء بدقة كما تدربت في المراجعة.</div>` }
+    ];
+
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+      document.getElementById('scorePill').textContent = `Score: ${solvedSet.size} / ${ANATOMY_MCQS.length}`;
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale-en"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+              <p class="rationale-ar"><strong>سبب الاختيار:</strong> ${escapeHtml(item.ratAr)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = ANATOMY_ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(ANATOMY_MCQS);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function handleViewChange() {
+      const select = document.getElementById('viewFilter');
+      if (select.value === 'chrono') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        solvedSet.clear();
+        allVisible = false;
+        document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+        displayedMcqs = ANATOMY_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+        select.value = 'all';
+        renderAll();
+        playCorrectSound();
+        return;
+      }
+      applyFilter();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+      const mcqCats = ['basics_joints', 'cardio_resp', 'nervous_viscera', 'head_limbs_cases'];
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('anatomy-rev-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('anatomy-rev-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = ANATOMY_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Histology Revision (Dr. Eman Tawfeek) - Master Chronological &amp; Slide Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #475569; --text-option: #1e293b; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #cbd5e1;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #13294b; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #f1f5f9; --text-strong: #ffffff; --text-muted: #cbd5e1; --text-option: #f8fafc; --text-rationale: #ffffff;
+      --border-card: #244375; --border-note: #244375; --border-option: #2c528c;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #5c1414; --incorrect-border: #f87171; --incorrect-text: #fecaca;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ SINGLE-ROW 5-BUTTON CENTERED TOOLBAR ============ */
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .btn {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.88; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-flex; justify-content: center; }
+    .dropdown-content { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 210px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: center; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .score-pill { padding: 8px 12px; border-radius: 6px; background: var(--bg-option); border: 1.5px solid var(--border-card); color: var(--text-strong); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+    /* ============ CENTERED HEADER ============ */
+    .header {
+      background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #d4a017;
+      border-right: 6px solid #d4a017;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info { width: 100%; text-align: center; }
+    .institution-info h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 3px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; text-align: center; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ NOTES SECTION ============ */
+    .notes-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .notes-heading { font-size: 13px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 10px; text-align: center; }
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .notes-list li { font-size: 12.2px; color: var(--text-main); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
+    .note-bullet { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .note-ar-sub { display: block; direction: rtl; text-align: right; color: var(--text-muted); font-size: 11.8px; margin-top: 2px; font-weight: 500; }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); color: var(--text-main); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background-color: #0b1a33; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background-color: #f0b429; background-image: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #162e54; color: #f0b429; border-color: #2c528c; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; direction: ltr; text-align: left; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; direction: ltr; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 40px; line-height: 1.35; direction: ltr; text-align: left; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.65); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .rationale-en { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; direction: ltr; text-align: left; }
+    .rationale-ar { color: var(--text-rationale); font-size: 12px; line-height: 1.55; direction: rtl; text-align: right; margin-top: 4px; font-weight: 600; border-top: 1px dashed rgba(212,160,23,0.4); padding-top: 4px; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; direction: ltr; text-align: left; }
+    .essay-answer li { margin-bottom: 6px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; direction: ltr; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .notes-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale-en, .rationale-ar { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-number { background-color: #0b1a33 !important; background-image: none !important; color: #ffffff !important; border: 1.5px solid #d4a017 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-origin { background-color: #eef4fb !important; color: #1e3a6b !important; border-color: #b8c8de !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Single-Row 5-Button Centered Toolbar (Matching A.jpg) -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header (Matching A.jpg) -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Mansoura National University</h1>
+          <h2>Faculty of Medicine | Histology (Dr. Eman Tawfeek) — Revision Histology</h2>
+          <div class="exam-tag">NOTES + 85 MCQS + 21 ESSAYS • ORDERED BY TIME &amp; SLIDE # (1 – 87)</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>Histology</strong>
+        </div>
+        <div class="detail-item">
+          <span>INSTRUCTOR</span>
+          <strong>Dr. Eman Tawfeek</strong>
+        </div>
+        <div class="detail-item">
+          <span>ORDERING</span>
+          <strong>Chronological &amp; Slide #1–87</strong>
+        </div>
+        <div class="detail-item">
+          <span>ANSWER KEYS</span>
+          <strong>Randomized A/B/C/D • Balanced</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search timestamp [HH:MM:SS], topic, slide #, nucleus, epithelium, CT, or skin..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="handleViewChange()">
+        <option value="all">All Sections (Notes + 85 MCQs + 21 Essays)</option>
+        <option value="chrono">Reset Chronological &amp; Slide Order</option>
+        <option value="notes">Notes (Lecture Observations &amp; Key Points)</option>
+        <option value="postmid">High-Priority Post-Midterm (Nucleus, Epithelium, CT, Skin)</option>
+        <option value="premid">Foundational Cytology &amp; Organelles</option>
+        <option value="essay">Essay &amp; Comparison Questions (21)</option>
+      </select>
+      <div class="score-pill" id="scorePill">Score: 0 / 85</div>
+    </div>
+
+    <!-- NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>Notes: Key Lecture Observations &amp; Exam Focus</span>
+        <span>Dr. Eman Tawfeek • Revision Histology</span>
+      </div>
+      <div class="notes-box filterable-item" data-cat="notes">
+        <div class="notes-heading">NOTES — OBSERVATIONS FROM DR. EMAN TAWFEEK'S REVISION</div>
+        <ul class="notes-list">
+          <li><span class="note-bullet">✦</span><div><strong>Strict Adherence to the Revision PDF:</strong> Dr. Eman repeatedly emphasizes that the revision PDF compiled from the lectures is the sole exam reference—extra details only in the textbook are not required, while anything in the PDF is required even if not emphasized in the textbook, and paraffin/microtechnique is excluded from this revision.<span class="note-ar-sub">الالتزام التام بملف المراجعة المجمع: ما ورد في الكتاب فقط غير مطلوب، وما ورد في الملف مطلوب، واستبعاد البرافين والمايكروتكنيك.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Post-Midterm Priority (Starting at the Nucleus):</strong> Questions cover the material, with the heaviest exam focus starting from the <strong>Nucleus</strong> onward (nucleus, chromatin, nucleolus, epithelium, glands, intercellular junctions, connective tissue fibers/cells/matrix/types, and skin), while pre-midterm cytology functions are de-emphasized compared with post-midterm functions.<span class="note-ar-sub">التركيز الأكبر يبدأ من النواة (Nucleus) وما بعدها (الطلائية، الغدد، الوصلات، النسيج الضام، والجلد)، بينما تُخفّف وظائف السيتولوجي مقارنة بما بعد النواة.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Expected Question Styles &amp; Practical Link:</strong> Expect MCQs on sites, stains, cell types, and secretion modes, alongside written/essay prompts such as <em>enumerate</em>, <em>compare</em>, and <em>describe LM, EM, and function</em> (especially for fibroblast, macrophage, white vs. brown fat, mast cell, plasma cell, euchromatin vs. heterochromatin, transitional epithelium when empty vs. full, and skin glands), which also support practical lab slides.<span class="note-ar-sub">أنماط الأسئلة المتوقعة تشمل الاختيار من متعدد (المواقع والصبغات وأنواع الخلايا والإفراز) والأسئلة المقالية (التعداد، المقارنة، ووصف LM/EM والوظيفة) وتخدم أيضاً شرائح العملي.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>Multiple-Choice Questions (85 MCQs • [00:05:05] to [02:20:56])</span>
+        <span>Dr. Eman Tawfeek • Revision Histology</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>Essay &amp; Comparison Questions (21 Questions • [00:05:34] to [02:18:03])</span>
+        <span>Dr. Eman Tawfeek • Revision Histology</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">Histology (Dr. Eman Tawfeek) | Faculty of Medicine — Mansoura National University</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const VIDEO_MCQS = [
+      // ==================== ORDERED CHRONOLOGICALLY BY VIDEO TIMESTAMP + TOPIC + SLIDE # ====================
+      { n: 1, sec: 305, cat: "premid", src: "[00:05:05 • Cytology • Organelles • Slide 2]", opts: ["Non-living cytoplasmic deposits", "Living cytoplasmic components", "Extracellular collagen bundles", "Nuclear pore complexes"], ans: "B", q: "In cytology, how are cell organelles defined in the lecture?", rat: "Cell organelles are living cytoplasmic components essential for cell life that perform specific intracellular functions.", ratAr: "العضيات الخلوية مكونات حية في السيتوبلازم ضرورية لحياة الخلية وتؤدي وظائف محددة بداخلها." },
+      { n: 2, sec: 334, cat: "premid", src: "[00:05:34 • Cytology • Organelles • Slide 2]", opts: ["Microfilaments and centrioles", "Cilia and flagella", "Mitochondria and peroxisomes", "Microtubules and ribosomes"], ans: "C", q: "Which pair consists strictly of membranous cell organelles surrounded by a unit membrane?", rat: "Mitochondria and peroxisomes are membranous organelles, whereas filaments, microtubules, centrioles, cilia, flagella, and ribosomes are non-membranous.", ratAr: "الميتوكوندريا والبيروكسيسومات عضيات غشائية محاطة بغشاء أحادي، بينما الخيوط والأنابيب الدقيقة والسنتريول والأهداب والفلاجيلا والريبوسومات غير غشائية." },
+      { n: 3, sec: 423, cat: "premid", src: "[00:07:03 • Cytology • Cell Membrane • Slide 3]", opts: ["Thick eosinophilic band on LM", "Too thin to resolve clearly on LM", "Dark purple granule on LM", "Branched fiber bundle on LM"], ans: "B", q: "How does the cell membrane (plasmalemma) appear under the light microscope (LM)?", rat: "The cell membrane regulates material exchange across the outer boundary of the cell and is too thin to be resolved by light microscopy.", ratAr: "الغشاء الخلوي هو الغلاف الخارجي المنظم لمرور المواد، ويكون رقيقاً جداً بحيث لا يظهر بوضوح بالمجهر الضوئي." },
+      { n: 4, sec: 459, cat: "premid", src: "[00:07:39 • Cytology • Cell Membrane • Slide 4]", opts: ["Bilaminar with two dark layers", "Trilaminar unit membrane structure", "Single dense homogeneous line", "Spiral fibrillar bundle"], ans: "B", q: "How does the unit cell membrane appear under the electron microscope (EM)?", rat: "By EM, the unit membrane shows a trilaminar appearance: outer and inner electron-dense layers separated by a middle electron-lucent layer.", ratAr: "يظهر الغشاء الخلوي بالمجهر الإلكتروني كغشاء ثلاثي الطبقات (طبقتان داكنتان خارجية وداخلية وطبقة وسطى فاتحة)." },
+      { n: 5, sec: 581, cat: "premid", src: "[00:09:41 • Cytology • Membrane Lipids • Slide 4]", opts: ["Cytoplasmic side of lipid bilayer", "Inner cavity of nuclear pore", "Extracellular lumen only", "Center of actin filament"], ans: "A", q: "Where are cholesterol molecules typically located within the cell membrane lipid bilayer?", rat: "Cholesterol molecules are positioned on the cytoplasmic side of the phospholipid bilayer.", ratAr: "توجد جزيئات الكوليستيرول عادةً على الجانب السيتوبلازمي للطبقة الدهنية الثنائية." },
+      { n: 6, sec: 613, cat: "premid", src: "[00:10:13 • Cytology • Membrane Proteins • Slide 5]", opts: ["Peripheral proteins are embedded deep", "Integral proteins are loosely attached", "Integral proteins are hard to extract", "Peripheral proteins form lipid tails"], ans: "C", q: "Which statement correctly distinguishes integral (intrinsic) and peripheral (extrinsic) membrane proteins?", rat: "Integral proteins are incorporated within the lipid bilayer and not easily extracted, whereas peripheral proteins are loosely attached and more easily extracted.", ratAr: "تندمج البروتينات المتكاملة داخل الطبقة الدهنية ويصعب انتزاعها، بينما ترتبط البروتينات الطرفية ارتباطاً رخوياً ويسهل فصلها." },
+      { n: 7, sec: 733, cat: "premid", src: "[00:12:13 • Cytology • Glycocalyx • Slide 6]", opts: ["Intestinal absorptive epithelial cells", "Stratified keratinized squames", "Mature red blood cells", "Cardiac muscle fibers"], ans: "A", q: "On which cells is the cell coat (glycocalyx) notably thick as a fuzzy moderate electron-dense outer layer?", rat: "The glycocalyx (cell coat of glycolipids and glycoproteins, PAS-positive) appears as a fuzzy outer coat and is notably thick on intestinal absorptive cells.", ratAr: "يظهر الغلاف الخلوي (الجليكوكاليكس، موجب لصبغة PAS) كطبقة خارجية زغبية ويكون سميكاً في الخلايا الطلائية الممتصة في الأمعاء." },
+      { n: 8, sec: 945, cat: "premid", src: "[00:15:45 • Cytology • Mitochondria • Slide 8]", opts: ["Lysosomal acid digestion", "ATP production for cell energy", "Glycogen rosette storage", "Antibody secretion"], ans: "B", q: "Why are mitochondria described as the powerhouse of the cell?", rat: "Mitochondria generate ATP that supplies energy for vital cellular activities.", ratAr: "تُعد الميتوكوندريا بيت الطاقة للخلية لأنها توفر ATP اللازم للعمليات الحيوية المختلفة." },
+      { n: 9, sec: 961, cat: "premid", src: "[00:16:01 • Cytology • Mitochondria • Slide 8]", opts: ["Rods, granules, or filaments", "Flat plates or cubical blocks", "Hollow tubes with 13 protofilaments", "Irregular lipid droplets"], ans: "A", q: "Which shapes can mitochondria display under light microscopy?", rat: "Under light microscopy, mitochondria appear as rods, granules, or rarely filaments.", ratAr: "تظهر الميتوكوندريا بالمجهر الضوئي على هيئة عصيات أو حبيبات أو نادراً خيوط." },
+      { n: 10, sec: 984, cat: "premid", src: "[00:16:24 • Cytology • Mitochondria • Slide 8]", opts: ["Sudan III orange stain", "Janus green B green stain", "Best's carmine red stain", "Van Gieson yellow stain"], ans: "B", q: "Which special stain colors mitochondria green under light microscopy?", rat: "Mitochondria stain dark blue with iron hematoxylin and green with Janus green B, and show succinic dehydrogenase activity histochemically.", ratAr: "تُصبغ الميتوكوندريا بالأزرق الداكن مع حديد الهيماتوكسلين وبالأخضر مع جانوس الأخضر B، وتُظهر نشاط إنزيم نازع هيدروجين السكسينيك." },
+      { n: 11, sec: 1048, cat: "premid", src: "[00:17:28 • Cytology • Mitochondria • Slide 8]", opts: ["Inversely proportional to cell activity", "Directly related to cell activity", "Unrelated to energy demand", "Present only in inactive cells"], ans: "B", q: "How is the number of cristae on the inner mitochondrial membrane related to cellular activity?", rat: "Inner membrane cristae increase in number in direct relation to the metabolic activity of the cell.", ratAr: "يزداد عدد الأعراف في الغشاء الداخلي للميتوكوندريا طردياً مع زيادة النشاط الأيضي للخلية." },
+      { n: 12, sec: 1078, cat: "premid", src: "[00:17:58 • Cytology • Mitochondria • Slide 8]", opts: ["Nuclear pore diaphragms", "Elementary particles on inner membrane", "Peripheral chromatin clumps", "Intermediate filament plaques"], ans: "B", q: "Which structures on the inner mitochondrial membrane serve as sites for phosphorylation enzymes?", rat: "Tiny spherical projections called elementary particles on the inner membrane contain phosphorylation enzymes alongside respiratory and electron transport enzymes.", ratAr: "تحتوي الجسيمات الأولية الكروية الدقيقة على الغشاء الداخلي للميتوكوندريا على إنزيمات الفسفرة إلى جانب إنزيمات التنفس ونقل الإلكترون." },
+      { n: 13, sec: 1143, cat: "premid", src: "[00:19:03 • Cytology • Mitochondria Matrix • Slide 9]", opts: ["Ca++ or Mg++ rich matrix granules", "Pure hyaluronic acid gel", "Keratohyaline protein granules", "Melanin pigment granules"], ans: "A", q: "Which granules and molecules are found inside the mitochondrial matrix?", rat: "The mitochondrial matrix contains electron-dense granules rich in Ca++ or Mg++, Krebs (citric acid) cycle enzymes, and mitochondrial DNA and RNA.", ratAr: "تحتوي مصفوفة الميتوكوندريا على حبيبات كثيفة غنية بالكالسيوم أو الماغنيسيوم، وإنزيمات دورة كريبس، وDNA وRNA الخاصين بالميتوكوندريا." },
+      { n: 14, sec: 1228, cat: "premid", src: "[00:20:28 • Cytology • Mitochondria • Slide 9]", opts: ["Long-chain fatty acid synthesis", "Beta-oxidation of short-chain fatty acids", "Antibody synthesis", "Histamine storage"], ans: "B", q: "Which lipid-related metabolic role is noted for mitochondria in the lecture?", rat: "Mitochondria supply ATP via Krebs cycle and electron transport and participate in beta-oxidation of short-chain fatty acids.", ratAr: "تمد الميتوكوندريا الخلية بـ ATP وتشارك في أكسدة بيتا للأحماض الدهنية قصيرة السلسلة." },
+      { n: 15, sec: 1327, cat: "premid", src: "[00:22:07 • Cytology • Ribosomes • Slide 11]", opts: ["rRNA and proteins in two subunits", "Phospholipids and cholesterol only", "Glycogen and hyaluronic acid", "Actin and myosin dimers"], ans: "A", q: "What is the molecular structure of ribosomes under light and electron microscopy?", rat: "Ribosomes are non-membranous organelles made of rRNA and proteins that appear as small and large subunits (forming polyribosomes on mRNA) and stain basophilic.", ratAr: "تتكوّن الريبوسومات من rRNA وبروتينات وتظهر كوحدتين صغيرة وكبيرة تتجمع على mRNA مكونة البولي ريبوسوم، وتُصبغ بصبغة قاعدية." },
+      { n: 16, sec: 1504, cat: "premid", src: "[00:25:04 • Cytology • Ribosomes • Slide 11]", opts: ["Attached ribosomes make intracellular proteins", "Free ribosomes make intracellular proteins", "Free ribosomes make secretory proteins only", "Attached ribosomes lack mRNA binding"], ans: "B", q: "How do free ribosomes and attached ribosomes (on rER) differ in protein synthesis?", rat: "Free ribosomes synthesize proteins for use within the cell, whereas attached ribosomes synthesize proteins segregated in rER for secretion or lysosomal formation.", ratAr: "تصنّع الريبوسومات الحرة بروتينات للاستخدام الداخلي للخلية، بينما تصنّع الريبوسومات المرتبطة بروتينات تُعزل في rER للإفراز أو لليزوزومات." },
+      { n: 17, sec: 1565, cat: "premid", src: "[00:26:05 • Cytology • ER • Slide 12]", opts: ["Nuclear envelope to cell membrane", "Nucleolus to nuclear pores only", "Basement membrane to collagen fibers", "Axoneme to basal body"], ans: "A", q: "Between which two cellular boundaries does the endoplasmic reticulum extend in the cytoplasm?", rat: "The endoplasmic reticulum forms a network of anastomosing tubules, cisternae, and vesicles extending from the nuclear envelope toward the cell membrane.", ratAr: "تمتد الشبكة الإندوبلازمية في السيتوبلازم من الغلاف النووي نحو الغشاء الخلوي." },
+      { n: 18, sec: 1611, cat: "premid", src: "[00:26:51 • Cytology • rER • Slide 12]", opts: ["Plasma cells and pancreatic acinar cells", "Mature erythrocytes and platelets", "Keratin squames of stratum corneum", "Hyaline cartilage matrix"], ans: "A", q: "In which cells is rough endoplasmic reticulum (rER) particularly prominent?", rat: "rER is prominent in protein-secreting cells such as plasma cells and pancreatic acinar cells, giving strong cytoplasmic basophilia.", ratAr: "تبرز الشبكة الإندوبلازمية الخشنة في الخلايا المفرزة للبروتين مثل الخلايا البلازمية وخلايا البنكرياس العنقودية." },
+      { n: 19, sec: 1679, cat: "premid", src: "[00:27:59 • Cytology • rER • Slide 13]", opts: ["Steroid hormone synthesis only", "Protein segregation and initial glycosylation", "Ciliary beating movement", "Pigment granule storage"], ans: "B", q: "Which roles of rough endoplasmic reticulum (rER) are highlighted in the lecture?", rat: "rER segregates proteins synthesized by ribosomes, performs initial glycosylation of proteins, and protects cytoplasm from hydrolytic enzymes.", ratAr: "تقوم الشبكة الإندوبلازمية الخشنة بعزل البروتينات وإجراء الجليكوزيلة الأولية لها وحماية السيتوبلازم من الإنزيمات المحللة." },
+      { n: 20, sec: 1750, cat: "premid", src: "[00:29:10 • Cytology • rER vs sER • Slide 14]", opts: ["rER is tubular; sER is flattened cisternae", "rER has ribosomes; sER lacks ribosomes", "sER has ribosomes; rER is smooth", "Both have identical tubule diameters"], ans: "B", q: "What is a key structural difference between rough ER (rER) and smooth ER (sER)?", rat: "rER consists of parallel flattened cisternae with attached ribosomes, whereas sER consists of narrow communicating tubules lacking ribosomes.", ratAr: "تتكوّن rER من صهاريج مفلطحة متوازية عليها ريبوسومات، بينما تتكوّن sER من أنابيب دقيقة متصلة تخلو من الريبوسومات." },
+      { n: 21, sec: 1795, cat: "premid", src: "[00:29:55 • Cytology • sER • Slide 14]", opts: ["Lipid synthesis, detoxification, and Ca++ role", "Ribosomal rRNA transcription", "Hemoglobin oxygen transport", "Keratin cross-linking"], ans: "A", q: "Which functions belong to smooth endoplasmic reticulum (sER)?", rat: "sER functions in lipid/steroid synthesis, detoxification of toxic substances, glycogen breakdown, and Ca++ uptake/release in muscle contraction and relaxation.", ratAr: "تشارك الشبكة الملساء في تصنيع الدهون والستيرويد وإزالة السموم وتكسير الجليكوجين وتنظيم الكالسيوم في انقباض العضلات وانبساطها." },
+      { n: 22, sec: 1844, cat: "premid", src: "[00:30:44 • Cytology • Golgi • Slide 15]", opts: ["Dark blue granule with H&E", "Negative Golgi image (pale unstained area)", "Bright red droplet with H&E", "Cross-striated band with H&E"], ans: "B", q: "How does the Golgi apparatus typically appear in routine H&E sections of protein-secreting cells?", rat: "In H&E sections of protein-synthesizing cells, Golgi appears as a pale unstained zone (negative Golgi image) and stains brown with silver stain.", ratAr: "يظهر جهاز جولجي في مقاطع H&E للخلايا المفرزة للبروتين كمنطقة شاحبة غير مصبوغة (صورة سلبية لجولجي)، ويظهر بنياً بصبغة الفضة." },
+      { n: 23, sec: 1888, cat: "premid", src: "[00:31:28 • Cytology • Golgi EM • Slide 16]", opts: ["Golgi saccules, micro-vesicles, and macro-vesicles", "Cristae, matrix granules, and mtDNA", "Actin, myosin, and troponin", "Lamina, pores, and nucleolus"], ans: "A", q: "Which three components form the Golgi apparatus under the electron microscope?", rat: "EM shows 4–10 stacked Golgi saccules (cis/immature and trans/mature faces), transfer micro-vesicles (from rER budding), and secretory macro-vesicles/lysosomes.", ratAr: "يتكون جهاز جولجي بالمجهر الإلكتروني من 4–10 أكياس/صهاريج بسطح سيس وtrans، وحويصلات دقيقة ناقلة، وحويصلات كبيرة إفرازية أو ليزوزومات." },
+      { n: 24, sec: 2068, cat: "premid", src: "[00:34:28 • Cytology • Lysosomes • Slide 17]", opts: ["Acid hydrolases for intracellular digestion", "Oxidative phosphorylation enzymes only", "Lipid droplets for heat insulation", "Tubulin dimers for spindle fibers"], ans: "A", q: "Why are lysosomes referred to as 'suicide bags' and abundant in macrophages?", rat: "Lysosomes contain acid hydrolases (such as protease, ribonuclease, lipase, acid phosphatase, sulfatases) for intracellular digestion and are abundant in phagocytic macrophages.", ratAr: "تحتوي الليزوزومات على إنزيمات التحلل المائي الحامضية لهضم المواد داخل الخلية وتكثر في الخلايا البلعمية مثل الماكروفاج." },
+      { n: 25, sec: 2130, cat: "premid", src: "[00:35:30 • Cytology • Primary vs Secondary • Slide 17]", opts: ["Primary is larger; secondary is smaller", "Primary is homogenous; secondary is heterogeneous", "Secondary has not entered digestion", "Primary always contains engulfed bacteria"], ans: "B", q: "How do primary and secondary lysosomes differ by electron microscopy?", rat: "Primary lysosomes are small, spherical, with a homogenous electron-dense core before digestion; secondary lysosomes are larger, irregular, with a heterogeneous core during digestion.", ratAr: "تكون الليزوزومات الأولية كروية صغيرة متجانسة اللب قبل الهضم، بينما تكون الثانوية أكبر وغير منتظمة غير متجانسة اللب أثناء الهضم." },
+      { n: 26, sec: 2231, cat: "premid", src: "[00:37:11 • Cytology • Secondary Lysosomes • Slide 18]", opts: ["Heterolysosome", "Multivesicular body", "Autophagic vacuole", "Primary lysosome"], ans: "B", q: "Which secondary lysosome forms by fusion of a primary lysosome with pinocytotic vesicles?", rat: "Fusion of a primary lysosome with pinocytotic vesicles forms a multivesicular body, whereas fusion with a phagosome forms a heterolysosome and with worn organelles forms an autophagic vacuole.", ratAr: "ينشأ الجسم متعدد الحويصلات من اتحاد الليزوزوم الأولي مع حويصلات الشرب الخلوي، بينما ينشأ الهتيروليزوزوم مع البلعمومي والفجوة الالتهامية الذاتية مع العضيات المتهالكة." },
+      { n: 27, sec: 2312, cat: "premid", src: "[00:38:32 • Cytology • Lipofuscin • Slide 18]", opts: ["Lipofuscin (wear-and-tear pigment)", "Melanin in stratum corneum", "Chondroitin sulfate in bone", "Hemoglobin in erythrocytes"], ans: "A", q: "What accumulates in heart, nerve, and liver cells from undigested lysosomal residual bodies with age?", rat: "Undigested material forms residual bodies that may be expelled by exocytosis or accumulate with age as lipofuscin (wear-and-tear pigment) in heart, nerve, and liver cells.", ratAr: "تتراكم البقايا غير المهضومة مع تقدم العمر كصبغة ليبوفيوسين (صبغة التآكل والاهتراء) في خلايا القلب والأعصاب والكبد." },
+      { n: 28, sec: 2375, cat: "premid", src: "[00:39:35 • Cytology • Peroxisomes • Slide 20]", opts: ["Acid phosphatase", "Catalase", "Hyaluronidase", "Pepsin"], ans: "B", q: "Which peroxisomal enzyme breaks down hydrogen peroxide (H2O2) into water and oxygen?", rat: "Peroxisomes contain peroxide-forming oxidases and catalase (converting H2O2 into H2O and O2), and are demonstrated histochemically for catalase.", ratAr: "تحتوي البيروكسيسومات على إنزيم الكتالاز الذي يحوّل فوق أكسيد الهيدروجين (H2O2) إلى ماء وأكسجين، وتُكشف كيميائياً نسيجياً بالكاتالاز." },
+      { n: 29, sec: 2418, cat: "premid", src: "[00:40:18 • Cytology • Peroxisomes EM • Slide 20]", opts: ["Homogeneous fine granules in humans", "Semicrystalline uricase core in humans", "Large lipid globule in humans", "Absent in all mammalian cells"], ans: "A", q: "How does the EM appearance of peroxisomes in humans compare with that in rodents?", rat: "In humans, peroxisomes appear as tiny vesicles with homogenous moderate electron-dense fine granules, whereas in rodents they often show a semicrystalline core rich in uricase.", ratAr: "تظهر البيروكسيسومات في الإنسان كحويصلات دقيقة ذات محتوى حبيبي ناعم متجانس، بينما يظهر في القوارض غالباً لب شبه بلوري غني باليوريكيز." },
+      { n: 30, sec: 2463, cat: "premid", src: "[00:41:03 • Cytology • Peroxisomes • Slide 20]", opts: ["Short-chain fatty acid oxidation", "Long-chain fatty acid beta-oxidation", "Antibody secretion", "Glycogen synthesis"], ans: "B", q: "Which fatty acid metabolic role is assigned to peroxisomes in the lecture?", rat: "Peroxisomes segregate H2O2, participate in beta-oxidation of long-chain fatty acids, and detoxify D-amino acids.", ratAr: "تشارك البيروكسيسومات في أكسدة بيتا للأحماض الدهنية طويلة السلسلة وتمنع ضرر H2O2 وتزيل سمية D-أمينو أسيد." },
+      { n: 31, sec: 2541, cat: "premid", src: "[00:42:21 • Cytology • Filaments • Slide 21]", opts: ["Thin, thick, and intermediate filaments", "Alpha, beta, and gamma tubules", "Cis, medial, and trans lamellae", "A, B, and C granules"], ans: "A", q: "Which three classes comprise cytoplasmic filaments in the lecture?", rat: "Cytoplasmic filaments are divided into thin filaments (actin microfilaments), thick filaments (myosin), and intermediate filaments.", ratAr: "تنقسم الخيوط السيتوبلازمية إلى خيوط رفيعة (أكتين) وخيوط سميكة (ميوسين) وخيوط متوسطة." },
+      { n: 32, sec: 2575, cat: "premid", src: "[00:42:55 • Cytology • Thin Filaments • Slide 22]", opts: ["Microvilli movement and cleavage furrow", "DNA replication inside nucleolus", "Steroid synthesis in sER", "Histamine storage in mast cells"], ans: "A", q: "Which functions involve thin (actin) filaments in the cell?", rat: "Thin actin filaments interact with myosin for muscle contraction and function in microvilli movement, cleavage furrow formation in cell division, amoeboid movement, and platelet clot retraction.", ratAr: "تشارك خيوط الأكتين الرفيعة مع الميوسين في انقباض العضلات وتعمل في حركة الخميلات الدقيقة وتخصر الانقسام الخلوي والحركة الأميبية وانكماش الجلطة في الصفائح." },
+      { n: 33, sec: 2665, cat: "premid", src: "[00:44:25 • Cytology • Intermediate Filaments • Slide 23]", opts: ["Muscle contraction motor only", "Cell shape support and tumor typing", "Lipid droplet dissolution", "Glycogen breakdown"], ans: "B", q: "Which roles are attributed to the five intermediate filaments (desmin, tonofilament, vimentin, neurofilament, glial filament)?", rat: "Intermediate filaments do not cause muscle contraction; they support and maintain cell shape, aid epithelial adhesion sites, and assist in tumor identification.", ratAr: "لا تشارك الخيوط المتوسطة في الانقباض العضلي، بل تدعم شكل الخلية وتحافظ عليه وتساعد في التصاق الخلايا الطلائية وتفيد في تشخيص الأورام." },
+      { n: 34, sec: 2705, cat: "premid", src: "[00:45:05 • Cytology • Microtubules • Slide 23]", opts: ["13 protofilaments of tubulin dimers", "9 triplets of actin monomers", "3 collagen polypeptide chains", "2 phospholipid layers"], ans: "A", q: "What forms the wall of a microtubule under electron microscopy?", rat: "Microtubules are hollow tubules of uniform diameter whose wall consists of 13 protofilaments made of tubulin dimers.", ratAr: "تتكوّن الأنابيب الدقيقة من أنابيب مجوفة بقطر منتظم وجدار من 13 خيطاً أولياً مكونة من ثنائيات التوبولين." },
+      { n: 35, sec: 2795, cat: "premid", src: "[00:46:35 • Cytology • Centrioles • Slide 25]", opts: ["9 peripheral triplets, no central singlets", "9 peripheral doublets + 2 central singlets", "12 singlets + 2 central doublets", "6 triplets + 6 doublets"], ans: "A", q: "What is the microtubule arrangement in the wall of a centriole?", rat: "Each centriole cylinder has 27 microtubules arranged in 9 peripheral triplets with no central singlets, and helps form the mitotic spindle and ciliary basal bodies.", ratAr: "يحتوي كل سنتريول على 9 ثلاثيات محيطية من الأنابيب الدقيقة دون أزواج مركزية، ويشارك في تكوين المغزل الانقسامي والأجسام القاعدية للأهداب." },
+      { n: 36, sec: 2841, cat: "premid", src: "[00:47:21 • Cytology • Cilia • Slide 26]", opts: ["9 peripheral doublets + 2 central singlets", "9 peripheral triplets + 2 central singlets", "4 central singlets only", "No microtubules in axoneme"], ans: "A", q: "How are microtubules arranged in the shaft (axoneme) of a cilium?", rat: "The ciliary shaft (axoneme) has 9 peripheral doublets of microtubules and 2 central singlets, with basal body and striated rootlets.", ratAr: "يتكون محور الهدب (Axoneme) من 9 مزدوجات محيطية وزوج مفرد مركزي من الأنابيب الدقيقة، مع جسم قاعدي وجذور مخططة." },
+      { n: 37, sec: 3037, cat: "premid", src: "[00:50:37 • Cytology • Glycogen • Slide 30]", opts: ["Alpha rosettes in liver; beta granules in muscle", "Beta granules in liver; alpha rosettes in muscle", "Alpha rosettes in both only", "Neither forms glycogen granules"], ans: "A", q: "How do glycogen granules appear by EM in liver cells versus muscle fibers?", rat: "Glycogen appears as aggregated alpha rosettes in liver and scattered beta granules in muscle; in LM it dissolves in H&E leaving irregular spaces and stains PAS magenta / Best's carmine red.", ratAr: "يظهر الجليكوجين كوردات ألفا متجمعة في الكبد وحبيبات بيتا مبعثرة في العضلات؛ ويذوب في H&E تاركاً فجوات غير منتظمة ويُصبغ بالقرمزي مع PAS والأحمر مع Best's carmine." },
+      { n: 38, sec: 3136, cat: "premid", src: "[00:52:16 • Cytology • Lipids • Slide 31]", opts: ["Sudan III orange; Sudan black & osmic acid black", "Sudan III blue; Sudan black red", "Osmic acid green; Sudan III purple", "All stain pink in paraffin only"], ans: "A", q: "Which staining results demonstrate lipids in the lecture?", rat: "Lipids dissolve in xylol leaving smooth rounded vacuoles in H&E, and stain orange with Sudan III and black with Sudan black or osmic acid.", ratAr: "تذوب الدهون في الزيلول تاركة فجوات مستديرة ملساء في H&E، وتُصبغ بالبرتقالي مع Sudan III وبالأسود مع Sudan black وحمض الأوزميك." },
+      { n: 39, sec: 3163, cat: "premid", src: "[00:52:43 • Cytology • Pigments • Slide 31]", opts: ["Carotene (lipochrome) and tattoo marks", "Melanin and hemoglobin", "Biliverdin and bilirubin", "Lipofuscin and hemosiderin"], ans: "A", q: "Which pair represents exogenous pigments rather than endogenous pigments?", rat: "Exogenous pigments come from outside (carotene/lipochrome, dust, minerals, tattoo), whereas Hb, hemosiderin, bilirubin, biliverdin, melanin, and lipofuscin are endogenous.", ratAr: "الأصباغ الخارجية مصدرها خارج الجسم (مثل الكاروتين والوشم والغبار)، أما الهيموجلوبين ومشتقاته والميلانين والليبوفيوسين فأصباغ داخلية." },
+      { n: 40, sec: 3217, cat: "postmid", src: "[00:53:37 • Exam Priority • Nucleus Onward • Slide 33]", opts: ["Starting from the Nucleus onward", "Only pre-midterm slide definitions", "Paraffin microtomy steps only", "None of the post-nucleus topics"], ans: "A", q: "From which landmark does Dr. Iman Tawfeek place the heaviest exam emphasis in the revision video?", rat: "She highlights that the heaviest emphasis starts from the Nucleus onward through epithelium, connective tissue, and skin.", ratAr: "أشارت إلى أن التركيز الأكبر يبدأ من النواة وما بعدها وصولاً إلى الأنسجة الطلائية والنسيج الضام والجلد." },
+      { n: 41, sec: 3259, cat: "postmid", src: "[00:54:19 • Nucleus • Overview • Slide 34]", opts: ["Cell control center for metabolism & heredity", "Site of fat globule storage only", "Extracellular reticular fiber network", "Duct of exocrine glands"], ans: "A", q: "What is the central functional role of the nucleus in the cell?", rat: "The nucleus acts as the cell control center directing metabolic activities, heredity, and cell division, and is essential for cell life.", ratAr: "تعمل النواة كمركز تحكم للخلية يوجّه الأنشطة الأيضية والوراثة وانقسام الخلية، وهي ضرورية لحياة الخلية." },
+      { n: 42, sec: 3278, cat: "postmid", src: "[00:54:38 • Nucleus • Position • Slide 34]", opts: ["Widest part of the cell", "Narrowest apical tip only", "Outside the plasma membrane", "Inside the basement membrane"], ans: "A", q: "Which part of a cell does the nucleus generally tend to occupy?", rat: "The nucleus tends to occupy the widest part of the cell and may be central, eccentric, peripheral, or basal.", ratAr: "تميل النواة لشغل أوسع جزء في الخلية وقد تكون مركزية أو لامركزية أو محيطية أو قاعدية." },
+      { n: 43, sec: 3311, cat: "postmid", src: "[00:55:11 • Nucleus • Number • Slide 35]", opts: ["Superficial transitional cells & some liver cells", "Mature RBCs and platelets", "All small lymphocytes", "All stratified squamous top cells"], ans: "A", q: "Which cells are highlighted as examples of binucleated cells in the lecture?", rat: "Binucleated cells (having two nuclei) are exemplified by superficial/top cells of transitional epithelium and some liver cells.", ratAr: "من أمثلة الخلايا ثنائية النواة الخلايا السطحية العلوية للنسيج الطلائي الانتقالي وبعض خلايا الكبد." },
+      { n: 44, sec: 3327, cat: "postmid", src: "[00:55:27 • Nucleus • Number • Slide 35]", opts: ["Osteoclasts and skeletal muscle fibers", "Mature RBCs and blood platelets", "Simple squamous endothelial cells", "Unilocular white fat cells"], ans: "A", q: "Which cells are multinucleated, and which are non-nucleated?", rat: "Osteoclasts and skeletal muscle fibers are multinucleated, whereas mature RBCs and blood platelets are non-nucleated.", ratAr: "تكون الخلايا الآكلة للعظم والألياف العضلية الهيكلية عديدة الأنوية، بينما تخلو كريات الدم الحمراء الناضجة والصفائح الدموية من النواة." },
+      { n: 45, sec: 3447, cat: "postmid", src: "[00:57:27 • Nucleus • Appearance • Slide 36]", opts: ["Vesicular is active; condensed is inactive", "Condensed is active; vesicular is inactive", "Vesicular is seen in small lymphocytes", "Condensed is seen in active neurons"], ans: "A", q: "How do vesicular (open-face) and condensed nuclei differ in appearance and cell activity?", rat: "Vesicular nuclei are lightly stained with visible internal details in active cells (e.g., liver, nerve), whereas condensed nuclei are deeply basophilic in inactive cells (e.g., small lymphocytes).", ratAr: "تكون النواة الحويصلية فاتحة وواضحة التفاصيل في الخلايا النشطة (مثل الكبد والأعصاب)، بينما تكون النواة المتكثفة داكنة القاعدية في الخلايا الأقل نشاطاً (مثل الخلايا اللمفاوية الصغيرة)." },
+      { n: 46, sec: 3482, cat: "postmid", src: "[00:58:02 • Nucleus • Staining • Slide 36]", opts: ["High nucleic acid content", "Accumulated lipid droplets", "Keratin filament bundles", "Elastic fiber recoil"], ans: "A", q: "Why does the nucleus stain basophilic with hematoxylin?", rat: "The nucleus is basophilic because of its nucleic acid content.", ratAr: "تُصبغ النواة بصبغة قاعدية مع الهيماتوكسلين بسبب محتواها العالي من الأحماض النووية." },
+      { n: 47, sec: 3736, cat: "postmid", src: "[01:02:16 • Nucleus • Envelope • Slide 38]", opts: ["Outer membrane with ribosomes & rER continuity", "Inner membrane with ribosomes & rER continuity", "Perinuclear space with ribosomes", "Nuclear pore with actin filaments"], ans: "A", q: "Which feature characterizes the outer nuclear membrane under the electron microscope?", rat: "The outer nuclear membrane carries ribosomes on its outer surface and is continuous with the rough endoplasmic reticulum, while chromatin attaches to the inner membrane.", ratAr: "يحمل الغشاء النووي الخارجي الريبوسومات ويتصل بالشبكة الإندوبلازمية الخشنة، بينما يرتبط الكروماتين بالغشاء النووي الداخلي." },
+      { n: 48, sec: 3773, cat: "postmid", src: "[01:02:53 • Nucleus • Nuclear Pores • Slide 39]", opts: ["Regulate exchange between nucleus & cytoplasm", "Synthesize triglycerides", "Form desmosome plaques", "Produce melanin pigment"], ans: "A", q: "What is the function of nuclear pores and the diaphragm bridging the nuclear membrane at the pore?", rat: "Nuclear pores and their diaphragm allow and regulate molecular exchange between the nucleus and cytoplasm.", ratAr: "تسمح المسام النووية والغشاء الرقيق عند حوافها بتبادل المواد وتنظيمه بين النواة والسيتوبلازم." },
+      { n: 49, sec: 3965, cat: "postmid", src: "[01:06:05 • Nucleus • Chromatin • Slide 40]", opts: ["Nucleoprotein (DNA + histone)", "Glycoprotein (mannose + sialic acid)", "Lipoprotein (cholesterol + triglyceride)", "Phospholipid bilayer only"], ans: "A", q: "What is the biochemical structure of chromatin that forms chromosomes?", rat: "Chromatin is a basophilic nucleoprotein composed of DNA and histone protein, with basophilia from phosphoric acid in nucleic acid.", ratAr: "الكروماتين بروتين نووي يتكون من DNA وبروتينات الهستون، وتعود قاعديته الصبغية إلى مجموعة حمض الفوسفوريك في الحمض النووي." },
+      { n: 50, sec: 4060, cat: "postmid", src: "[01:07:40 • Nucleus • Heterochromatin • Slide 42]", opts: ["Peripheral, nucleolus-associated, and islands", "Central core and perinuclear space only", "Axoneme and basal body only", "Stratum corneum and lucidum only"], ans: "A", q: "In which three sites is heterochromatin distributed within the nucleus?", rat: "Heterochromatin is found as peripheral chromatin (inner nuclear membrane), nucleolus-associated chromatin, and chromatin islands in the nuclear sap.", ratAr: "يتوزع الهتروكروماتين في ثلاثة مواضع: كروماتين محيطي قرب الغشاء الداخلي، وكروماتين مرتبط بالنوية، وجزر كروماتينية في العصارة النووية." },
+      { n: 51, sec: 4215, cat: "postmid", src: "[01:10:15 • Nucleus • Euchromatin vs Heterochromatin • Slide 43]", opts: ["Euchromatin is coiled & inactive", "Heterochromatin directs protein synthesis", "Euchromatin is extended & active", "Both appear as dark granules in LM"], ans: "C", q: "Which statement accurately compares euchromatin and heterochromatin?", rat: "Euchromatin consists of extended active chromosomal threads (clear in LM, gray in EM), whereas heterochromatin consists of coiled inactive threads (basophilic granules in LM, electron-dense in EM).", ratAr: "يمثل الإيوكروماتين الأجزاء المفرودة النشطة من خيوط الكروموسوم (فاتحة في LM ورمادية في EM)، بينما يمثل الهتروكروماتين الأجزاء الملتفة غير النشطة (حبيبات قاعدية في LM وكثيفة في EM)." },
+      { n: 52, sec: 4477, cat: "postmid", src: "[01:14:37 • Nucleus • Nucleolus • Slide 44]", opts: ["Chromosomes 13, 14, 15, 21, and 22", "Chromosomes 1, 2, 3, 4, and 5", "Chromosomes 6, 7, 8, 9, and 10", "Chromosomes 11, 12, 17, 18, and 20"], ans: "A", q: "On which five pairs of satellite chromosomes are nucleolar organizer (nucleolar) genes located?", rat: "Nucleolar genes transcribing rRNA are located on satellite chromosomes 13, 14, 15, 21, and 22, and the nucleolus appears as a non-membranous spongy network in EM.", ratAr: "توجد جينات النوية المنظمة لاستنساخ rRNA على الكروموسومات القمرية 13 و14 و15 و21 و22، وتظهر النوية كشبكة إسفنجية غير محاطة بغشاء بالمجهر الإلكتروني." },
+      { n: 53, sec: 4622, cat: "postmid", src: "[01:17:02 • Epithelium • General Characters • Slide 47]", opts: ["Rich blood vessels between cells", "Avascular with nerve endings", "Widely spaced cells in bone matrix", "Absence of cell renewal"], ans: "B", q: "Which general characteristic applies to epithelial tissue?", rat: "Epithelia consist of closely packed cells on a basement membrane, lack blood vessels between cells while containing nerves, and undergo continuous degeneration and regeneration.", ratAr: "تتكوّن الأنسجة الطلائية من خلايا متراصة على غشاء قاعدي، وتخلو من الأوعية الدموية بين الخلايا مع وجود أعصاب، وتتجدد باستمرار." },
+      { n: 54, sec: 4748, cat: "postmid", src: "[01:19:08 • Epithelium • Classification • Slide 47]", opts: ["Covering, glandular, and neuroepithelium", "Simple, stratified, and pseudostratified", "Loose, dense, and elastic", "Skeletal, cardiac, and smooth"], ans: "A", q: "What are the three functional classes of epithelium in the lecture?", rat: "Epithelium is classified by function into covering epithelium, glandular epithelium, and neuroepithelium.", ratAr: "تنقسم الأنسجة الطلائية وظيفياً إلى طلائية مغطية، وطلائية غدية، وطلائية عصبية حسية." },
+      { n: 55, sec: 4871, cat: "postmid", src: "[01:21:11 • Epithelium • Simple Squamous • Slide 49]", opts: ["Lung alveoli, heart, and endothelium", "Thyroid follicles and renal tubules", "Trachea and bronchi only", "Urinary bladder when empty"], ans: "A", q: "Where is simple squamous epithelium located according to the lecture?", rat: "Simple squamous epithelium (one layer of flat cells with flat central nuclei) lines lung alveoli, heart, blood vessels (endothelium), and serous membranes (mesothelium).", ratAr: "يوجد الطلائي الحرشفي البسيط (صف واحد من خلايا مفلطحة بنواة مفلطحة) في حويصلات الرئة والقلب والبطانة الوعائية والميزوثيليوم." },
+      { n: 56, sec: 4908, cat: "postmid", src: "[01:21:48 • Epithelium • Simple Cubical • Slide 49]", opts: ["Thyroid follicles and renal tubules", "Skin epidermis and esophagus", "Fallopian tubes and uterus", "Stomach lumen lining"], ans: "A", q: "Which sites are given as examples of simple cubical epithelium?", rat: "Simple cubical epithelium has a single layer of cubical cells with central rounded nuclei and lines thyroid follicles and renal tubules.", ratAr: "يوجد الطلائي المكعبي البسيط (خلايا مكعبة بنواة مستديرة مركزية) في حويصلات الغدة الدرقية والأنابيب الكلوية." },
+      { n: 57, sec: 4927, cat: "postmid", src: "[01:22:07 • Epithelium • Simple Columnar • Slide 49]", opts: ["Stomach: mucous; Intestine: microvilli", "Stomach: microvilli; Intestine: mucous", "Fallopian tube: non-modified only", "Large ducts: ciliated only"], ans: "A", q: "Which pairing matches simple columnar modifications with their sites in the lecture?", rat: "Simple columnar cells with basal oval nuclei may be non-modified (large ducts), mucous-secreting with pale/vacuolated mucin (stomach), absorptive with microvilli/brush border (intestine), or ciliated (fallopian tubes and uterus).", ratAr: "تكون الخلايا العمودية البسيطة مفرزة للمخاط مع سيتوبلازم فجوي في المعدة، وماصة ذات خميلات دقيقة في الأمعاء، ومهدبة في قناة فالوب والرحم، وغير معدّلة في القنوات الكبيرة." },
+      { n: 58, sec: 5124, cat: "postmid", src: "[01:25:24 • Epithelium • Pseudostratified • Slide 50]", opts: ["30 layers of flat squamous cells", "Crowded single layer with nuclei at different levels", "Absence of a basement membrane", "Presence of keratin scales only"], ans: "B", q: "Why does pseudostratified columnar epithelium appear stratified under light microscopy?", rat: "Crowding squeezes shorter cells between taller ones so nuclei appear at different levels, creating a false stratified appearance; it occurs as ciliated with goblet cells (trachea, bronchi) or non-ciliated (large ducts).", ratAr: "يؤدي تزاحم الخلايا إلى ظهور الأنوية على مستويات مختلفة مما يعطي مظهراً طبقياً كاذباً رغم كونه طبقة واحدة؛ ويوجد مهدباً مع خلايا كأسية في القصبة الهوائية والشعب وغير مهدب في القنوات الكبيرة." },
+      { n: 59, sec: 5189, cat: "postmid", src: "[01:26:29 • Epithelium • Goblet Cells • Slide 51]", opts: ["Simple columnar absorptive & pseudostratified ciliated", "Simple squamous & stratified keratinized", "Smooth muscle & dense regular CT", "Hyaline cartilage & compact bone"], ans: "A", q: "In which two epithelia are goblet cells typically found?", rat: "Goblet cells (expanded mucin-filled apical part, constricted base) occur in simple columnar absorptive epithelium and pseudostratified columnar ciliated epithelium.", ratAr: "توجد الخلايا الكأسية في الطلائي العمودي البسيط الماص والطلائي العمودي الكاذب التطبق المهدب." },
+      { n: 60, sec: 5270, cat: "postmid", src: "[01:27:50 • Epithelium • Stratified Squamous • Slide 52]", opts: ["Keratinized in skin; non-keratinized in esophagus", "Keratinized in esophagus; non-keratinized in skin", "Both have a single layer of cubical cells", "Both lack a basement membrane"], ans: "A", q: "How do keratinized and non-keratinized stratified squamous epithelia differ in site and top layer?", rat: "Stratified squamous epithelium (~30 layers on a thick wavy basement membrane) has basal columnar, middle polyhedral, and top squamous cells; keratinized covers skin epidermis, while non-keratinized lines mouth, esophagus, and larynx.", ratAr: "يغطي الطلائي الحرشفي الطبقي المتقرن بشرة الجلد، بينما يبطّن غير المتقرن الفم والمريء والحنجرة، وكلاهما يستند على غشاء قاعدي سميك متموج بطبقات قاعدية ووسطى مضلعة وسطحية حرشفية." },
+      { n: 61, sec: 5285, cat: "postmid", src: "[01:28:05 • Epithelium • Stratified Squamous • Slide 52]", opts: ["Middle polyhedral cell layer", "Single basal columnar layer alone", "Basement membrane alone", "Perinuclear space"], ans: "A", q: "In stratified squamous epithelium, which layer accounts for most of the epithelial thickness?", rat: "In stratified squamous epithelium (~30 layers), the middle layers of polyhedral cells with central rounded nuclei form the main thickness of the epithelium.", ratAr: "في الطلائي الحرشفي الطبقي (نحو 30 طبقة)، تمثّل الطبقة الوسطى من الخلايا المضلعة ذات النواة المستديرة المركزية السمك الرئيسي للطلائي." },
+      { n: 62, sec: 5398, cat: "postmid", src: "[01:29:58 • Epithelium • Transitional • Slide 53]", opts: ["6–8 layers when empty; thins/stretches when full", "2 layers when empty; 20 layers when full", "Always 30 layers with thick keratin", "Found only in the stomach and colon"], ans: "A", q: "How does transitional epithelium in the urinary tract (renal pelvis, ureter, bladder) appear when empty versus full?", rat: "Transitional epithelium sits on a thin basement membrane allowing sliding; it shows ~6–8 layers with large/binucleated dome cells and pear/flask cells when empty, and stretches/thins when full.", ratAr: "يبطّن الطلائي الانتقالي حوض الكلية والحالب والمثانة البولية؛ فيكون نحو 6–8 طبقات بخلايا علوية قد تكون ثنائية النواة وخلايا قارورية عندما يكون العضو فارغاً، ويتمدد ويرق عند الامتلاء." },
+      { n: 63, sec: 5544, cat: "postmid", src: "[01:32:24 • Epithelium • Transitional • Slide 53]", opts: ["To facilitate sliding and rearrangement of cell layers as the viscus fills and stretches", "To prevent any change in volume", "Because it is a vascular nerve trunk", "Because it has no epithelial cells"], ans: "A", q: "Why does transitional epithelium have a thin, ill-defined basement membrane?", rat: "Transitional epithelium has a thin basement membrane so layers can slide smoothly when organs like the urinary bladder distend.", ratAr: "يتميز الطلائي الانتقالي بغشاء قاعدي رقيق نسبياً ليسهّل انزلاق طبقات الخلايا وتمددها عند امتلاء العضو كالمثانة البولية." },
+      { n: 64, sec: 5589, cat: "postmid", src: "[01:33:09 • Epithelium • Glandular • Slide 54]", opts: ["Exocrine have ducts; endocrine are ductless", "Endocrine have ducts; exocrine are ductless", "All glands lack ducts completely", "Mixed glands have no exocrine part"], ans: "A", q: "What is the basic distinction between exocrine, endocrine, and mixed glands?", rat: "Exocrine glands have ducts, endocrine glands are ductless, and mixed glands combine both features.", ratAr: "تملك الغدد خارجية الإفراز قنوات، وتكون الغدد الصماء عديمة القنوات، وتجمع الغدد المختلطة بين النوعين." },
+      { n: 65, sec: 5625, cat: "postmid", src: "[01:33:45 • Epithelium • Exocrine Glands • Slide 55]", opts: ["Unicellular vs. multicellular; simple vs. compound; tubular, alveolar, tubulo-alveolar", "Merocrine vs. apocrine vs. holocrine only", "Euchromatin vs. heterochromatin", "Endogenous vs. exogenous"], ans: "A", q: "Which structural classifications apply to exocrine glands in the lecture?", rat: "Exocrine glands are structurally classified by cell number (unicellular vs. multicellular), duct branching (simple vs. compound), and secretory unit shape (tubular, alveolar, tubulo-alveolar).", ratAr: "تُصنّف الغدد خارجية الإفراز تركيبياً حسب عدد الخلايا (وحيدة أو عديدة الخلايا)، وتفرع القنوات (بسيطة أو مركبة)، وشكل الجزء الإفرازي (أنبوبية، حويصلية، أو أنبوبية-حويصلية)." },
+      { n: 66, sec: 5798, cat: "postmid", src: "[01:36:38 • Epithelium • Secretion Nature • Slide 55]", opts: ["Serous: parotid; Mucoserous: submandibular", "Serous: goblet cell; Waxy: sublingual", "Mucoserous: parotid; Serous: ceruminous", "Waxy: goblet cell; Mucous: parotid"], ans: "A", q: "Which pairing of exocrine secretion type and gland example is accurate?", rat: "Goblet cells are mucous, parotid is serous, submandibular is mucoserous, and ceruminous glands of the ear canal secrete waxy sebum.", ratAr: "الخلايا الكأسية مخاطية، والغدة النكفية مصلية، وتحت الفكية مصلية-مخاطية، والغدد الصملاخية في قناة الأذن شمعية." },
+      { n: 67, sec: 5859, cat: "postmid", src: "[01:37:39 • Epithelium • Secretion Modes • Slide 55]", opts: ["Sebaceous: holocrine; Mammary: apocrine", "Sebaceous: merocrine; Salivary: holocrine", "Mammary: holocrine; Sebaceous: merocrine", "Salivary: apocrine; Mammary: holocrine"], ans: "A", q: "Which secretion modes match sebaceous glands and mammary glands?", rat: "Sebaceous glands use holocrine secretion (whole cell disintegrates), mammary glands use apocrine secretion (apical cytoplasm pinched off), and salivary glands use merocrine secretion.", ratAr: "تفرز الغدد الدهنية بطريقة هولوكراين (بتحلل الخلية كاملة)، والثديية بأبوكراين (بانفصال الجزء القمي)، واللعابية بميروكراين مع بقاء الخلية سليمة." },
+      { n: 68, sec: 5910, cat: "postmid", src: "[01:38:30 • Epithelium • Neuroepithelium • Slide 56]", opts: ["Taste buds, organ of Corti, and retina", "Sebaceous glands, sweat glands, and nails", "Tendons, ligaments, and fascia", "Liver, pancreas, and spleen"], ans: "A", q: "Which structures are examples of neuroepithelium mentioned in the lecture?", rat: "Neuroepithelium perceives sensory stimuli and includes taste buds on the tongue, the organ of Corti in the ear, and the retina of the eye.", ratAr: "يتخصص الطلائي العصبي الحسي في استقبال المنبهات الحسية ويشمل براعم التذوق في اللسان، وعضو كورتي في الأذن، وشبكية العين." },
+      { n: 69, sec: 5955, cat: "postmid", src: "[01:39:15 • Epithelium • Taste Buds • Slide 56]", opts: ["Sensory, supporting, and basal stem cells", "Fibroblasts, adipocytes, and mast cells", "Osteoblasts, osteoclasts, and osteocytes", "Erythrocytes, monocytes, and platelets"], ans: "A", q: "Which three cell types form a taste bud (neuroepithelium)?", rat: "Taste buds contain sensory cells (with hairlets and basal nerve endings), supporting cells, and basal stem cells that renew the other cells.", ratAr: "تتكوّن براعم التذوق من خلايا حسية (لها زوائد شعرية ونهايات عصبية في القاعدة)، وخلايا داعمة، وخلايا قاعدية جذعية تجدد الخلايا الأخرى." },
+      { n: 70, sec: 6027, cat: "postmid", src: "[01:40:27 • Epithelium • Junctions • Slide 57]", opts: ["Tight junction (zonula occludens)", "Gap junction", "Hemidesmosome", "Elastic fiber"], ans: "A", q: "Which junction forms the most apical seal where adjacent cell membranes fuse tightly?", rat: "Tight junctions (zonulae occludentes) form the most apical junction sealing the intercellular space between adjacent cells.", ratAr: "تقع الوصلات المحكمة (Zonula occludens) في الجزء القمي العلوي وتغلق المسافة البينية بين الخلايا المتجاورة بإحكام." },
+      { n: 71, sec: 6077, cat: "postmid", src: "[01:41:17 • Epithelium • Junctions • Slide 58]", opts: ["Zonula adherens is a belt; desmosome is spots", "Desmosome is a belt; zonula adherens is a pore", "Hemidesmosome joins two adjacent neurons", "Gap junction is a hemidesmosome"], ans: "A", q: "How do zonula adherens, desmosome (macula adherens), and hemidesmosome differ?", rat: "Zonula adherens forms a belt below tight junctions; desmosomes are spot-like patches between adjacent membranes; hemidesmosomes anchor basal cells to the basement membrane.", ratAr: "تشكّل zonula adherens حزاماً أسفل الوصلات المحكمة، وتكون الديسموزومات نقاط التحام متفرقة بين الخلايا، بينما يثبّت الهيميديسموزوم قاعدة الخلية بالغشاء القاعدي." },
+      { n: 72, sec: 6145, cat: "postmid", src: "[01:42:25 • Epithelium • Gap Junctions • Slide 58]", opts: ["Gap junctions", "Tight junctions only", "Keratin scales", "Collagen bundles"], ans: "A", q: "Which junctions form channels/pores allowing passage of ions and nutrients between adjacent cells?", rat: "Gap junctions form channels across adjacent membranes to allow passage of ions and nutrients between cells.", ratAr: "تشكّل الوصلات الفجوية قنوات بين الأغشية المتجاورة تسمح بمرور الأيونات والمواد الغذائية بين الخلايا." },
+      { n: 73, sec: 6297, cat: "postmid", src: "[01:44:57 • CT • Components • Slide 60]", opts: ["Fibers, cells, and matrix", "Neurons, glia, and axons only", "Myofibrils and sarcomeres only", "Enamel and dentin only"], ans: "A", q: "Which three components form connective tissue proper?", rat: "Connective tissue proper consists of fibers, cells (fixed and free), and matrix (amorphous ground substance, fibers, and tissue fluid).", ratAr: "يتكوّن النسيج الضام الأصيل من ألياف وخلايا (ثابتة ومتجولة) ومادة بينية تشمل المادة الأساسية وسائل الأنسجة." },
+      { n: 74, sec: 6368, cat: "postmid", src: "[01:46:08 • CT • Collagen Stains • Slide 62]", opts: ["H&E: acidophilic; Mallory: blue; Van Gieson: red", "Van Gieson: yellow; Verhoeff: black", "H&E: unstained; Mallory: black", "Van Gieson: blue; Mallory: yellow"], ans: "A", q: "How do white collagenous fibers stain with H&E, Mallory trichrome, and Van Gieson?", rat: "Collagenous fibers are acidophilic with H&E, blue with Mallory trichrome, and red with Van Gieson's stain.", ratAr: "تظهر ألياف الكولاجين حامضية الصبغة مع H&E، وزرقاء مع Mallory trichrome، وحمراء مع Van Gieson." },
+      { n: 75, sec: 6438, cat: "postmid", src: "[01:47:18 • CT • Collagen Types • Slide 62]", opts: ["Type I: bone/tendon/dermis; Type II: cartilage; Type III: parenchymatous organs", "Type II: bone/tendon; Type I: cartilage only", "Type III: enamel only", "Type I: absent in bone and dermis"], ans: "A", q: "Which sites match Type I, Type II, and Type III collagen fibers in the lecture?", rat: "Type I (most common) is in bone, tendon, teeth, and dermis; Type II is in hyaline and elastic cartilage; Type III is in parenchymatous organs like liver and spleen.", ratAr: "يوجد الكولاجين من النوع الأول (الأكثر شيوعاً) في العظم والأوتار والأسنان والأدمة، والثاني في الغضروف الزجاجي والمرن، والثالث في الأعضاء الحشوية كالكبد والطحال." },
+      { n: 76, sec: 6519, cat: "postmid", src: "[01:48:39 • CT • Elastic Fibers • Slide 63]", opts: ["Elastase digestion; Van Gieson yellow; Verhoeff black", "Boiling conversion to gelatin; Mallory blue", "Pepsin digestion; unstained by Verhoeff", "Van Gieson red; unbranched single fibers"], ans: "A", q: "Which enzyme digests yellow elastic fibers, and how do they stain with Van Gieson and Verhoeff?", rat: "Elastic fibers resist boiling, are digested by elastase, and stain acidophilic (H&E), yellow (Van Gieson), and black (Verhoeff).", ratAr: "لا تتأثر الألياف المرنة بالغليان وتُهضم بإنزيم الإيلاستاز، وتُصبغ بالأصفر مع Van Gieson وبالأسود مع Verhoeff." },
+      { n: 77, sec: 6577, cat: "postmid", src: "[01:49:37 • CT • Reticular Fibers • Slide 64]", opts: ["Silver black and PAS magenta; type III + glycoprotein", "Sudan III orange only; pure lipid", "Iron hematoxylin blue only; pure keratin", "Van Gieson yellow only; absent in liver"], ans: "A", q: "How are reticular fibers stained and what is their structure?", rat: "Reticular fibers form branching networks of type III collagen coated with glycoprotein and stain black with silver and magenta with PAS in liver, spleen, lymph nodes, and basement membrane.", ratAr: "تتكوّن الألياف الشبكية من كولاجين من النوع الثالث مغطى ببروتين سكري، وتُصبغ بالأسود مع الفضة والقرمزي مع PAS في الكبد والطحال والعقد اللمفاوية والغشاء القاعدي." },
+      { n: 78, sec: 6835, cat: "postmid", src: "[01:53:55 • CT • Cells Classification • Slide 65]", opts: ["Fixed: fibroblasts, fat, reticular, fixed macrophage; Free: plasma, mast, free macrophage", "All CT cells are fixed in bone", "Plasma cells and fibroblasts are fixed only", "Mast cells are non-nucleated"], ans: "A", q: "Which pairing correctly separates fixed CT cells from free (wandering) CT cells?", rat: "Fixed CT cells include undifferentiated mesenchymal cells, fibroblasts/fibrocytes, adipose cells, reticular cells, and fixed macrophages; free cells include free macrophages, plasma cells, pigment cells, and blood leucocytes.", ratAr: "تشمل الخلايا الثابتة الخلايا الوسيطة غير المتمايزة والأرومات/الخلايا الليفية والخلايا الدهنية والشبكية والبلعميات الثابتة، بينما تشمل المتجولة البلعميات الحرة والخلايا البلازمية والصبغية وكريات الدم البيضاء." },
+      { n: 79, sec: 6905, cat: "postmid", src: "[01:55:05 • CT • Fibroblast • Slide 66]", opts: ["Spindle/branched, oval vesicular eccentric nucleus, basophilic cytoplasm; makes fibers & matrix", "Central clock-face nucleus; secretes histamine", "Multinucleated giant cell; resorbs bone", "Anucleate disc; carries oxygen"], ans: "A", q: "Which description and function characterize a fibroblast?", rat: "Fibroblasts are branching spindle-shaped cells with an oval vesicular eccentric nucleus and basophilic cytoplasm (negative Golgi image) that synthesize CT matrix and fibers and aid wound healing.", ratAr: "الأرومة الليفية خلية مغزلية متفرعة ذات نواة بيضاوية حويصلية لامركزية وسيتوبلازم قاعدي (مع صورة سلبية لجولجي)، وتصنّع المادة الأساسية والألياف وتشارك في النمو والتئام الجروح." },
+      { n: 80, sec: 6966, cat: "postmid", src: "[01:56:06 • CT • Macrophage • Slide 66]", opts: ["From blood monocytes; trypan blue vital stain; phagocytic & immune", "From erythrocytes; Sudan III orange stain; stores fat", "From osteoblasts; secretes antibodies only", "From platelets; lacks lysosomes"], ans: "A", q: "What is the origin, vital stain, and main function of a connective tissue macrophage?", rat: "Macrophages derive from blood monocytes, stain vitally with trypan blue, have pseudopodia and eccentric oval/kidney nuclei, and perform phagocytosis, immune functions, and collagenase/elastase secretion.", ratAr: "تنشأ البلعميات من وحيدات النوى في الدم، وتُصبغ حيوياً بتريبان الأزرق، ولها أقدام كاذبة ونواة صغيرة لامركزية، وتقوم بالبلعمة والمناعة وإفراز الكولاجيناز والإيلاستاز." },
+      { n: 81, sec: 7089, cat: "postmid", src: "[01:58:09 • CT • Adipocytes • Slide 67]", opts: ["Single large fat globule pushes nucleus to periphery (signet-ring)", "Multiple small fat droplets around central nucleus", "Abundant melanin granules in cytoplasm", "Absence of any lipid globule"], ans: "A", q: "What causes the signet-ring appearance of a white fat cell?", rat: "In white fat cells, a single large fat globule pushes the nucleus against the periphery into a flattened signet-ring appearance.", ratAr: "في الخلية الدهنية البيضاء تدفع قطرة الدهن الكبيرة المفردة النواة إلى المحيط فتصبح مفلطحة مكونة مظهر الخاتم (Signet-ring)." },
+      { n: 82, sec: 7148, cat: "postmid", src: "[01:59:08 • CT • White vs Brown Fat • Slide 67]", opts: ["White fat stores fat/insulates; brown fat generates heat on cold exposure", "Brown fat stores fat only; white fat produces heat", "Both have a single large fat droplet", "Brown fat has fewer mitochondria than white fat"], ans: "A", q: "How do white fat cells and brown fat cells differ in structure and function?", rat: "White fat cells have a single large fat globule and peripheral flattened nucleus for fat storage and heat insulation, whereas brown fat cells have numerous small droplets, central rounded nucleus, and more mitochondria for heat production on cold exposure.", ratAr: "تختص الدهون البيضاء بتخزين الدهون والعزل الحراري (قطرة كبيرة ونواة مفلطحة محيطية)، بينما تختص الدهون البنية بتوليد الحرارة عند التعرض للبرد (قطيرات متعددة ونواة مستديرة مركزية وميتوكوندريا أكثر)." },
+      { n: 83, sec: 7201, cat: "postmid", src: "[02:00:01 • CT • Mast Cell • Slide 68]", opts: ["Toluidine blue metachromatic; heparin and histamine", "Sudan III orange; insulin and glucagon", "Best's carmine red; pepsin and HCl", "Silver stain black; thyroxine"], ans: "A", q: "Which stain demonstrates mast cell granules, and which substances do mast cells secrete?", rat: "Mast cells have a central rounded nucleus and basophilic granules staining metachromatically with toluidine blue; they secrete heparin and synthesize/store/release histamine in inflammation and allergy.", ratAr: "تتميز الخلية الصارية بنواة مستديرة مركزية وحبيبات تُصبغ ميتاكروماتيكياً بتولويدين الأزرق، وتفرز الهيبارين وتصنّع وتخزّن وتفرز الهيستامين في الالتهاب والحساسية." },
+      { n: 84, sec: 7254, cat: "postmid", src: "[02:00:54 • CT • Plasma Cell • Slide 68]", opts: ["Plasma cell", "Fibrocyte", "Adipocyte", "Reticular cell"], ans: "A", q: "Which CT cell has an eccentric cart-wheel (clock-face) nucleus, deep basophilic cytoplasm with negative Golgi image, and secretes antibodies?", rat: "Plasma cells have deep basophilic cytoplasm with a negative Golgi image and an eccentric cart-wheel/clock-face nucleus, and secrete antibodies.", ratAr: "تتميز الخلية البلازمية بسيتوبلازم شديد القاعدية وصورة سلبية لجولجي ونواة لامركزية تشبه عجلة العربة أو وجه الساعة، وتفرز الأجسام المضادة." },
+      { n: 85, sec: 8456, cat: "postmid", src: "[02:20:56 • Skin • Sweat Glands • Slide 87]", opts: ["Merocrine/eccrine: body-wide (except nail bed & glans penis), watery; Apocrine: axilla, areola, perianal/pubic/ceruminous after puberty, odorous after bacterial breakdown", "Apocrine: active before puberty everywhere on palm; watery", "Merocrine: odorous initially; absent in thick skin", "Both are holocrine glands"], ans: "A", q: "How do merocrine (eccrine) and apocrine sweat glands differ in site, onset, and secretion?", rat: "Eccrine/merocrine sweat glands occur across the body (except nail beds and glans penis) with watery sweat, whereas apocrine glands occur in axilla, areola, perianal/pubic/ceruminous sites after puberty under sex hormones and become odorous upon bacterial decomposition.", ratAr: "تنتشر الغدد العرقية الميروكراين/الإيكرين في الجسم (ما عدا سرير الظفر وحشفة القضيب) بإفراز مائي، بينما توجد الغدد الأبوكراين في الإبط والهالة وحول الشرج والعانة والقناة السمعية وتعمل بعد البلوغ تحت تأثير الهرمونات الجنسية وتظهر رائحتها عند التحلل البكتيري." }
+    ];
+
+    const VIDEO_ESSAYS = [
+      // ==================== ORDERED CHRONOLOGICALLY BY VIDEO TIMESTAMP + TOPIC + SLIDE # ====================
+      { n: 1, sec: 334, cat: "essay", src: "[00:05:34 • Essay • Cytology • Slide 2]", q: "Compare membranous and non-membranous cell organelles, giving examples and main functional roles of each group.", ansHtml: `<ul>
+        <li><strong>Membranous Organelles:</strong> Bounded by a unit trilaminar membrane and carry out specialized metabolic/synthetic/digestive/transport functions; examples include plasma membrane, mitochondria, rER, sER, Golgi apparatus, lysosomes, and peroxisomes.</li>
+        <li><strong>Non-Membranous Organelles:</strong> Lack a limiting unit membrane; include cytoskeleton filaments (thin/actin, thick/myosin, intermediate), microtubules, centrioles, basal bodies, cilia, flagella, and ribosomes/polysomes.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> العضيات الغشائية محاطة بغشاء أحادي ثلاثي الطبقات وتخدم النشاط الأيضي، وغير الغشائية بلا غشاء وتشارك في الهيكل الخلوي والانقسام والحركة.</div>` },
+      { n: 2, sec: 448, cat: "essay", src: "[00:07:28 • Essay • Cell Membrane • Slide 3]", q: "Describe the molecular structure and functions of the plasma membrane, including the glycocalyx (cell coat).", ansHtml: `<ul>
+        <li><strong>Molecular Structure:</strong> Phospholipid bilayer (hydrophilic polar heads facing outward, hydrophobic fatty acid tails facing inward) with cholesterol (modulating fluidity/stability) and proteins (integral/transmembrane and peripheral).</li>
+        <li><strong>Glycocalyx &amp; Functions:</strong> Carbohydrate chains on glycolipids and glycoproteins form the cell coat/glycocalyx (PAS-positive, prominent on intestinal absorptive cells) involved in recognition, adhesion, and signaling; membrane functions include selective permeability/transport, endocytosis, exocytosis, and cell communication.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يظهر الغشاء الخلوي كثلاث طبقات بالمجهر الإلكتروني ويتكون من طبقة فوسفوليبيد ثنائية مع كوليستيرول وبروتينات داخلية وطرفية وغلاف خلوي سكري (PAS موجب) يزداد سمكه في الخلايا المعوية الممتصة.</div>` },
+      { n: 3, sec: 945, cat: "essay", src: "[00:15:45 • Essay • Mitochondria • Slide 8]", q: "Describe the light and electron microscopic structure and major functions of mitochondria.", ansHtml: `<ul>
+        <li><strong>LM &amp; EM Structure:</strong> Rod/filament/granule-shaped organelles; stained with iron hematoxylin (dark blue) or Janus green B (green) and demonstrated histochemically by succinic dehydrogenase. EM shows outer membrane, intermembrane space, folded inner membrane (cristae) with ATP synthase/elementary particles, and matrix with Krebs cycle enzymes, mtDNA/ribosomes, and matrix granules (Ca++/Mg++).</li>
+        <li><strong>Functions:</strong> Primary site of ATP synthesis via citric acid (Krebs) cycle and oxidative phosphorylation, plus beta-oxidation of short-chain fatty acids and calcium homeostasis.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تظهر الميتوكوندريا كعصيات أو حبيبات أو خيوط، وتُصبغ بأزرق داكن مع حديد الهيماتوكسلين وأخضر مع جانوس الأخضر B، ولها غشاء خارجي أملس وداخلي بأعراف وجسيمات أولية، ومصفوفة تحوي إنزيمات كريبس وDNA/RNA وحبيبات كالسيوم/ماغنيسيوم لإنتاج ATP.</div>` },
+      { n: 4, sec: 1327, cat: "essay", src: "[00:22:07 • Essay • Ribosomes & ER • Slide 11]", q: "Describe ribosomes (LM, EM, types, and functions) and compare rER with sER.", ansHtml: `<ul>
+        <li><strong>Ribosomes:</strong> Basophilic (hematoxylin/methylene blue); rRNA + proteins; EM shows small and large subunits (forming polyribosomes on mRNA); free ribosomes make intracellular proteins, attached ribosomes (rER) make secretory/lysosomal proteins.</li>
+        <li><strong>rER vs. sER:</strong> rER has parallel flattened cisternae with attached ribosomes (cytoplasmic basophilia in protein-secreting cells; protein segregation, initial glycosylation, protection from hydrolytic enzymes); sER has communicating narrow tubules without ribosomes (lipid/steroid synthesis, detoxification, glycogen breakdown, Ca++ handling in muscle).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> الريبوسومات قاعدية الصبغة وتتكون من rRNA وبروتينات وتظهر كوحدتين صغير وكبير وبولي ريبوسوم؛ وتختلف rER (صهاريج مفلطحة عليها ريبوسومات) عن sER (أنابيب دقيقة ملساء بلا ريبوسومات لتصنيع الدهون والستيرويد وإزالة السموم وتكسير الجليكوجين وتنظيم الكالسيوم).</div>` },
+      { n: 5, sec: 1834, cat: "essay", src: "[00:30:34 • Essay • ER & Golgi • Slide 15]", q: "Compare rough endoplasmic reticulum (rER), smooth endoplasmic reticulum (sER), and the Golgi apparatus.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Organelle</th><th>Structure (LM / EM)</th><th>Main Functions</th></tr></thead>
+        <tbody>
+          <tr><td><strong>rER</strong></td><td>Flattened cisternae studded with ribosomes; basophilic cytoplasm on LM in protein-secreting cells.</td><td>Synthesis (via attached ribosomes), folding/segregation, and initial glycosylation of secretory/lysosomal/membrane proteins.</td></tr>
+          <tr><td><strong>sER</strong></td><td>Branching network of smooth tubules without ribosomes; eosinophilic/acidophilic in LM when abundant.</td><td>Lipid and steroid hormone synthesis, detoxification, glycogen metabolism, and Ca++ storage/release (sarcoplasmic reticulum in muscle).</td></tr>
+          <tr><td><strong>Golgi Apparatus</strong></td><td>Stack of 4–10 curved saccules with cis (entry/immature) and trans (exit/mature) faces; negative Golgi image in H&amp;E of secretory cells; brown with silver.</td><td>Post-translational modification (glycosylation, sulfation), sorting, packaging into secretory vesicles/granules, and lysosome formation.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> مقارنة شاملة بين الشبكة الإندوبلازمية الخشنة (صهاريج مفلطحة عليها ريبوسومات)، والملساء (أنابيب متفرعة بلا ريبوسومات)، وجهاز جولجي (4–10 صهاريج منثنية بسيس وtrans وصورة سلبية لجولجي).</div>` },
+      { n: 6, sec: 2068, cat: "essay", src: "[00:34:28 • Essay • Lysosomes • Slide 17]", q: "Compare primary and secondary lysosomes, list the three types of secondary lysosomes, and explain their fate (including lipofuscin).", ansHtml: `<ul>
+        <li><strong>Primary vs. Secondary:</strong> Primary lysosomes are small, spherical, with homogenous core (not yet digesting); secondary lysosomes are larger, irregular, with heterogeneous core (actively digesting via acid hydrolases/acid phosphatase, abundant in macrophages).</li>
+        <li><strong>Secondary Types &amp; Fate:</strong> Heterolysosome/digestive vacuole (primary + phagosome), multivesicular body (primary + pinocytotic vesicles), autophagic vacuole (primary + damaged/worn organelles). Undigested remnants form residual bodies (expelled by exocytosis or retained as age-related lipofuscin/wear-and-tear pigment in heart, nerve, and liver).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> الليزوزومات الأولية كروية صغيرة متجانسة اللب، والثانوية أكبر وغير منتظمة غير متجانسة اللب وتضم الهتيروليزوزوم والجسم متعدد الحويصلات والفجوة الالتهامية الذاتية؛ وتنتهي بقاياها كأجسام متبقية أو صبغة ليبوفيوسين (التآكل والاهتراء) في القلب والأعصاب والكبد.</div>` },
+      { n: 7, sec: 2364, cat: "essay", src: "[00:39:24 • Essay • Peroxisomes • Slide 20]", q: "Describe peroxisomes (enzymes, LM/EM appearance in human vs. rodent, and functions).", ansHtml: `<ul>
+        <li><strong>Enzymes &amp; Appearance:</strong> Tiny spherical membranous organelles with peroxide-forming oxidases and catalase (2H2O2 &rarr; 2H2O + O2). Human EM shows homogenous moderate electron-dense fine granules; rodents may show a dense semicrystalline core rich in uricase.</li>
+        <li><strong>Functions:</strong> Segregate H2O2 to protect the cell, beta-oxidation of long-chain fatty acids, and detoxification of D-amino acids.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> البيروكسيسومات حويصلات غشائية دقيقة تحوي إنزيمات مؤكسدة وإنزيم الكتالاز لتحويل H2O2 إلى ماء وأكسجين، وتظهر في الإنسان بحبيبات متوسطة الكثافة وفي القوارض بلب شبه بلوري غني باليوريكيز، وتشارك في أكسدة الأحماض الدهنية طويلة السلسلة وإزالة السموم.</div>` },
+      { n: 8, sec: 2523, cat: "essay", src: "[00:42:03 • Essay • Cytoskeleton & Motility • Slide 21]", q: "Compare microfilaments, intermediate filaments, microtubules, centrioles, cilia, and flagella.", ansHtml: `<ul>
+        <li><strong>Filaments &amp; Microtubules:</strong> Actin (thin) filaments (~7 nm) mediate contraction, microvilli cores, cleavage furrow, and cell motility; intermediate filaments (~8–12 nm, e.g., cytokeratin/tonofilaments, vimentin, desmin, GFAP/glial, neurofilaments) provide tensile strength; microtubules (~25 nm, 13 protofilaments of alpha/beta-tubulin) form tracks, mitotic spindle, and motile axonemes.</li>
+        <li><strong>Centrioles, Cilia &amp; Flagella:</strong> Centrioles and basal bodies have a <strong>9x3 + 0</strong> arrangement (9 triplets of microtubules, no central pair); motile cilia and sperm flagella have a <strong>9x2 + 2</strong> axoneme (9 outer doublets + 2 central singlets) with dynein arms driving bending/motility.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تشمل الخيوط السيتوبلازمية الأكتين الرفيع والميوسين السميك والخيوط المتوسطة الخمسة، وتتكوّن الأنابيب الدقيقة من 13 خيطاً أولياً من التوبولين؛ وتتميز السنتريولات والأجسام القاعدية بـ 9 ثلاثيات دون زوج مركزي، بينما تحوي الأهداب والفلاجيلا 9 مزدوجات محيطية وزوجاً مركزياً.</div>` },
+      { n: 9, sec: 3028, cat: "essay", src: "[00:50:28 • Essay • Inclusions • Slide 29]", q: "Summarize cell inclusions: glycogen, lipids, and exogenous vs. endogenous pigments.", ansHtml: `<ul>
+        <li><strong>Glycogen &amp; Lipid:</strong> Glycogen (liver &amp; muscle; irregular spaces in H&amp;E, PAS magenta, Best's carmine red; alpha rosettes in liver, beta granules in muscle); lipid (smooth rounded vacuoles in H&amp;E due to xylol dissolution; Sudan III orange, Sudan black &amp; osmic acid black in frozen sections).</li>
+        <li><strong>Pigments:</strong> Exogenous (carotene/lipochrome, dust, minerals, tattoo) vs. endogenous (Hb, hemosiderin, bilirubin, biliverdin, melanin in skin/hair/eye, lipofuscin wear-and-tear pigment increasing with age in heart, nerve, liver).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تشمل الشوائب الجليكوجين (وردات ألفا في الكبد وحبيبات بيتا في العضلات؛ PAS قرمزي وBest's carmine أحمر)، والدهون (تُصبغ بـ Sudan III برتقالي وبـ Sudan black وحمض الأوزميك أسود)، والأصباغ الخارجية (الكاروتين والوشم) والداخلية (الهيموجلوبين ومشتقاته والميلانين والليبوفيوسين).</div>` },
+      { n: 10, sec: 3259, cat: "essay", src: "[00:54:19 • Essay • Nucleus & Envelope • Slide 34]", q: "Describe the nucleus (size, position, number, shape, staining, vesicular vs. condensed appearance) and nuclear envelope.", ansHtml: `<ul>
+        <li><strong>Nucleus Features:</strong> Control center for metabolism, heredity, and cell division; small/medium/large; central, eccentric, peripheral, or basal; mononucleated, binucleated (top transitional cells, some liver cells), multinucleated (osteoclasts, skeletal muscle), non-nucleated (mature RBCs, platelets); basophilic due to nucleic acids. Vesicular/open-face (light, active liver/nerve) vs. condensed (dark, inactive small lymphocytes).</li>
+        <li><strong>Nuclear Envelope:</strong> Single basophilic line in LM (peripheral chromatin); EM shows outer membrane (with ribosomes continuous with rER), perinuclear space, inner membrane, and nuclear pores with diaphragm regulating nucleocytoplasmic exchange.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> النواة مركز التحكم والوراثة والانقسام وتختلف في الحجم والموضع والعدد (أحادية، ثنائية، عديدة، أو عديمة في RBCs والصفائح)، وتنقسم إلى حويصلية نشطة ومتكثفة خاملة، ويحيط بها غلاف نووي مثقوب متصل بالشبكة الإندوبلازمية الخشنة.</div>` },
+      { n: 11, sec: 3958, cat: "essay", src: "[01:05:58 • Essay • Euchromatin vs Heterochromatin • Slide 41]", q: "Contrast euchromatin and heterochromatin in structure, staining/EM appearance, and transcriptional activity.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Feature</th><th>Euchromatin</th><th>Heterochromatin</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Packing &amp; Activity</strong></td><td>Extended, less condensed chromatin; transcriptionally active genes.</td><td>Tightly coiled/condensed chromatin; transcriptionally inactive (repressive/structural).</td></tr>
+          <tr><td><strong>LM &amp; EM Appearance</strong></td><td>Lightly stained / pale areas in LM; lighter/dispersed fibrils in EM.</td><td>Basophilic granules in LM; electron-dense clumps (peripheral, nucleolus-associated, islands) in EM.</td></tr>
+          <tr><td><strong>Distribution</strong></td><td>Mainly central region of nucleus.</td><td>Peripheral (inner nuclear membrane), nucleolus-associated, and chromatin islands.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> الإيوكروماتين مفرود ونشط في تصنيع البروتين ويظهر فاتحاً في LM ورمادياً في EM وغالباً في المركز، بينما الهتروكروماتين ملتف وغير نشط ويظهر كحبيبات قاعدية وكثيفة إلكترونياً في الأطراف وحول النوية وفي جزر.</div>` },
+      { n: 12, sec: 4622, cat: "essay", src: "[01:17:02 • Essay • Epithelium Characters • Slide 47]", q: "Outline the general characters and classification of epithelium (covering, glandular, and neuroepithelium).", ansHtml: `<ul>
+        <li><strong>General Characters:</strong> Closely aggregated cells on a basement membrane, no blood vessels between cells (avascular) with nerves, continuous degeneration and regeneration.</li>
+        <li><strong>Classification:</strong> Covering (simple: squamous, cubical, columnar, pseudostratified; stratified: squamous keratinized/non-keratinized, transitional), glandular (exocrine, endocrine, mixed), and neuroepithelium (taste buds, organ of Corti, retina).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يتميز النسيج الطلائي بتراص الخلايا على غشاء قاعدي وغياب الأوعية الدموية بينها وتجدده المستمر، وينقسم إلى مغطٍ (بسيط وطبقي وانتقالي) وغدي وعصبي حسي.</div>` },
+      { n: 13, sec: 4871, cat: "essay", src: "[01:21:11 • Essay • Covering Epithelium • Slide 49]", q: "Classify covering epithelium by layer count and cell shape, giving key examples from the lecture.", ansHtml: `<ul>
+        <li><strong>Simple Epithelium (Single Layer):</strong> Simple squamous (endothelium of blood vessels, heart, lung alveoli), simple cubical (thyroid follicles, renal tubules), simple columnar (non-modified in large ducts; secretory with mucus in stomach; absorptive with microvilli/brush border in intestine; ciliated in fallopian tubes/uterus), and pseudostratified columnar (ciliated with goblet cells in trachea/bronchi; non-ciliated in large ducts).</li>
+        <li><strong>Stratified Epithelium (Multiple Layers):</strong> Stratified squamous keratinized (epidermis of skin) vs. non-keratinized (oral cavity, esophagus, larynx), and transitional epithelium (urothelium of renal pelvis, ureter, urinary bladder: 6–8 layers when empty, stretches/thins to ~2 layers when full).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يختلف الطلائي البسيط والكاذب التطبق في شكل الخلايا ومواقعها، بينما يتميز الحرشفي الطبقي بـ 30 طبقة على غشاء متموج والانتقالي بقدرته على التمدد وتغير عدد الطبقات في الجهاز البولي.</div>` },
+      { n: 14, sec: 5589, cat: "essay", src: "[01:33:09 • Essay • Glandular & Neuroepithelium • Slide 54]", q: "Classify exocrine glands by duct/secretory shape and mode of secretion, and describe neuroepithelium.", ansHtml: `<ul>
+        <li><strong>Exocrine Classification:</strong> Unicellular (e.g., goblet cell) vs. multicellular; simple vs. compound ducts; tubular, alveolar/acinar, or tubulo-alveolar secretory units; mucous, serous, mucoserous, or waxy secretions; merocrine, apocrine, or holocrine modes of release.</li>
+        <li><strong>Neuroepithelium:</strong> Specialized sensory epithelial cells transducing stimuli (e.g., taste buds on tongue with sensory, supporting, and basal cells; hair cells/organ of Corti; photoreceptor cells of retina).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تُصنّف الغدد خارجية الإفراز حسب الشكل والتركيب وطريقة الإفراز (ميروكراين، أبوكراين، هولوكراين)، وتتكوّن براعم التذوق من خلايا حسية وداعمة وقاعدية.</div>` },
+      { n: 15, sec: 6012, cat: "essay", src: "[01:40:12 • Essay • Intercellular Junctions • Slide 57]", q: "Describe the main types of intercellular junctions in epithelial cells and their functions.", ansHtml: `<ul>
+        <li><strong>Occluding (Tight) Junctions / Zonulae Occludentes:</strong> Apical belt-like fusion of adjacent membranes sealing the paracellular pathway and maintaining cell polarity.</li>
+        <li><strong>Anchoring Junctions:</strong> Zonula adherens (belt with actin filaments), desmosomes / maculae adherentes (spot junctions linked to intermediate filaments), and hemidesmosomes (anchoring basal cells to the basement membrane).</li>
+        <li><strong>Communicating (Gap) Junctions:</strong> Connexon channels allowing direct passage of ions and small signaling/nutritive molecules between neighboring cells.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> الوصلات المحكمة تغلق المسافة البينية في القمة، والوصلات الالتصاقية تشمل حزام zonula adherens ونقاط الديسموزوم والهيميديسموزوم المثبتة للغشاء القاعدي، والوصلات الفجوية تفتح قنوات لتبادل الأيونات والمواد.</div>` },
+      { n: 16, sec: 6297, cat: "essay", src: "[01:44:57 • Essay • CT Fibers & Matrix • Slide 60]", q: "Describe connective tissue fibers (collagen, elastic, reticular) and ground substance components.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Property</th><th>White Collagenous Fibers</th><th>Yellow Elastic Fibers</th><th>Reticular Fibers</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Structure &amp; Behavior</strong></td><td>Bundles of fibers/fibrils/tropocollagen (triple helix); strong, resistant to stretch; converted to gelatin by boiling; digested by collagenase/pepsin.</td><td>Branching/anastomosing elastic fibers/membranes; stretch and recoil; resist boiling; digested by elastase.</td><td>Fine branching network; type III collagen with glycoprotein coat.</td></tr>
+          <tr><td><strong>Stains &amp; Sites</strong></td><td>Acidophilic (H&amp;E), blue (Mallory), red (Van Gieson); types I (bone, tendon, dermis), II (cartilage), III (reticular).</td><td>Acidophilic (H&amp;E), yellow (Van Gieson), black (Verhoeff); arteries, bronchi, ligamentum flavum &amp; nuchae.</td><td>Black with silver, magenta with PAS; stroma of liver, spleen, lymph nodes, basement membrane.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تقاوم ألياف الكولاجين الشد وتتحول بالغلَيان إلى جيلاتين، بينما تتمدد الألياف المرنة وترتد وتُصبغ بالأصفر مع Van Gieson والأسود مع Verhoeff، وتتكوّن الألياف الشبكية من كولاجين النوع الثالث وتُصبغ بالأسود مع الفضة والقرمزي مع PAS.</div>` },
+      { n: 17, sec: 6835, cat: "essay", src: "[01:53:55 • Essay • CT Cells • Slide 65]", q: "Summarize the major cells of connective tissue proper (fibroblasts, macrophages, mast cells, plasma cells, adipocytes).", ansHtml: `<ul>
+        <li><strong>Fibroblasts &amp; Macrophages:</strong> Fibroblasts synthesize ECM fibers and ground substance (fibrocytes are quiescent); macrophages (derived from blood monocytes, vital stain trypan blue) perform phagocytosis, antigen presentation, and immune defense.</li>
+        <li><strong>Mast Cells, Plasma Cells &amp; Adipocytes:</strong> Mast cells contain metachromatic granules (toluidine blue) releasing histamine and heparin in hypersensitivity/inflammation; plasma cells (derived from B lymphocytes, eccentric cart-wheel/clock-face nucleus, abundant rER, negative Golgi image) secrete antibodies; adipocytes store lipid as unilocular (white, signet-ring) or multilocular (brown thermogenic) fat.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تصنّع الأرومة الليفية الألياف والمادة الأساسية؛ وتقوم البلعمية (من وحيدات النوى، صبغة تريبان) بالبلعمة والمناعة؛ وتفرز الخلية الصارية الهيبارين والهيستامين؛ وتنتج الخلية البلازمية (ذات النواة الشبيهة بعجلة العربة) الأجسام المضادة؛ وتخزّن الخلايا الدهنية الطاقة أو تولّد الحرارة.</div>` },
+      { n: 18, sec: 7396, cat: "essay", src: "[02:03:16 • Essay • CT Matrix & Ground Substance • Slide 70]", q: "Summarize the connective tissue ground substance (GAGs vs. glycoproteins, stains) and compare white vs. brown adipose tissue.", ansHtml: `<ul>
+        <li><strong>Ground Substance:</strong> Non-sulfated GAGs (hyaluronic acid, soft/jelly-like, digested by hyaluronidase) vs. sulfated GAGs (chondroitin sulfate, hard in cartilage/bone); adhesive glycoproteins (chondronectin, osteonectin, fibronectin); PAS magenta and toluidine blue metachromatic.</li>
+        <li><strong>White vs. Brown Adipose:</strong> White fat (single large globule, flattened peripheral signet-ring nucleus, fewer mitochondria; fat storage &amp; insulation) vs. brown fat (multiple small droplets, central rounded nucleus, abundant mitochondria; heat production on cold exposure).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تختلف GAGs غير المكبرتة اللينة عن المكبرتة الصلبة، وتضم المادة الأساسية البروتينات السكرية اللاصقة؛ بينما تختص الدهون البيضاء بالتخزين والعزل وتختص الدهون البنية بتوليد الحرارة عند التعرض للبرد.</div>` },
+      { n: 19, sec: 7504, cat: "essay", src: "[02:05:04 • Essay • Types of CT Proper • Slide 69]", q: "Compare loose connective tissue, dense regular/irregular connective tissue, adipose tissue, and reticular/mucoid CT.", ansHtml: `<ul>
+        <li><strong>Loose vs. Dense CT:</strong> Loose areolar CT has abundant ground substance, cells, and delicate fibers supporting epithelia and vessels; dense regular CT has parallel collagen bundles (tendons/cornea), whereas dense irregular CT has interwoven bundles (dermis, periosteum, perichondrium, sclera).</li>
+        <li><strong>Adipose, Reticular &amp; Mucoid CT:</strong> White adipose tissue stores energy, insulates, and cushions; brown adipose tissue generates heat via uncoupling/mitochondria; reticular CT forms reticular meshworks in lymphoid/hematopoietic organs (liver, spleen, lymph nodes); mucoid CT occurs in Wharton's jelly of the umbilical cord.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يشمل النسيج الضام الأصيل المفكك والليفي المنتظم وغير المنتظم والدهني (الأبيض والبني) والشبكي والمخاطي (هلام وارتون بالحبل السري).</div>` },
+      { n: 20, sec: 7787, cat: "essay", src: "[02:09:47 • Essay • Skin & Appendages • Slide 77]", q: "Compare thick and thin skin, list the layers/cells of the epidermis, and describe hair follicles and skin glands.", ansHtml: `<ul>
+        <li><strong>Thick vs. Thin Skin:</strong> Thick skin (palms, soles) has a thick stratum corneum and a distinct <strong>stratum lucidum</strong>, without hair follicles or sebaceous glands; thin skin covers most of the body, lacks a stratum lucidum, and has hair follicles and sebaceous/sweat glands.</li>
+        <li><strong>Epidermal Cells &amp; Appendages:</strong> Epidermis has keratinocytes (85%, producing keratin), melanocytes (melanin), Langerhans cells (immune antigen presentation), and Merkel cells (touch); dermis has papillary (loose CT + dermal papillae) and reticular (dense irregular CT) layers. Hair follicles have inner/outer root sheaths and CT sheath with arrector pili smooth muscle; sebaceous glands are holocrine (sebum), while sweat glands include eccrine (merocrine, thermoregulation) and apocrine glands.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تضم بشرة الجلد السميك الطبقات القاعدية والشوكية والحبيبية والشفافة والقرنية وخلايا الكيراتين والميلانين ولانجرهانز وميركل، وتنقسم الأدمة إلى حليمية وشبكية، بينما يتميز الجلد الرقيق بغياب الطبقة الشفافة ووجود بصيلات الشعر والغدد الدهنية والعضلة ناصبة الشعرة.</div>` },
+      { n: 21, sec: 8283, cat: "essay", src: "[02:18:03 • Essay • Hair & Skin Glands • Slide 84]", q: "Describe hair, hair follicle, arrector pili muscle, and compare sebaceous and sweat glands of the skin.", ansHtml: `<ul>
+        <li><strong>Hair, Follicle &amp; Arrector Pili:</strong> Hair has shaft, root, and bulb (invaginated by vascular hair papilla; proliferating hair matrix grows hair in length) with inner medulla, middle cortex, and outer cuticle; follicle has inner/outer root sheaths and CT sheath; smooth arrector pili muscle connects follicle CT sheath to papillary dermis, causing hair erection, goose-skin, and sebum expression.</li>
+        <li><strong>Sebaceous vs. Sweat Glands:</strong> Sebaceous glands open into upper 1/3 of hair follicle, are holocrine, and secrete sebum (lubricates skin/hair, bactericidal); sweat glands (dermis/hypodermis, abundant in thick skin) include eccrine/merocrine (body-wide except nail bed/glans penis, watery sweat) and apocrine (axilla, areola, perianal/pubic/ceruminous after puberty under sex hormones; odorless initially, odorous after bacterial decomposition).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> تتكون الشعرة من لب وقشرة وبشرة خارجية وتنمو من مصفوفة البصلة، وتنقبض العضلة ناصبة الشعرة الملساء لتعصر الغدة الدهنية (هولوكراين المفرزة للسيبوم)، بينما تنقسم الغدد العرقية إلى إيكرين/ميروكراين وأبوكراين التي تنشط بعد البلوغ وقد تكتسب رائحة عند التحلل البكتيري.</div>` }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+      document.getElementById('scorePill').textContent = `Score: ${solvedSet.size} / ${VIDEO_MCQS.length}`;
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale-en"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+              <p class="rationale-ar"><strong>سبب الاختيار:</strong> ${escapeHtml(item.ratAr)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = VIDEO_ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(VIDEO_MCQS);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function handleViewChange() {
+      const select = document.getElementById('viewFilter');
+      if (select.value === 'chrono') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        solvedSet.clear();
+        allVisible = false;
+        document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+        displayedMcqs = VIDEO_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+        select.value = 'all';
+        renderAll();
+        playCorrectSound();
+        return;
+      }
+      applyFilter();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || ['postmid', 'premid'].includes(view)), filterCat: ['postmid', 'premid'].includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay'), filterCat: null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('physio-container-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('physio-container-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = VIDEO_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+    renderAll();
+  </script>
+</body>
+</html>

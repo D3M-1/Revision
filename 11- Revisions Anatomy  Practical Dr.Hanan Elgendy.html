@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anatomy Practical Revision (Dr. Hanan Elgendi) - Complete Chronological Exam Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #475569; --text-option: #1e293b; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #cbd5e1;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #13294b; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #f1f5f9; --text-strong: #ffffff; --text-muted: #cbd5e1; --text-option: #f8fafc; --text-rationale: #ffffff;
+      --border-card: #244375; --border-note: #244375; --border-option: #2c528c;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #5c1414; --incorrect-border: #f87171; --incorrect-text: #fecaca;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ SINGLE-ROW 5-BUTTON CENTERED TOOLBAR ============ */
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .btn {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.88; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-flex; justify-content: center; }
+    .dropdown-content { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 210px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: center; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    /* ============ CENTERED HEADER ============ */
+    .header {
+      background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #d4a017;
+      border-right: 6px solid #d4a017;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info { width: 100%; text-align: center; }
+    .institution-info h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 3px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; text-align: center; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ NOTES SECTION ============ */
+    .notes-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .notes-heading { font-size: 13px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 10px; text-align: center; }
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .notes-list li { font-size: 12.2px; color: var(--text-main); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
+    .note-bullet { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .note-ar-sub { display: block; direction: rtl; text-align: right; color: var(--text-muted); font-size: 11.8px; margin-top: 2px; font-weight: 500; }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); color: var(--text-main); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background-color: #0b1a33; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background-color: #f0b429; background-image: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #162e54; color: #f0b429; border-color: #2c528c; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; direction: ltr; text-align: left; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; direction: ltr; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 40px; line-height: 1.35; direction: ltr; text-align: left; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.65); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .rationale-en { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; direction: ltr; text-align: left; }
+    .rationale-ar { color: var(--text-rationale); font-size: 12px; line-height: 1.55; direction: rtl; text-align: right; margin-top: 4px; font-weight: 600; border-top: 1px dashed rgba(212,160,23,0.4); padding-top: 4px; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; direction: ltr; text-align: left; }
+    .essay-answer li { margin-bottom: 6px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; direction: ltr; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .notes-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale-en, .rationale-ar { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-number { background-color: #0b1a33 !important; background-image: none !important; color: #ffffff !important; border: 1.5px solid #d4a017 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-origin { background-color: #eef4fb !important; color: #1e3a6b !important; border-color: #b8c8de !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Single-Row 5-Button Centered Toolbar -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Anatomy Practical Revision (Dr. Hanan Elgendi)</h1>
+          <h2>MedRecap | Complete Chronological Practical Exam Bank &amp; Notes</h2>
+          <div class="exam-tag">NOTES + 80 BALANCED MCQS + 16 ESSAYS • CHRONOLOGICAL [00:02:55 – 01:49:15]</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>Anatomy Practical</strong>
+        </div>
+        <div class="detail-item">
+          <span>INSTRUCTOR</span>
+          <strong>Dr. Hanan Elgendi</strong>
+        </div>
+        <div class="detail-item">
+          <span>ORDERING</span>
+          <strong>Chronological [HH:MM:SS]</strong>
+        </div>
+        <div class="detail-item">
+          <span>ANSWER KEYS</span>
+          <strong>Randomized A / B / C / D</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search timestamp [HH:MM:SS], sternum, ribs, vertebrae, skull, mandible, clavicle, humerus, femur, tibia, heart, GIT, urinary..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="handleViewChange()">
+        <option value="all">All Sections (Notes + 80 MCQs + 16 Essays)</option>
+        <option value="chrono">Reset Chronological Order</option>
+        <option value="notes">Notes (Practical Rules &amp; Key Landmarks)</option>
+        <option value="axial_skull">Sternum, Ribs, Vertebrae, Skull &amp; Mandible</option>
+        <option value="upper_limb">Upper Limb (Clavicle, Scapula, Humerus, Radius, Ulna, Hand)</option>
+        <option value="lower_limb">Lower Limb (Sacrum, Hip Bone, Femur, Tibia, Fibula, Foot)</option>
+        <option value="viscera_genital">Heart, Respiratory, GIT, Urinary &amp; Genital Systems</option>
+        <option value="essay">Practical Spot &amp; Comparison Essays (16)</option>
+      </select>
+    </div>
+
+<!-- NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>Notes: Practical Rules, Warnings &amp; Key Landmarks</span>
+        <span>Dr. Hanan Elgendi • Anatomy Practical</span>
+      </div>
+      <div class="notes-box filterable-item" data-cat="notes">
+        <div class="notes-heading">NOTES — PRACTICAL EXAM RULES, COMMON MISTAKE WARNINGS &amp; KEY LANDMARKS</div>
+        <ul class="notes-list">
+          <li><span class="note-bullet">✦</span><div><strong>Practical Format &amp; Station Rules:</strong> Start early rather than cramming the night before. Expect 5 stations (5 marks each; ~4–5 items/station) answered in writing inside your matching station box only. Move promptly on "Shift" and use rest stations calmly.<span class="note-ar-sub">نظام العملي والمحطات: ابدأ المذاكرة مبكراً، ويوجد 5 محطات (كل محطة 5 درجات و4–5 علامات)، والكتابة داخل المربع المخصص لرقم المحطة فقط مع التحرك فوراً عند (Shift) واستغلال ترابيزات الراحة بهدوء.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Warnings Against Common Mistakes:</strong> Never write outside your assigned station box (ignored in grading) or write on hands, desks, or images. Avoid abbreviations like <em>IC</em> (write <em>intercondylar area</em> in full) or <em>PSIS/AIIS</em> (write full iliac spine names). Always name the bone/organ and side (<em>head of radius</em> vs. <em>head of ulna</em>, <em>medial malleolus</em> not <em>medial surface</em>, <em>fundus of uterus</em>, <em>right/left kidney &amp; ureter</em>), never swap <em>fossa</em> (hollow) with <em>process</em> (projection), and never write <em>tubercle</em> instead of <em>trochanter</em> on the femur.<span class="note-ar-sub">تحذير من الأخطاء الشائعة: لا تكتب خارج مربع محطتك أو على اليد أو الديسك أو الصور، ولا تستخدم اختصارات كـ IC أو PSIS/AIIS، واكتب اسم العظمة أو العضو والجانب (يمين/يسار) مع العلامة، ولا تكتب medial surface بدل medial malleolus أو tubercle بدل trochanter في الفخذ، ولا تخلط بين fossa وprocess.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Bones, Joints &amp; Counting Rules:</strong> Sternum (manubrium, body, xiphoid; sternal angle at 2nd costal cartilage), ribs (1st, 8–10, 11–12, typical rib), vertebrae (C7, T12, L5, sacrum, coccyx; atlas/axis; sacrococcygeal = secondary cartilaginous), skull/mandible (sutures, bregma, lambda, EOP, pterion, mastoid; ramus, angle, mental/mandibular foramina, oblique line, condylar/coronoid processes), upper limb (SC saddle, AC plane, capitulum lateral with radius, trochlea medial with ulna, carpals mnemonic), and lower limb (hip bone full names, symphysis pubis = secondary cartilaginous, tibia/fibula malleoli &amp; tibiofibular joints, talus &amp; calcaneus). Count digits from thumb (hand: thumb has 2 phalanges, others 3) and big toe (foot).<span class="note-ar-sub">أبرز علامات العظام والمفاصل والعدّ: القص وزاويته، الأضلاع، الفقرات والمفصل العجزي العصعصي، الجمجمة والفك السفلي، الطرف العلوي (الرؤيس وحشي مع الكعبرة والبكرة أنسي مع الزند)، والطرف السفلي، مع العدّ من الإبهام في اليد ومن الإصبع الكبير في القدم.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Viscera &amp; Genital Highlights:</strong> Heart (4 chambers, SVC, IVC, ascending aorta, aortic arch, pulmonary trunk, right coronary artery), pharynx parts &amp; trachea (15–20 rings) &amp; right/left lung, esophagus (25 cm), stomach, small intestine (6 m: duodenum 25 cm, jejunum 2/5, ileum 3/5), large intestine (~1.5 m; note left colic flexure slide correction), liver/gallbladder/pancreas/3 salivary glands, right/left kidneys &amp; ureters (25 cm), bladder, male urethra parts vs. female urethra (4 cm), male genital organs, and uterine tube (10 cm) + ovary + uterus (fundus/body/cervix) + vagina (7.5 cm ant / 10 cm post).<span class="note-ar-sub">أبرز علامات وأطوال الأحشاء: حجرات القلب والأوعية الكبرى والتاجي الأيمن، أجزاء البلعوم وحلقات القصبة (15–20)، المريء والاثني عشر والحالب (25 سم لكل منها)، الأمعاء الدقيقة (6 م) والغليظة (~1.5 م مع تصحيح الثنية القولونية اليسرى)، الكبد والمرارة والبنكرياس والغدد اللعابية، الكلية والمثانة والإحليل، والتناسلي الذكري والأنثوي (قناة فالوب 10 سم، أجزاء الرحم، والمهبل).</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>Multiple-Choice Questions (80 Balanced MCQs • Randomized A / B / C / D)</span>
+        <span>Dr. Hanan Elgendi • Anatomy Practical</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>Practical Spot &amp; Comparison Essays (16 Questions • Chronological)</span>
+        <span>Dr. Hanan Elgendi • Anatomy Practical</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">Anatomy Practical Revision (Dr. Hanan Elgendi) | MedRecap Exam Bank</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const BALANCED_MCQS = [
+      { n: 1, sec: 195, cat: "axial_skull", src: "[00:03:15 • Practical Rules • Study Timing]", ans: "B",
+        opts: [
+          "Leave all anatomical names until the night before the practical exam",
+          "Start studying practical names early and use exam night for quick review only",
+          "Memorize specimen colors without learning the anatomical structure names",
+          "Skip bone landmarks because only clinical cases appear in practical stations"
+        ],
+        q: "What study schedule does Dr. Hanan Elgendi recommend at the beginning of the practical revision?",
+        rat: "She stresses starting practical revision early so memory absorbs the terminology gradually, keeping the night before the exam for light review only.",
+        ratAr: "تؤكد د. حنان على بدء مذاكرة العملي مبكراً لاستيعاب الأسماء تدريجياً وجعل ليلة الامتحان للمراجعة السريعة فقط." },
+
+      { n: 2, sec: 225, cat: "axial_skull", src: "[00:03:45 • Practical Rules • Station Structure]", ans: "C",
+        opts: [
+          "10 oral stations worth 2 marks each with verbal questioning only",
+          "One single station containing 50 specimens without written boxes",
+          "5 practical stations worth 5 marks each (around 4–5 items per station)",
+          "3 computer stations testing histological staining techniques only"
+        ],
+        q: "How many practical stations and marks make up the anatomy practical exam?",
+        rat: "The anatomy practical exam consists of 5 stations, with 5 marks per station (typically 4–5 pinned items or questions per station).",
+        ratAr: "يتكون امتحان العملي من 5 محطات، لكل محطة 5 درجات (بواقع 4–5 علامات أو أسئلة في المحطة)." },
+
+      { n: 3, sec: 266, cat: "axial_skull", src: "[00:04:26 • Practical Rules • Spelling & Grading]", ans: "D",
+        opts: [
+          "Any single missing vowel automatically results in zero for the station",
+          "Answers are graded orally by an examiner standing beside each table",
+          "Using informal shorthand letters is preferred over writing full words",
+          "Written answers are graded on legible scientific meaning with reasonable leeway"
+        ],
+        q: "How are written practical answers evaluated regarding spelling in the first year?",
+        rat: "The practical exam is written; minor first-year spelling slips are tolerated as long as the word is readable and conveys the accurate scientific term.",
+        ratAr: "الامتحان تحريري، ويُراعى فيه طلاب السنة الأولى في الأخطاء الإملائية البسيطة ما دامت الكلمة مقروءة وتؤدي المعنى العلمي الصحيح." },
+
+      { n: 4, sec: 305, cat: "axial_skull", src: "[00:05:05 • Practical Rules • Multiple Groups]", ans: "A",
+        opts: [
+          "Different student groups and exam days have different exam sets and specimens",
+          "All groups across both days receive the exact same specimen arrangement",
+          "Every question is repeated identically from the morning practice session",
+          "Students choose whichever station box number they prefer on the sheet"
+        ],
+        q: "What should students expect across different practical exam groups and days?",
+        rat: "Multiple groups across two days receive distinct exam sets; even if a concept repeats, the specimen or image itself differs.",
+        ratAr: "تختلف نماذج الامتحان بين المجموعات والأيام، وحتى إن تكررت علامة معينة فإنها تأتي على عظمة أو صورة مختلفة." },
+
+      { n: 5, sec: 352, cat: "axial_skull", src: "[00:05:52 • Practical Rules • Section Weight]", ans: "C",
+        opts: [
+          "Each practical section carries only half a mark across the entire exam",
+          "Practical stations exclude both upper and lower limb bones completely",
+          "Each practical section corresponds to a 5-mark station in the exam",
+          "Questions ask for long paragraph essays on embryological development"
+        ],
+        q: "Why does Dr. Hanan warn against skipping any practical section during revision?",
+        rat: "Each section corresponds to a dedicated 5-mark station, so neglecting a section risks losing all 5 marks of that station.",
+        ratAr: "كل سكشن يمثّل محطة كاملة بـ 5 درجات، وبالتالي فإن إهمال أي سكشن يعرضك لخسارة 5 درجات كاملة." },
+
+      { n: 6, sec: 430, cat: "axial_skull", src: "[00:07:10 • Sternum • Parts & Bone Naming]", ans: "B",
+        opts: [
+          "Write 'manubrium' alone without mentioning the sternum on uncolored bones",
+          "Name the sternum alongside its part (manubrium, body, or xiphoid process)",
+          "Memorize only green or yellow paint colors used on laboratory models",
+          "Identify the xiphoid process as the superior part of the thoracic cage"
+        ],
+        q: "When a pin marks the upper green part of the sternum, what is the complete way to write the answer?",
+        rat: "Always state the bone name together with the specific part—for example, manubrium of sternum (alongside body and xiphoid process)—without relying on model colors.",
+        ratAr: "يجب كتابة اسم العظمة مع الجزء المحدد مثل (Manubrium of sternum) دون الاعتماد على ألوان المجسم." },
+
+      { n: 7, sec: 495, cat: "axial_skull", src: "[00:08:15 • Sternum • Sternal Angle & Level]", ans: "D",
+        opts: [
+          "Identify = 2nd costal cartilage; Level = xiphisternal junction",
+          "Identify = xiphoid process; Level = 10th thoracic vertebra",
+          "Identify = 1st rib; Level = manubriosternal junction",
+          "Identify = manubriosternal junction (sternal angle); Level = 2nd costal cartilage"
+        ],
+        q: "How do 'identify' and 'mention its level' differ at the junction between manubrium and body of sternum?",
+        rat: "If asked to identify, write manubriosternal junction (or sternal angle); if asked for its level, write 2nd costal cartilage.",
+        ratAr: "عند طلب التحديد (Identify) نكتب Manubriosternal junction أو Sternal angle، وعند طلب المستوى (Level) نكتب Second costal cartilage." },
+
+      { n: 8, sec: 550, cat: "axial_skull", src: "[00:09:10 • Sternum • Xiphisternal Junction]", ans: "A",
+        opts: [
+          "Both its identification and its anatomical level may be asked in the exam",
+          "It is never included in practical stations because it lacks cartilage",
+          "It lies superior to the manubriosternal junction near the clavicle",
+          "It forms a synovial ball-and-socket joint with the first rib"
+        ],
+        q: "What applies to the xiphisternal junction in the sternum review?",
+        rat: "Just like the manubriosternal junction, the xiphisternal junction can be tested for both identification and anatomical level.",
+        ratAr: "كما في المفصل القبضي القصي، يمكن السؤال عن تحديد المفصل الرهابي القصي (Xiphisternal junction) وعن مستواه التشريحي." },
+
+      { n: 9, sec: 580, cat: "axial_skull", src: "[00:09:40 • Ribs • Highlighted Rib Numbers]", ans: "C",
+        opts: [
+          "Only the 5th and 6th ribs are ever marked in practical examinations",
+          "All 12 ribs are identical in shape and numbered from bottom to top",
+          "1st rib, false ribs (8th–10th), and floating ribs (11th and 12th)",
+          "True ribs are numbered 8th to 12th and attach directly to the xiphoid"
+        ],
+        q: "Which specific ribs are highlighted for identification on the thoracic cage diagram?",
+        rat: "Dr. Hanan highlights the 1st rib, ribs 8, 9, and 10 (after the first 7 true ribs), and ribs 11 and 12.",
+        ratAr: "تركز د. حنان على الضلع الأول (1st rib)، والأضلاع 8 و9 و10 (بعد الأضلاع السبعة الحقيقية)، والضلعين 11 و12." },
+
+      { n: 10, sec: 656, cat: "axial_skull", src: "[00:10:56 • Ribs • Typical Rib Features]", ans: "B",
+        opts: [
+          "Write 'costal groove' alone without naming the typical rib",
+          "State 'typical rib' first, then specify posterior end, anterior end, or costal groove",
+          "Identify the costal groove on the superior border of the 1st rib",
+          "Label the posterior end as the costal cartilage attachment site"
+        ],
+        q: "Which three landmarks are tested on a typical rib, and how must the answer begin?",
+        rat: "Always write 'typical rib' first, followed by the marked feature: posterior end, anterior end, or costal groove.",
+        ratAr: "يجب كتابة (Typical rib) أولاً ثم تحديد العلامة المطلوبة من الثلاث: النهاية الخلفية، أو النهاية الأمامية، أو الميزاب الضلعي." },
+
+      { n: 11, sec: 695, cat: "axial_skull", src: "[00:11:35 • Vertebral Column • Regions & Counts]", ans: "D",
+        opts: [
+          "Cervical (5), thoracic (7), and lumbar (12) vertebrae",
+          "Cervical (12), thoracic (5), and lumbar (7) vertebrae",
+          "Cervical (7), thoracic (5), and lumbar (12) vertebrae",
+          "Cervical (7), thoracic (12), and lumbar (5) vertebrae"
+        ],
+        q: "When a colored region of the vertebral column asks for identification and number, which counts are correct?",
+        rat: "The movable vertebral regions consist of 7 cervical, 12 thoracic, and 5 lumbar vertebrae, followed by the sacrum and coccyx.",
+        ratAr: "تتكون مناطق العمود الفقري من 7 فقرات عنقية، و12 صدرية، و5 قطنية، يليها العجز والعصعص." },
+
+      { n: 12, sec: 721, cat: "axial_skull", src: "[00:12:01 • Vertebral Column • Sacrococcygeal Joint]", ans: "A",
+        opts: [
+          "Sacrococcygeal joint — classified as a secondary cartilaginous joint",
+          "Sacroiliac joint — classified as a fibrous suture joint",
+          "Atlanto-axial joint — classified as a primary cartilaginous joint",
+          "Lumbosacral joint — classified as a synovial ball-and-socket joint"
+        ],
+        q: "What is the name and joint classification of the articulation between the sacrum and coccyx?",
+        rat: "The junction between the sacrum and coccyx is the sacrococcygeal joint, which is a midline secondary cartilaginous joint.",
+        ratAr: "المفصل بين العجز والعصعص هو المفصل العجزي العصعصي (Sacrococcygeal joint)، ونوعه مفصل غضروفي ثانوي." },
+
+      { n: 13, sec: 755, cat: "axial_skull", src: "[00:12:35 • Vertebral Column • Cervical Vertebrae]", ans: "C",
+        opts: [
+          "1st cervical = axis; 2nd cervical = atlas; 7th = sacrum",
+          "1st cervical = lumbar; 2nd cervical = coccyx; 3rd = atlas",
+          "1st cervical = atlas; 2nd cervical = axis (plus typical cervical vertebra)",
+          "1st cervical = manubrium; 2nd cervical = xiphoid; 3rd = axis"
+        ],
+        q: "Which specific cervical vertebrae are highlighted on the cervical vertebra slide?",
+        rat: "The slide highlights the typical cervical vertebra, the 1st cervical vertebra (atlas), and the 2nd cervical vertebra (axis).",
+        ratAr: "تركز الشريحة على الفقرة العنقية النموذجية، والفقرة العنقية الأولى (Atlas)، والفقرة العنقية الثانية (Axis)." },
+
+      { n: 14, sec: 780, cat: "axial_skull", src: "[00:13:00 • Vertebral Column • Lumbar Vertebra Features]", ans: "B",
+        opts: [
+          "Write 'spine' alone without mentioning that it is a lumbar vertebra",
+          "State 'lumbar vertebra' first, then spine, transverse process, articular process, or body",
+          "Identify the vertebral body as the posterior spinous projection",
+          "Omit the articular processes because only the body is graded"
+        ],
+        q: "Which landmarks are tested on a lumbar vertebra, and what prefix is mandatory?",
+        rat: "Always begin with 'lumbar vertebra', then specify spine, transverse process, superior/transverse articular process, or body of vertebra.",
+        ratAr: "يُكتب (Lumbar vertebra) أولاً ثم تُحدد العلامة: الشوكة، الناتئ المستعرض، النتوء المفصلي، أو جسم الفقرة." },
+
+      { n: 15, sec: 925, cat: "axial_skull", src: "[00:15:25 • Skull • Superior View Landmarks]", ans: "D",
+        opts: [
+          "Mastoid process, mandibular foramen, mental foramen, and oblique line",
+          "Zygomatic bone, maxilla, mandible, and pterion only",
+          "External occipital protuberance, superior nuchal line, and foramen magnum",
+          "Coronal, sagittal, and lambdoid sutures; bregma, lambda; frontal, parietal, and occipital bones"
+        ],
+        q: "Which sutures, meeting points, and bones are highlighted on the superior view of the skull?",
+        rat: "The superior skull view highlights the coronal, sagittal, and lambdoid sutures, bregma and lambda, and the frontal, parietal, and occipital bones.",
+        ratAr: "يُبرز المنظر العلوي للجمجمة الدروز الإكليلي والسهمي واللامي، ونقطتي البريجما واللامدا، والعظام الجبهية والجدارية والقذالية." },
+
+      { n: 16, sec: 1011, cat: "axial_skull", src: "[00:16:51 • Skull • Posterior View Landmark]", ans: "A",
+        opts: [
+          "External occipital protuberance (alongside parietal and occipital bones)",
+          "Anterior superior iliac spine (alongside iliac fossa)",
+          "Coracoid process (alongside glenoid cavity)",
+          "Tibial tuberosity (alongside lateral condyle)"
+        ],
+        q: "Which prominent bony landmark is highlighted on the posterior view of the occipital bone?",
+        rat: "On the posterior view of the skull, Dr. Hanan emphasizes the external occipital protuberance below the parietal and occipital bones.",
+        ratAr: "في المنظر الخلفي للجمجمة تركز د. حنان على النتوء القذالي الخارجي (External occipital protuberance)." },
+
+      { n: 17, sec: 1030, cat: "axial_skull", src: "[00:17:10 • Skull • Anterior Facial Bones]", ans: "C",
+        opts: [
+          "Parietal, occipital, temporal, and sphenoid bones only",
+          "Scaphoid, lunate, triquetrum, and pisiform bones",
+          "Frontal bone, nasal bone, zygomatic bone, maxilla, and mandible",
+          "Talus, calcaneus, navicular, and cuboid bones"
+        ],
+        q: "Which five major bones are highlighted on the anterior (facial) view of the skull?",
+        rat: "The anterior skull view tests the frontal bone, nasal bone, zygomatic bone, maxilla (maxillary bone), and mandible.",
+        ratAr: "يُبرز المنظر الأمامي للجمجمة العظمة الجبهية، والأنفية، والوجنية، والفك العلوي، والفك السفلي." },
+
+      { n: 18, sec: 1060, cat: "axial_skull", src: "[00:17:40 • Skull • Lateral View Landmarks]", ans: "B",
+        opts: [
+          "Bregma, lambda, sagittal suture, and foramen magnum",
+          "Mastoid process and pterion (in addition to major cranial and facial bones)",
+          "Internal acoustic meatus and hypoglossal canal",
+          "Xiphoid process and costal groove"
+        ],
+        q: "Which two key lateral skull landmarks are emphasized on the side view of the skull?",
+        rat: "The lateral skull view clearly displays the mastoid process behind the ear and the pterion on the side of the vault.",
+        ratAr: "يُظهر المنظر الجانبي للجمجمة بوضوح كلاً من النتوء الخشائي (Mastoid process) والبتريون (Pterion)." },
+
+      { n: 19, sec: 1125, cat: "axial_skull", src: "[00:18:45 • Mandible • External & Internal Features]", ans: "D",
+        opts: [
+          "Greater trochanter, lesser trochanter, intercondylar notch, and adductor tubercle",
+          "Olecranon process, trochlear notch, radial notch, and styloid process",
+          "Supraspinous fossa, infraspinous fossa, spine, and acromion",
+          "Ramus, angle, body, oblique line, mental foramen, mandibular foramen, condylar & coronoid processes"
+        ],
+        q: "Which set of landmarks belongs to the mandible in the practical revision?",
+        rat: "Mandible landmarks include the ramus, angle of mandible, body, oblique line, mental foramen (outer), mandibular foramen (inner), condylar process/head, and coronoid process.",
+        ratAr: "تشمل علامات الفك السفلي: الرأد، والزاوية، والجسم، والخط المائل، والثقبة الذقنية (خارجياً)، والثقبة الفكية السفلية (داخلياً)، والناتئ اللقمي/الرأس، والناتئ المنقاري." },
+
+      { n: 20, sec: 1345, cat: "axial_skull", src: "[00:22:25 • Mandible • Condylar Process Alternative]", ans: "A",
+        opts: [
+          "Head of mandible (accepted alternative to condylar process)",
+          "Coronoid fossa of humerus (accepted alternative to condylar process)",
+          "Trochlear notch of ulna (accepted alternative to condylar process)",
+          "Sternal angle (accepted alternative to condylar process)"
+        ],
+        q: "If a student forgets the term 'condylar process' on the mandible, which alternative name is accepted?",
+        rat: "Dr. Hanan notes that writing 'head of mandible' is accepted if a student does not recall 'condylar process'.",
+        ratAr: "توضح د. حنان أن كتابة (Head of mandible) مقبولة كبديل صحيح لـ (Condylar process)." },
+
+      { n: 21, sec: 1422, cat: "upper_limb", src: "[00:23:42 • Upper Limb • Clavicle Landmarks]", ans: "C",
+        opts: [
+          "Deltoid tuberosity, radial groove, and capitulum",
+          "Glenoid cavity, coracoid process, and spine",
+          "Acromial (lateral) end, sternal (medial) end, and subclavian groove",
+          "Medial malleolus, tibial tuberosity, and intercondylar area"
+        ],
+        q: "Which three landmarks are highlighted on the clavicle?",
+        rat: "On the clavicle, Dr. Hanan highlights the acromial (lateral) end, the sternal (medial) end, and the subclavian groove.",
+        ratAr: "تبرز د. حنان في الترقوة ثلاث علامات: النهاية الأخرمية (الوحشية)، والنهاية القصية (الأنسية)، وميزاب تحت الترقوة." },
+
+      { n: 22, sec: 1550, cat: "upper_limb", src: "[00:25:50 • Upper Limb • Shoulder Girdle Joints]", ans: "B",
+        opts: [
+          "Sternoclavicular = synovial plane; Acromioclavicular = synovial saddle",
+          "Sternoclavicular = synovial saddle; Acromioclavicular = synovial plane",
+          "Sternoclavicular = fibrous suture; Acromioclavicular = synovial hinge",
+          "Sternoclavicular = primary cartilaginous; Acromioclavicular = pivot"
+        ],
+        q: "What are the exact joint classifications of the sternoclavicular and acromioclavicular joints?",
+        rat: "The sternoclavicular joint is a synovial saddle joint, whereas the acromioclavicular joint is a synovial plane joint.",
+        ratAr: "المفصل القصي الترقوي نوعه زلالي سرجي (Synovial saddle)، والمفصل الأخرمي الترقوي نوعه زلالي مسطح (Synovial plane)." },
+
+      { n: 23, sec: 1645, cat: "upper_limb", src: "[00:27:25 • Upper Limb • Scapula Surfaces & Fossae]", ans: "D",
+        opts: [
+          "Olecranon fossa, coronoid fossa, and radial fossa",
+          "Iliac fossa, acetabulum, and obturator foramen",
+          "Popliteal surface, patellar surface, and intercondylar notch",
+          "Subscapular fossa, coracoid fossa, spine, supraspinous & infraspinous fossae, and acromion"
+        ],
+        q: "Which landmarks are highlighted on the ventral and dorsal surfaces of the scapula?",
+        rat: "Scapula landmarks include the subscapular fossa and coracoid fossa anteriorly, and the spine, acromion, supraspinous fossa, and infraspinous fossa posteriorly.",
+        ratAr: "تشمل علامات لوح الكتف: الحفرة تحت اللوح والحفرة الغرابية أمامياً، والشوكة والأخرم وحفرتي فوق الشوكة وتحت الشوكة خلفياً." },
+
+      { n: 24, sec: 1704, cat: "upper_limb", src: "[00:28:24 • Upper Limb • Glenoid Cavity]", ans: "A",
+        opts: [
+          "Glenoid cavity (preferred exact name over 'shoulder joint' unless joint is asked)",
+          "Acetabulum (preferred exact name for the lateral angle of scapula)",
+          "Trochlear notch (preferred exact name for the lateral angle of scapula)",
+          "Obturator foramen (preferred exact name for the lateral angle of scapula)"
+        ],
+        q: "When an arrow points to the articular socket of the scapula without saying 'identify the joint', what is the best answer?",
+        rat: "Dr. Hanan advises writing 'glenoid cavity' as the most accurate anatomical answer when the socket on the scapula is marked.",
+        ratAr: "تنصح د. حنان بكتابة (Glenoid cavity) كأدق إجابة عند الإشارة إلى التجويف المفصلي للوح الكتف." },
+
+      { n: 25, sec: 1853, cat: "upper_limb", src: "[00:30:53 • Upper Limb • Proximal Humerus]", ans: "C",
+        opts: [
+          "Head, neck, greater trochanter, and lesser trochanter",
+          "Head, neck, radial tuberosity, and styloid process",
+          "Head, anatomical neck, surgical neck, greater tubercle, and lesser tubercle",
+          "Head, neck, lateral malleolus, and tibial tuberosity"
+        ],
+        q: "Which landmarks are highlighted on the upper end of the humerus?",
+        rat: "The upper humerus features the head (medial), anatomical neck, surgical neck, lesser tubercle (below head), and greater tubercle (lateral).",
+        ratAr: "يضم الطرف العلوي للعضد: الرأس (أنسي)، والعنق التشريحي، والعنق الجراحي، والحديبة الصغرى، والحديبة الكبرى." },
+
+      { n: 26, sec: 1928, cat: "upper_limb", src: "[00:32:08 • Upper Limb • Capitulum vs Trochlea]", ans: "B",
+        opts: [
+          "Capitulum is medial (below head); trochlea is lateral (above radius)",
+          "Capitulum is lateral (articulates with radius head); trochlea is medial (below humerus head)",
+          "Both capitulum and trochlea are posterior depressions above the ulna",
+          "Capitulum articulates with the clavicle; trochlea articulates with the scapula"
+        ],
+        q: "How can you reliably distinguish the capitulum from the trochlea on the lower humerus?",
+        rat: "The head of the humerus is always medial: the trochlea lies medially below the head, while the capitulum lies laterally to meet the head of the radius.",
+        ratAr: "رأس العضد دائماً أنسي؛ لذا تقع البكرة (Trochlea) في الجانب الأنسي أسفل الرأس، بينما يقع الرؤيس (Capitulum) في الجانب الوحشي ليقابل رأس الكعبرة." },
+
+      { n: 27, sec: 2044, cat: "upper_limb", src: "[00:34:04 • Upper Limb • Lower Humerus Epicondyles & Fossa]", ans: "D",
+        opts: [
+          "Medial malleolus, lateral malleolus, and intercondylar notch",
+          "Greater sciatic notch, lesser sciatic notch, and ischial spine",
+          "Mental foramen, mandibular notch, and oblique line",
+          "Medial epicondyle (head side), lateral epicondyle, and posterior olecranon fossa"
+        ],
+        q: "Which landmarks are highlighted on the lower posterior humerus, and how do you tell medial from lateral?",
+        rat: "Using the medial head as a guide, the medial epicondyle is on the head side, the lateral epicondyle is opposite, and the large posterior depression is the olecranon fossa.",
+        ratAr: "بالاستدلال بالرأس الأنسي، تقع اللقيمة الأنسية في جهة الرأس واللقيمة الوحشية في الجهة المقابلة، وتقع حفرة الأوليكرانون (Olecranon fossa) في الخلف." },
+
+      { n: 28, sec: 2189, cat: "upper_limb", src: "[00:36:29 • Upper Limb • Related Joint Type Question]", ans: "A",
+        opts: [
+          "Ball-and-socket joint (type of the related shoulder joint)",
+          "Shoulder joint (naming the joint instead of its classification type)",
+          "Hinge joint (type of the elbow joint)",
+          "Secondary cartilaginous joint (type of midline joints)"
+        ],
+        q: "If a pin is placed on the head of the humerus and asks 'Mention the type of the related joint', what must you write?",
+        rat: "Read carefully: asking for the 'type of related joint' requires the classification 'ball-and-socket joint' (or synovial ball-and-socket joint).",
+        ratAr: "عند وضع علامة على رأس العضد وطلب (Type of the related joint)، يجب كتابة نوع المفصل وهو (Ball-and-socket joint)." },
+
+      { n: 29, sec: 2259, cat: "upper_limb", src: "[00:37:39 • Upper Limb • Radius Landmarks]", ans: "C",
+        opts: [
+          "Olecranon process, trochlear notch, coronoid process, and radial notch",
+          "Greater trochanter, lesser trochanter, patellar surface, and adductor tubercle",
+          "Head of radius, neck of radius, radial tuberosity, and styloid process of radius",
+          "Acromial end, sternal end, and subclavian groove"
+        ],
+        q: "Which four landmarks are highlighted on the radius?",
+        rat: "On the radius, Dr. Hanan highlights the head, neck, radial tuberosity, and distal styloid process (always specifying 'of radius').",
+        ratAr: "تبرز د. حنان في الكعبرة: الرأس، والعنق، والحديبة الكعبرية، والناتئ الإبري للكعبرة (مع ذكر اسم العظمة)." },
+
+      { n: 30, sec: 2309, cat: "upper_limb", src: "[00:38:29 • Upper Limb • Ulna Landmarks & Fossa vs Process]", ans: "B",
+        opts: [
+          "Write 'olecranon fossa' on the ulna and 'olecranon process' on the humerus",
+          "Olecranon process, trochlear notch, coronoid process, radial notch, distal head, and styloid process",
+          "Head of ulna is located proximally above the olecranon process",
+          "Radial notch is located on the radius to receive the head of the humerus"
+        ],
+        q: "Which landmarks belong to the ulna, and where is the head of the ulna located?",
+        rat: "The ulna has the olecranon process (never write fossa), trochlear notch, coronoid process, radial notch of ulna, distal/inferior head of ulna, and styloid process.",
+        ratAr: "تضم الزند ناتئ الأوليكرانون (Process وليس Fossa)، والثلمة البكرية، والناتئ المنقاري، والثلمة الكعبرية، والرأس في الأسفل، والناتئ الإبري." },
+
+      { n: 31, sec: 2568, cat: "upper_limb", src: "[00:42:48 • Upper Limb • Radius & Ulna Side-by-Side]", ans: "D",
+        opts: [
+          "Write 'head' or 'styloid process' alone without naming the bone",
+          "Write 'radius' for both bones because they lie in the forearm",
+          "Identify only the shaft and leave all proximal/distal ends blank",
+          "Explicitly add 'of radius' or 'of ulna' to every head or styloid process"
+        ],
+        q: "When the radius and ulna are shown together in one image, what rule prevents losing marks?",
+        rat: "Because both bones have a head and a styloid process, you must explicitly specify 'head of radius', 'head of ulna', 'styloid process of radius', or 'styloid process of ulna'.",
+        ratAr: "لأن كلاً من الكعبرة والزند له رأس وناتئ إبري، يجب كتابة اسم العظمة مع العلامة (مثل Head of radius أو Head of ulna)." },
+
+      { n: 32, sec: 2637, cat: "upper_limb", src: "[00:43:57 • Upper Limb • Carpal Bones Order]", ans: "A",
+        opts: [
+          "Scaphoid, lunate, triquetrum, pisiform, trapezium, trapezoid, capitate, hamate",
+          "Talus, calcaneus, navicular, cuboid, medial, intermediate, and lateral cuneiforms",
+          "Ilium, ischium, pubis, sacrum, coccyx, femur, patella, and tibia",
+          "Manubrium, body, xiphoid, atlas, axis, frontal, parietal, and occipital"
+        ],
+        q: "Which eight carpal bones are listed in the mnemonic ('سلوى لازم تلعب بوكر تكسب تخسر كله هلس')?",
+        rat: "The eight carpal bones are scaphoid, lunate, triquetrum, pisiform (proximal row) and trapezium, trapezoid, capitate, hamate (distal row), with scaphoid, lunate, and trapezium highlighted.",
+        ratAr: "عظام الرسغ الثمانية بالترتيب: الزورقي، الهلالي، المثلثي، الحمصي، المربعي، شبه المنحرف، الكبير، والكلابي (مع التركيز على الزورقي والهلالي والمربعي)." },
+
+      { n: 33, sec: 2755, cat: "upper_limb", src: "[00:45:55 • Upper Limb • Metacarpals Counting]", ans: "C",
+        opts: [
+          "Write 'metacarpal bone' alone without specifying its number",
+          "Count metacarpals 1 to 5 starting from the little finger",
+          "Count metacarpals 1 to 5 starting from the thumb (e.g., 2nd or 5th metacarpal bone)",
+          "Label all five metacarpal bones as proximal phalanges"
+        ],
+        q: "How must a marked metacarpal bone in the hand be numbered and written?",
+        rat: "Always count from the thumb (1) to the little finger (5) and write the exact number, such as 'second metacarpal bone' or 'fifth metacarpal bone'.",
+        ratAr: "يُبدأ العدّ من الإبهام (1) إلى الخنصر (5) ويجب كتابة رقم المشط كاملاً مثل (Second metacarpal bone)." },
+
+      { n: 34, sec: 2898, cat: "upper_limb", src: "[00:48:18 • Upper Limb • Phalanges of Thumb vs Fingers]", ans: "B",
+        opts: [
+          "Thumb has proximal, middle, and distal phalanges; fingers have only two",
+          "Thumb has proximal and distal phalanges only; fingers 2–5 have proximal, middle, and distal",
+          "Write 'distal phalanx' alone without stating which finger it belongs to",
+          "All five digits of the hand contain four phalanges each"
+        ],
+        q: "How do the phalanges of the thumb differ from those of the other four fingers, and how should they be named?",
+        rat: "The thumb has only proximal and distal phalanges (no middle phalanx), whereas digits 2–5 have proximal, middle, and distal phalanges; always name the phalanx and the digit (e.g., distal phalanx of thumb).",
+        ratAr: "يحتوي الإبهام على سلامية قريبة وبعيدة فقط دون متوسطة، بينما باقي الأصابع بها ثلاث سلاميات؛ ويجب تحديد السلامية والإصبع معاً." },
+
+      { n: 35, sec: 3097, cat: "lower_limb", src: "[00:51:37 • Lower Limb • Sacrum Landmarks]", ans: "D",
+        opts: [
+          "Glenoid cavity, acromion, coracoid process, and spine",
+          "Capitulum, trochlea, radial fossa, and coronoid fossa",
+          "Mental foramen, mandibular notch, ramus, and angle",
+          "Promontory, ala of sacrum, anterior/posterior sacral foramina, sacral canal, and sacral hiatus"
+        ],
+        q: "Which landmarks are highlighted on the anterior and posterior views of the sacrum?",
+        rat: "The sacrum features the promontory of sacrum, ala of sacrum, and anterior sacral foramina anteriorly, plus posterior sacral foramina, sacral canal, and sacral hiatus posteriorly.",
+        ratAr: "يُظهر العجز الطنف (Promontory)، والجناح (Ala)، والثقوب العجزية الأمامية، بالإضافة إلى الثقوب العجزية الخلفية والقناة العجزية والفرجة العجزية." },
+
+      { n: 36, sec: 3196, cat: "lower_limb", src: "[00:53:16 • Lower Limb • Sacrococcygeal Joint Type]", ans: "A",
+        opts: [
+          "Sacrococcygeal joint — secondary cartilaginous joint (midline joint)",
+          "Sacrococcygeal joint — synovial ball-and-socket joint",
+          "Sacrococcygeal joint — fibrous gomphosis joint",
+          "Sacrococcygeal joint — synovial pivot joint"
+        ],
+        q: "When the joint line between the sacrum and coccyx is marked, what are its name and type?",
+        rat: "The joint between sacrum and coccyx is the sacrococcygeal joint, and like other midline joints it is a secondary cartilaginous joint.",
+        ratAr: "المفصل بين العجز والعصعص هو (Sacrococcygeal joint)، ونوعه مفصل غضروفي ثانوي (Secondary cartilaginous joint) كسائر مفاصل الخط الأوسط." },
+
+      { n: 37, sec: 3260, cat: "lower_limb", src: "[00:54:20 • Lower Limb • Hip Bone Orientation & Spines]", ans: "C",
+        opts: [
+          "Ischial tuberosity is anterior; write 'PSIS' and 'AIIS' as abbreviations",
+          "Acetabulum faces medially; write 'ASIS' and 'PIIS' as two-letter codes",
+          "Ischial tuberosity is posterior; write full names of all four iliac spines without abbreviations",
+          "Iliac fossa lies on the inferior surface of the pubis"
+        ],
+        q: "How do you orient anterior vs. posterior on the hip bone, and how must the iliac spines be written?",
+        rat: "The ischial tuberosity marks the posterior aspect; never write abbreviations like PSIS/AIIS—write the full names: posterior superior, posterior inferior, anterior superior, and anterior inferior iliac spines.",
+        ratAr: "تُميّز الحديبة الإسكية الجانب الخلفي؛ ويُمنع تماماً كتابة الاختصارات مثل PSIS أو AIIS بل يُكتب الاسم كاملاً لكل شوكة حرقفية." },
+
+      { n: 38, sec: 3390, cat: "lower_limb", src: "[00:56:30 • Lower Limb • Hip Bone Notches, Fossae & Foramen]", ans: "B",
+        opts: [
+          "Greater sciatic notch lies below the ischial spine; lesser lies above it",
+          "Ischial spine separates greater sciatic notch (above) from lesser sciatic notch (below), plus iliac crest, iliac fossa, auricular surface, obturator foramen, and acetabulum",
+          "Obturator foramen is closed by hyaline articular cartilage of the knee",
+          "Auricular surface articulates with the head of the femur"
+        ],
+        q: "Which additional landmarks of the hip bone are emphasized in the lower limb station?",
+        rat: "The ischial spine separates the greater sciatic notch (above) from the lesser sciatic notch (below); also review iliac crest, iliac fossa, auricular surface, ischial tuberosity, obturator foramen, and acetabulum.",
+        ratAr: "تفصل الشوكة الإسكية بين الثلمة الوركية الكبرى (أعلى) والصغرى (أسفل)، مع العرف والحفرة الحرقفية والسطح الأذني والحديبة الإسكية والثقبة السدادة والحُق." },
+
+      { n: 39, sec: 3445, cat: "lower_limb", src: "[00:57:25 • Lower Limb • Pubis & Symphysis Pubis]", ans: "D",
+        opts: [
+          "Superior and inferior pubic rami only; symphysis pubis is a fibrous suture",
+          "Symphysis pubis is a synovial hinge joint between femur and tibia",
+          "Pubic body articulates directly with the sacral promontory",
+          "Superior/inferior pubic rami, body of pubis, and symphysis pubis (secondary cartilaginous joint)"
+        ],
+        q: "Which pubic landmarks and joint classification are tested on the anterior hip bone?",
+        rat: "The pubis includes the superior pubic ramus, inferior pubic ramus, and body of pubis, while the symphysis pubis is a midline secondary cartilaginous joint.",
+        ratAr: "يشمل العظم العاني الفرع العاني العلوي والسفلي وجسم العانة، والارتفاق العاني (Symphysis pubis) نوعه مفصل غضروفي ثانوي." },
+
+      { n: 40, sec: 3530, cat: "lower_limb", src: "[00:58:50 • Lower Limb • Proximal Femur]", ans: "A",
+        opts: [
+          "Head of femur (medial), neck, greater trochanter, and lesser trochanter",
+          "Head of femur (lateral), anatomical neck, greater tubercle, and lesser tubercle",
+          "Head of femur, radial tuberosity, coronoid process, and styloid process",
+          "Head of femur, acromion, glenoid cavity, and coracoid process"
+        ],
+        q: "Which landmarks are highlighted on the upper end of the femur, and which term replaces 'tubercle'?",
+        rat: "The upper femur has a medially directed head, neck, greater trochanter, and lesser trochanter (Dr. Hanan warns not to write 'tubercle' on the femur).",
+        ratAr: "يضم الطرف العلوي للفخذ الرأس (متجه أنسياً)، والعنق، والمدور الكبير (Greater trochanter)، والمدور الصغير (Lesser trochanter) وليس Tubercle." },
+
+      { n: 41, sec: 3614, cat: "lower_limb", src: "[01:00:14 • Lower Limb • Distal Femur Anterior vs Posterior]", ans: "C",
+        opts: [
+          "Anterior has intercondylar notch and popliteal surface; posterior has patellar surface",
+          "Both anterior and posterior surfaces have identical patellar grooves",
+          "Anterior has the patellar surface; posterior has the popliteal surface and intercondylar notch",
+          "Patellar surface lies superior to the greater trochanter"
+        ],
+        q: "How do the anterior and posterior views of the lower femur differ?",
+        rat: "Anteriorly the distal femur displays the patellar surface; posteriorly it displays the popliteal surface and the deep intercondylar notch.",
+        ratAr: "أمامياً يوجد السطح الرضفي (Patellar surface)، وخلفياً يوجد السطح المأبضي والثلمة بين اللقمتين (Intercondylar notch)." },
+
+      { n: 42, sec: 3695, cat: "lower_limb", src: "[01:01:35 • Lower Limb • Femoral Condyles & Adductor Tubercle]", ans: "B",
+        opts: [
+          "Adductor tubercle lies on the lateral epicondyle opposite the head",
+          "Medial & lateral condyles, medial & lateral epicondyles, and adductor tubercle (above medial condyle)",
+          "Medial condyle lies on the lateral side opposite the femoral head",
+          "Only the tibial tuberosity is present on the lower end of the femur"
+        ],
+        q: "Which condylar landmarks are highlighted on the lower femur, and where is the adductor tubercle?",
+        rat: "Using the medial head to orient medial vs. lateral, the distal femur shows medial and lateral condyles, medial and lateral epicondyles, and the adductor tubercle on the medial side.",
+        ratAr: "بالاستدلال بالرأس الأنسي، يضم الطرف السفلي للفخذ اللقمتين الأنسية والوحشية واللقيمتين، وحديبة المقربة (Adductor tubercle) في الجانب الأنسي." },
+
+      { n: 43, sec: 3775, cat: "lower_limb", src: "[01:02:55 • Lower Limb • Tibia & Fibula Orientation]", ans: "D",
+        opts: [
+          "Fibula is medial, so the condyle next to the fibula is the medial condyle",
+          "Write 'lateral condyle' alone without naming the tibia",
+          "Abbreviate the area between the tibial condyles as 'ICA'",
+          "Fibula is lateral, so the adjacent condyle is the lateral condyle of tibia, with intercondylar area between"
+        ],
+        q: "How do you identify medial vs. lateral on the upper tibia, and what is the area between the condyles called?",
+        rat: "Because the fibula is the lateral leg bone, the condyle adjacent to it is the lateral condyle of tibia (and the opposite is medial condyle of tibia); write 'intercondylar area' in full—never 'ICA'.",
+        ratAr: "لأن الشظية وحشية، فاللقمة المجاورة لها هي (Lateral condyle of tibia) والأخرى (Medial condyle of tibia)، وتُكتب المنطقة بينهما كاملة (Intercondylar area) وليس ICA." },
+
+      { n: 44, sec: 3930, cat: "lower_limb", src: "[01:05:30 • Lower Limb • Tibial Tuberosity & Malleoli]", ans: "A",
+        opts: [
+          "Tibia has tibial tuberosity and medial malleolus; fibula has head, neck, and lateral malleolus",
+          "Tibia has lateral malleolus; fibula has medial malleolus and tibial tuberosity",
+          "Write 'medial surface' instead of 'medial malleolus' at the lower end of tibia",
+          "Fibula has neither a head nor a lateral malleolus"
+        ],
+        q: "Which landmarks distinguish the shaft/lower end of the tibia from the fibula?",
+        rat: "The tibia features the tibial tuberosity anteriorly and the medial malleolus distally (never write medial surface); the fibula features a head, neck, and distal lateral malleolus.",
+        ratAr: "تتميز القصبة بالحديبة القصبية (Tibial tuberosity) والكعب الأنسي (Medial malleolus)، بينما تتميز الشظية بالرأس والعنق والكعب الوحشي (Lateral malleolus)." },
+
+      { n: 45, sec: 4010, cat: "lower_limb", src: "[01:06:50 • Lower Limb • Tibiofibular Joints]", ans: "C",
+        opts: [
+          "Glenohumeral joint and sternoclavicular joint",
+          "Atlanto-occipital joint and sacrococcygeal joint",
+          "Superior tibiofibular joint and inferior tibiofibular joint",
+          "Radiocarpal joint and first carpometacarpal joint"
+        ],
+        q: "When the upper or lower articulation between the tibia and fibula is marked, what are their names?",
+        rat: "The two articulations between tibia and fibula are the superior tibiofibular joint (above) and inferior tibiofibular joint (below), both testable for joint type.",
+        ratAr: "المفصلان بين القصبة والشظية هما المفصل الظنبوبي الشظوي العلوي (Superior tibiofibular joint) والسفلي (Inferior tibiofibular joint)." },
+
+      { n: 46, sec: 4175, cat: "lower_limb", src: "[01:09:35 • Lower Limb • Foot Bones & Counting Rule]", ans: "B",
+        opts: [
+          "Count metatarsals and toes 1–5 starting from the little toe",
+          "Talus and calcaneus are key tarsal bones; count metatarsals/toes 1–5 from the big toe",
+          "Scaphoid and lunate are the two largest tarsal bones of the heel",
+          "Foot digits have no phalanges distal to the metatarsal heads"
+        ],
+        q: "Which two large tarsal bones are emphasized in the foot, and from which toe does counting begin?",
+        rat: "Dr. Hanan highlights the talus and calcaneus among the tarsal bones, and emphasizes counting metatarsals and toes 1 to 5 starting from the big toe.",
+        ratAr: "تبرز د. حنان عظمتي الطللي (Talus) والعقبي (Calcaneus)، ويبدأ عدّ الأمشاط والأصابع من 1 إلى 5 من الإصبع الكبير." },
+
+      { n: 47, sec: 4314, cat: "viscera_genital", src: "[01:11:54 • Viscera • Heart Chambers]", ans: "D",
+        opts: [
+          "Only the right ventricle and aortic arch are ever tested on the heart",
+          "Left auricle is the only chamber visible from the anterior aspect",
+          "Atria lie inferior to the ventricles near the diaphragm",
+          "Right atrium, right ventricle, left atrium, and left ventricle"
+        ],
+        q: "Which four cardiac chambers are tested for identification on the anterior heart view?",
+        rat: "Students must identify all four chambers: right atrium, right ventricle, left atrium, and left ventricle.",
+        ratAr: "يُطلب تحديد حجرات القلب الأربع: الأذين الأيمن، البطين الأيمن، الأذين الأيسر، والبطين الأيسر." },
+
+      { n: 48, sec: 4330, cat: "viscera_genital", src: "[01:12:10 • Viscera • Heart Great Vessels & Coronary]", ans: "A",
+        opts: [
+          "Superior vena cava, inferior vena cava, ascending aorta, aortic arch, pulmonary trunk, and right coronary artery",
+          "Internal carotid artery, external jugular vein, and thoracic duct only",
+          "Left gastric artery, splenic vein, and superior mesenteric artery",
+          "Brachial artery, cephalic vein, and basilic vein"
+        ],
+        q: "Which vessels entering, leaving, or coursing on the heart are highlighted for practical spot tests?",
+        rat: "Key heart vessels are the superior vena cava, inferior vena cava, ascending aorta, arch of aorta, pulmonary trunk (main pulmonary artery), and right coronary artery (between right atrium and right ventricle).",
+        ratAr: "الأوعية المطلوبة على القلب هي: الوريد الأجوف العلوي، والوريد الأجوف السفلي، والأورطى الصاعد، وقوس الأورطى، والجذع الرئوي، والشريان التاجي الأيمن." },
+
+      { n: 49, sec: 4445, cat: "viscera_genital", src: "[01:14:05 • Viscera • Pharynx Subdivisions]", ans: "C",
+        opts: [
+          "Fundus, body, and pylorus of the pharynx",
+          "Prostatic, membranous, and penile parts of the pharynx",
+          "Nasopharynx, oropharynx, and laryngopharynx",
+          "Duodenum, jejunum, and ileum of the pharynx"
+        ],
+        q: "When a color-coded sagittal section marks the three divisions of the pharynx, what are their names?",
+        rat: "When the pharynx is divided into three colored segments, identify them as nasopharynx, oropharynx, and laryngopharynx (or write 'pharynx' if shown as one whole tube).",
+        ratAr: "عند تقسيم البلعوم إلى ثلاثة أجزاء ملونة تُسمى: البلعوم الأنفي، والبلعوم الفموي، والبلعوم الحنجري." },
+
+      { n: 50, sec: 4490, cat: "viscera_genital", src: "[01:14:50 • Viscera • Trachea Rings & Lungs]", ans: "B",
+        opts: [
+          "Trachea has 3–5 bony rings; identify individual bronchopulmonary segments",
+          "Trachea has 15–20 cartilaginous rings; identify right lung vs. left lung",
+          "Trachea has 40 complete rings; identify the pleura only",
+          "Trachea length is 6 meters; lungs are identified as upper and lower lungs"
+        ],
+        q: "What question accompanies the trachea, and what level of detail is required on the lungs?",
+        rat: "When the trachea is marked, expect the question 'how many rings?' (answer: 15–20 rings); on the lungs, simply identify 'right lung' vs. 'left lung'.",
+        ratAr: "عند الإشارة إلى القصبة الهوائية يُسأل عن عدد الحلقات (15–20 حلقة)، وفي الرئتين يُكتفى بتمييز الرئة اليمنى من الرئة اليسرى." },
+
+      { n: 51, sec: 4555, cat: "viscera_genital", src: "[01:15:55 • Viscera • Esophagus & Stomach]", ans: "D",
+        opts: [
+          "Esophagus length is 4 cm; stomach has 4 chambers and 4 curvatures",
+          "Esophagus length is 6 m; stomach has no curvatures or ends",
+          "Esophagus length is 10 cm; stomach is identified only by its blood supply",
+          "Esophagus length is 25 cm; stomach has 2 ends, 2 curvatures, and 3 parts"
+        ],
+        q: "What measurement is asked on the esophagus, and what features are reviewed on the stomach?",
+        rat: "The esophagus measures 25 cm in length, and the stomach has 2 ends, 2 curvatures, and 3 parts (fundus, body, pylorus).",
+        ratAr: "طول المريء 25 سم، وللمعدة نهايتان وانحناءان و3 أجزاء (القاع، الجسم، البواب)." },
+
+      { n: 52, sec: 4655, cat: "viscera_genital", src: "[01:17:35 • Viscera • Small Intestine Parts & Lengths]", ans: "A",
+        opts: [
+          "Duodenum = 25 cm; jejunum = 2/5 of 6 m; ileum = 3/5 of 6 m",
+          "Duodenum = 6 m; jejunum = 25 cm; ileum = 1.5 m",
+          "Duodenum = 3/5 of 6 m; jejunum = 25 cm; ileum = 2/5 of 6 m",
+          "Duodenum = 10 cm; jejunum = 4 cm; ileum = 25 cm"
+        ],
+        q: "What are the lengths/proportions of the three parts of the 6-meter small intestine?",
+        rat: "The small intestine measures 6 meters in total: duodenum is 25 cm, jejunum is two-fifths (2/5) of the 6 m length, and ileum is three-fifths (3/5) of the 6 m length.",
+        ratAr: "طول الأمعاء الدقيقة 6 أمتار: الاثنا عشر 25 سم، والصائم خُمسا (2/5) الـ 6 أمتار، واللفائفي ثلاثة أخماس (3/5) الـ 6 أمتار." },
+
+      { n: 53, sec: 4725, cat: "viscera_genital", src: "[01:18:45 • Viscera • Large Intestine Parts, Length & Error]", ans: "C",
+        opts: [
+          "Total length is 6 meters; splenic flexure is called the right colic flexure",
+          "Total length is 25 cm; appendix attaches to the transverse colon",
+          "Total length is 1.5 meters; flexure near the stomach is the left colic flexure",
+          "Total length is 10 cm; cecum is the terminal opening below the rectum"
+        ],
+        q: "What is the total length of the large intestine, and what slide label correction does Dr. Hanan point out?",
+        rat: "The large intestine measures 1.5 meters (cecum + appendix, ascending, right colic flexure, transverse, left colic flexure, descending, pelvic/sigmoid, rectum, anal canal); the flexure near the stomach is the left colic flexure (correcting the slide typo).",
+        ratAr: "طول الأمعاء الغليظة 1.5 متر، والثنية القولونية المجاورة للمعدة هي الثنية القولونية اليسرى (Left colic flexure) تصحيحاً لخطأ الشريحة." },
+
+      { n: 54, sec: 4845, cat: "viscera_genital", src: "[01:20:45 • Viscera • Accessory Digestive Organs]", ans: "B",
+        opts: [
+          "Thymus, spleen, tonsils, and axillary lymph nodes",
+          "Liver, gallbladder, pancreas, and parotid, submandibular & sublingual glands",
+          "Kidneys, ureters, urinary bladder, and urethra",
+          "Testis, epididymis, vas deferens, and seminal vesicle"
+        ],
+        q: "Which accessory digestive organs and three pairs of salivary glands are highlighted for practical identification?",
+        rat: "Students must identify the liver, gallbladder, pancreas, and the three salivary glands: parotid gland, submandibular gland, and sublingual gland.",
+        ratAr: "يُطلب التعرف على الكبد، والمرارة، والبنكرياس، والغدد اللعابية الثلاث: النكفية وتحت الفكية وتحت اللسانية." },
+
+      { n: 55, sec: 4920, cat: "viscera_genital", src: "[01:22:00 • Viscera • Kidneys, Ureters & Bladder]", ans: "D",
+        opts: [
+          "Write 'kidney' or 'ureter' without specifying right or left; ureter is 4 cm",
+          "Ureter length is 1.5 meters and carries urine from bladder to kidney",
+          "Urinary bladder is divided into prostatic, membranous, and penile parts",
+          "Specify right vs. left kidney and right vs. left ureter (ureter length = 25 cm)"
+        ],
+        q: "What must be specified when identifying the kidneys and ureters, and what is the ureter's length?",
+        rat: "Always specify 'right' or 'left' for both the kidney and the ureter (to avoid losing half a mark), and know that the ureter measures 25 cm (matching the esophagus).",
+        ratAr: "يجب تحديد يمين أو يسار لكل من الكلية والحالب (حتى لا تنقص نصف الدرجة)، وطول الحالب 25 سم مثل المريء." },
+
+      { n: 56, sec: 5005, cat: "viscera_genital", src: "[01:23:25 • Viscera • Male vs Female Urethra]", ans: "A",
+        opts: [
+          "Male urethra has prostatic, membranous, and penile parts; female urethra is 4 cm",
+          "Male urethra is 4 cm long; female urethra has prostatic and penile parts",
+          "Both male and female urethras measure 25 cm in length",
+          "Write 'urethra' alone in the female diagram without specifying 'female urethra'"
+        ],
+        q: "How are the male and female urethras tested in the urinary station?",
+        rat: "In the male, identify prostatic, membranous, and penile urethra and their lengths; in the female, write 'female urethra' (not urethra alone) with a length of 4 cm.",
+        ratAr: "في الذكر نحدد أجزاء الإحليل (البروستاتي، الغشائي، القضيبي) وأطوالها، وفي الأنثى نكتب (Female urethra) كاملة وطولها 4 سم." },
+
+      { n: 57, sec: 5065, cat: "viscera_genital", src: "[01:24:25 • Viscera • Male Genital Organs]", ans: "C",
+        opts: [
+          "Ovary, uterine tube, uterus, and vagina",
+          "Cecum, appendix, rectum, and anal canal",
+          "Testis, epididymis, vas deferens, seminal vesicle, and prostate",
+          "Parotid, submandibular, sublingual, and thyroid glands"
+        ],
+        q: "Which five structures are highlighted across the two male genital diagrams?",
+        rat: "The male genital diagrams highlight the testis, epididymis, vas deferens, seminal vesicle, and prostate (alongside the urinary bladder).",
+        ratAr: "تبرز رسومات الجهاز التناسلي الذكري: الخصية، البربخ، الوعاء الناقل، الحويصلة المنوية، والبروستاتا." },
+
+      { n: 58, sec: 5135, cat: "viscera_genital", src: "[01:25:35 • Viscera • Female Genital Organs & Lengths]", ans: "B",
+        opts: [
+          "Write 'fundus' alone on the uterus; uterine tube length is 25 cm",
+          "Uterine (fallopian) tube (10 cm), ovary, uterus (fundus of uterus, body, cervix), and vagina",
+          "Ovary measures 25 cm; uterine tube is divided into prostatic and penile parts",
+          "Uterus has no cervix and opens directly into the urinary bladder"
+        ],
+        q: "Which female genital structures, measurements, and naming rules are emphasized?",
+        rat: "Identify uterine/fallopian tube (length = 10 cm), ovary, uterus—specifying 'fundus of uterus', 'body of uterus', and 'cervix'—and vagina (anterior wall 7.5 cm, posterior wall 10 cm).",
+        ratAr: "يُطلب تحديد قناة فالوب/الرحمية (طولها 10 سم)، والمبيض، وأجزاء الرحم مع ذكر اسم العضو (Fundus of uterus, Body of uterus, Cervix)، والمهبل." },
+
+      { n: 59, sec: 5270, cat: "viscera_genital", src: "[01:27:50 • Practical Rules • Station Box & Conduct]", ans: "D",
+        opts: [
+          "Write extra notes in the outer margins outside your station square",
+          "Start answering in Box 1 even if you begin sitting at Station 3",
+          "Write small reminders on your hand or desk before rotation starts",
+          "Write strictly inside the box matching your station number and never mark hands/desks"
+        ],
+        q: "Which exam-room conduct rules are essential so your answers are graded and you avoid penalties?",
+        rat: "Only text written inside the box matching your current station number is scanned/graded; writing outside the box is ignored, and writing on hands, desks, or images triggers a cheating report.",
+        ratAr: "تُصحح الإجابات المكتوبة داخل المربع المطابق لرقم محطتك فقط (وما خارج المربع لا يُصحح)، ويُمنع تماماً الكتابة على اليد أو الديسك أو الصور." },
+
+      { n: 60, sec: 5395, cat: "viscera_genital", src: "[01:29:55 • Practical Rules • Rest Tables & Station Rotation]", ans: "A",
+        opts: [
+          "Use rest tables calmly to review answers and neatness, and move immediately on 'Shift'",
+          "Stay at your previous table after 'Shift' is called to finish writing",
+          "Discuss answers loudly with neighbors during rest stations",
+          "Leave blank boxes whenever you feel slightly nervous"
+        ],
+        q: "How should students use rest stations and respond when 'Shift' is announced?",
+        rat: "Move promptly when 'Shift' is called so you do not take your classmate's time, and use rest stations calmly to check station numbers, handwriting, and box boundaries.",
+        ratAr: "تحرك فور سماع كلمة (Shift) حتى لا تضيع وقت زميلك، واستغل ترابيزات الراحة بهدوء لمراجعة أرقام المحطات ووضوح الخط داخل المربعات." },
+
+      { n: 61, sec: 455, cat: "axial_skull", src: "[00:07:35 • General Rule • Organ & Bone Prefix]", ans: "C",
+        opts: [
+          "Only write the bone name for the femur and omit it for all other bones",
+          "Never write the organ name on heart, lung, or uterus diagrams",
+          "Always write the bone or organ name first before or with the marked feature",
+          "Write the station number inside the feature name on every line"
+        ],
+        q: "What golden rule applies from first year through third year whenever identifying a labeled feature?",
+        rat: "Dr. Hanan stresses writing the name of the bone or organ first/together with the feature (e.g., sternum → manubrium; uterus → fundus of uterus).",
+        ratAr: "تؤكد د. حنان على كتابة اسم العظمة أو العضو أولاً أو مع العلامة في كل محطات العملي." },
+
+      { n: 62, sec: 615, cat: "axial_skull", src: "[00:10:15 • Ribs • First 7 vs 8–10 vs 11–12]", ans: "B",
+        opts: [
+          "First 7 ribs are floating ribs; ribs 8–12 are true ribs",
+          "First 7 ribs are true ribs; ribs 8–10 follow them, and 11–12 are the last two ribs",
+          "Only ribs 11 and 12 articulate anteriorly with the manubrium",
+          "Rib 1 is located inferior to the 12th thoracic vertebra"
+        ],
+        q: "How does Dr. Hanan distinguish the rib groups on the anterior thoracic cage diagram?",
+        rat: "The upper 7 ribs are true ribs, followed by ribs 8, 9, and 10, while ribs 11 and 12 are the last two ribs.",
+        ratAr: "الأضلاع السبعة الأولى أضلاع حقيقية، يليها الأضلاع 8 و9 و10، ثم الضلعان 11 و12." },
+
+      { n: 63, sec: 845, cat: "axial_skull", src: "[00:14:05 • Vertebral Column • End-of-Section Quizzes]", ans: "D",
+        opts: [
+          "End-of-section quiz slides are decorative and never appear in exams",
+          "Only uncolored line drawings from outside the course are tested",
+          "Quiz slides test biochemical pathways rather than bone names",
+          "End-of-section quiz slides are high-yield and should be practiced thoroughly"
+        ],
+        q: "What does Dr. Hanan say about the quiz slides placed at the end of each practical section?",
+        rat: "She explicitly notes that the review quiz slides at the end of sections (such as vertebrae and upper limb) are important and should be studied.",
+        ratAr: "تنبه د. حنان إلى أن شرائح الكويزات الموجودة في نهاية السكاشن مهمة جداً وينبغي التدرب عليها." },
+
+      { n: 64, sec: 950, cat: "axial_skull", src: "[00:15:50 • Skull • Bregma vs Lambda]", ans: "A",
+        opts: [
+          "Bregma is at the coronal–sagittal junction; lambda is at the sagittal–lambdoid junction",
+          "Bregma is on the mandible; lambda is on the xiphoid process",
+          "Bregma is at the lambdoid suture; lambda is at the coronal suture",
+          "Both bregma and lambda are foramina on the inferior skull base"
+        ],
+        q: "Where are bregma and lambda located on the superior skull view?",
+        rat: "Bregma marks the meeting of the coronal and sagittal sutures anteriorly, while lambda marks the meeting of the sagittal and lambdoid sutures posteriorly.",
+        ratAr: "تقع البريجما (Bregma) عند التقاء الدرز الإكليلي والسهمي، بينما تقع اللامدا (Lambda) عند التقاء الدرز السهمي واللامي." },
+
+      { n: 65, sec: 1185, cat: "axial_skull", src: "[00:19:45 • Mandible • Mental vs Mandibular Foramen]", ans: "C",
+        opts: [
+          "Mental foramen is on the inner ramus; mandibular foramen is on the outer chin",
+          "Both foramina are located on the superior border of the nasal bone",
+          "Mental foramen is on the outer body; mandibular foramen is on the inner ramus",
+          "Neither foramen is visible on standard mandible specimens"
+        ],
+        q: "How do the locations of the mental foramen and mandibular foramen differ on the mandible?",
+        rat: "The mental foramen opens on the external (anterolateral) surface of the mandibular body, whereas the mandibular foramen opens on the internal (medial) aspect of the ramus.",
+        ratAr: "تقع الثقبة الذقنية (Mental foramen) على السطح الخارجي لجسم الفك، بينما تقع الثقبة الفكية السفلية (Mandibular foramen) على السطح الداخلي للرأد." },
+
+      { n: 66, sec: 1480, cat: "upper_limb", src: "[00:24:40 • Upper Limb • Clavicle Ends Synonyms]", ans: "B",
+        opts: [
+          "Acromial end = medial end; sternal end = lateral end",
+          "Acromial end = lateral end; sternal end = medial end",
+          "Both ends of the clavicle articulate with the head of the humerus",
+          "Subclavian groove lies on the superior subcutaneous surface of the clavicle"
+        ],
+        q: "Which directional terms correspond to the acromial end and sternal end of the clavicle?",
+        rat: "Dr. Hanan notes that acromial end = lateral end and sternal end = medial end; either pair is accepted.",
+        ratAr: "توضح د. حنان أن النهاية الأخرمية هي النهاية الوحشية (Lateral end) والنهاية القصية هي النهاية الأنسية (Medial end)." },
+
+      { n: 67, sec: 1750, cat: "upper_limb", src: "[00:29:10 • Upper Limb • Scapula Fossae & Spine]", ans: "D",
+        opts: [
+          "Write 'supraspinous' alone without adding 'fossa' or 'surface'",
+          "Spine of scapula lies on the anterior costal surface facing the ribs",
+          "Subscapular fossa lies superior to the spine of the scapula",
+          "Spine divides posterior scapula into supraspinous and infraspinous fossae/surfaces"
+        ],
+        q: "How does the spine of the scapula organize the posterior scapular landmarks?",
+        rat: "On the dorsal scapula, the spine separates the supraspinous fossa/surface above from the infraspinous fossa/surface below.",
+        ratAr: "يقسم شوك لوح الكتف السطح الخلفي إلى حفرة/سطح فوق الشوكة (Supraspinous) وحفرة/سطح تحت الشوكة (Infraspinous)." },
+
+      { n: 68, sec: 2010, cat: "upper_limb", src: "[00:33:30 • Upper Limb • Humerus Mnemonic]", ans: "A",
+        opts: [
+          "Lateral side meets radius head ('head wears a cap' → capitulum lateral, trochlea medial)",
+          "Medial side meets radius head ('trochlea lateral, capitulum medial')",
+          "Humerus head faces laterally toward the deltoid tuberosity",
+          "Olecranon fossa lies on the anterior shaft above the surgical neck"
+        ],
+        q: "Which memory aid does Dr. Hanan share to remember that the capitulum is lateral?",
+        rat: "The radius is lateral and its head meets the capitulum ('the head wears a cap' → capitulum is lateral, while trochlea is medial).",
+        ratAr: "الكعبرة وحشية ورأسها يقابل الرؤيس (Capitulum)، لذا يكون الرؤيس وحشياً والبكرة (Trochlea) أنسية." },
+
+      { n: 69, sec: 2355, cat: "upper_limb", src: "[00:39:15 • Upper Limb • Process vs Fossa Rule]", ans: "C",
+        opts: [
+          "Fossa means a sharp bony spine; process means a deep articular socket",
+          "Olecranon fossa and olecranon process can be used interchangeably",
+          "Fossa is a hollow/depression (on humerus); process is a projection (on ulna)",
+          "Coronoid process is a depression on the posterior surface of the femur"
+        ],
+        q: "Why does Dr. Hanan penalize swapping 'fossa' and 'process' on the elbow bones?",
+        rat: "Scientifically, a fossa is a cavity/depression (olecranon fossa on humerus), whereas a process is a bony projection (olecranon process on ulna).",
+        ratAr: "علمياً، الفصّة (Fossa) تجويف (في العضد)، بينما الناتئ (Process) بروز عظمي (في الزند)، فلا يصح الخلط بينهما." },
+
+      { n: 70, sec: 2415, cat: "upper_limb", src: "[00:40:15 • Upper Limb • Radial Notch of Ulna]", ans: "B",
+        opts: [
+          "Radial notch is located on the lateral side of the radius",
+          "Radial notch of ulna is the socket on the ulna that receives the head of radius",
+          "Radial notch is the large hook-shaped notch gripping the trochlea",
+          "Radial notch is located on the distal end of the fibula"
+        ],
+        q: "Why is the socket on the upper ulna named 'radial notch of ulna'?",
+        rat: "It is named after its 'guest'—the head of the radius that articulates there—so always write 'radial notch of ulna'.",
+        ratAr: "سُمّيت الثلمة الكعبرية للزند (Radial notch of ulna) نسبة إلى الكعبرة التي تتمفصل معها في هذا الموضع." },
+
+      { n: 71, sec: 2705, cat: "upper_limb", src: "[00:45:05 • Upper Limb • Top Three Carpal Bones]", ans: "D",
+        opts: [
+          "Pisiform, hamate, and trapezoid are the only carpal bones in the wrist",
+          "Calcaneus, talus, and cuboid are the three largest carpal bones",
+          "Capitate, pisiform, and triquetrum articulate directly with the radius",
+          "Scaphoid, lunate, and trapezium are especially emphasized among the carpals"
+        ],
+        q: "Which three carpal bones does Dr. Hanan single out as the most prominent/important for exams?",
+        rat: "Among the eight carpal bones, she highlights scaphoid, lunate, and trapezium ('سلوى لازم تكسب') as the most frequently tested.",
+        ratAr: "من بين عظام الرسغ الثمانية تركز د. حنان بشكل خاص على: الزورقي (Scaphoid) والهلالي (Lunate) والمربعي (Trapezium)." },
+
+      { n: 72, sec: 3315, cat: "lower_limb", src: "[00:55:15 • Lower Limb • Hip Bone Iliac Spines Naming]", ans: "A",
+        opts: [
+          "Posterior/anterior + superior/inferior + iliac spine (all four words written in full)",
+          "Two-letter initials such as PS or AI followed by the station number",
+          "Upper spine and lower spine without mentioning anterior, posterior, or iliac",
+          "Greater trochanter and lesser trochanter of the iliac crest"
+        ],
+        q: "What four-word structure must be written when any iliac spine on the hip bone is pinned?",
+        rat: "Write all four words in full: (Anterior or Posterior) + (Superior or Inferior) + Iliac + Spine—never abbreviations.",
+        ratAr: "يجب كتابة الاسم الرباعي كاملاً لكل شوكة حرقفية (أمامية/خلفية + علوية/سفلية + حرقفية + شوكة) دون اختصار." },
+
+      { n: 73, sec: 3655, cat: "lower_limb", src: "[01:00:55 • Lower Limb • Femur Whole Bone in Exam]", ans: "C",
+        opts: [
+          "Only the isolated condyles are shown without the upper femur",
+          "Femoral condyles are identified by the color of the pin alone",
+          "The full femur including its medial head is shown so you can tell medial vs. lateral",
+          "The patellar surface is used to distinguish the proximal femoral neck"
+        ],
+        q: "How does Dr. Hanan ensure first-year students can distinguish medial vs. lateral femoral condyles?",
+        rat: "She notes that the whole femur (including the medially directed head) is shown rather than an isolated lower end so students can orient medial vs. lateral.",
+        ratAr: "توضح د. حنان أنه يتم عرض عظمة الفخذ كاملة (شاملة الرأس الأنسي) لكي يتمكن الطالب من تمييز الجانب الأنسي من الوحشي." },
+
+      { n: 74, sec: 3915, cat: "lower_limb", src: "[01:05:15 • Lower Limb • Medial Malleolus Specificity]", ans: "B",
+        opts: [
+          "Write 'medial surface' on the lower end of the tibia",
+          "Write 'medial malleolus' (not medial surface) when the lower medial projection of tibia is marked",
+          "Write 'lateral malleolus' on the medial side of the tibia",
+          "Write 'styloid process of tibia' on the lower end of the tibia"
+        ],
+        q: "When a circle or arrow marks the lower medial prominence of the full tibia, what is the exact term?",
+        rat: "Write 'medial malleolus'—Dr. Hanan explicitly warns against writing 'medial surface'.",
+        ratAr: "يُكتب (Medial malleolus)، وتُحذّر د. حنان من كتابة (Medial surface)." },
+
+      { n: 75, sec: 4165, cat: "lower_limb", src: "[01:09:25 • Lower Limb • Foot vs Hand Identification]", ans: "D",
+        opts: [
+          "Count foot digits from the fifth toe because the big toe is lateral",
+          "Identify the calcaneus as the proximal phalanx of the thumb",
+          "Treat metatarsal bones and metacarpal bones as identical terms",
+          "Distinguish foot (talus, calcaneus, metatarsals from big toe) from hand (carpals, metacarpals from thumb)"
+        ],
+        q: "What key contrast prevents confusing foot bones with hand bones during practical stations?",
+        rat: "Verify whether the specimen is hand (carpals + metacarpals counted from thumb) or foot (talus/calcaneus + metatarsals counted from big toe).",
+        ratAr: "تأكد أولاً هل الصورة لليد (عظام الرسغ والأمشاط من الإبهام) أم للقدم (الطللي والعقبي والأمشاط من الإصبع الكبير)." },
+
+      { n: 76, sec: 4370, cat: "viscera_genital", src: "[01:12:50 • Viscera • Right Coronary Artery Location]", ans: "A",
+        opts: [
+          "In the groove between the right atrium and the right ventricle",
+          "Inside the lumen of the superior vena cava above the aortic arch",
+          "Between the left lung and the thoracic vertebral column",
+          "Along the lesser curvature of the stomach near the pylorus"
+        ],
+        q: "Where do you spot the right coronary artery on the anterior view of the heart?",
+        rat: "Look for the red arterial vessel coursing in the groove between the right atrium and the right ventricle.",
+        ratAr: "يظهر الشريان التاجي الأيمن (Right coronary artery) في الأخدود الفاصل بين الأذين الأيمن والبطين الأيمن." },
+
+      { n: 77, sec: 4510, cat: "viscera_genital", src: "[01:15:10 • Viscera • Pharynx Whole vs Parts]", ans: "C",
+        opts: [
+          "Always list all 33 vertebrae whenever the pharynx is marked",
+          "Write 'trachea' whenever the tube posterior to the nasal/oral cavities is marked",
+          "Write 'pharynx' when shown as one whole tube, or name naso-/oro-/laryngopharynx when divided",
+          "Write 'esophagus' for the region above the soft palate"
+        ],
+        q: "How do you decide whether to write 'pharynx' or one of its three subdivisions?",
+        rat: "If the diagram color-codes the three parts, write nasopharynx, oropharynx, or laryngopharynx; if shown as a single unsegmented tube above the esophagus, write 'pharynx'.",
+        ratAr: "إذا قُسّم البلعوم إلى ثلاثة أجزاء ملونة نكتب اسم الجزء (أنفي/فموي/حنجري)، وإذا جاء كأنبوب واحد قبل المريء نكتب (Pharynx)." },
+
+      { n: 78, sec: 4795, cat: "viscera_genital", src: "[01:19:55 • Viscera • Length of Structure Question]", ans: "B",
+        opts: [
+          "Write 25 cm whenever any part of the colon is marked",
+          "When 'length of this structure' is asked on any colon segment, write 1.5 meters (total large intestine)",
+          "Write 6 meters for the ascending colon and 4 cm for the rectum",
+          "Leave the length blank because colon segments have no recorded length"
+        ],
+        q: "If a pin marks the ascending or transverse colon and asks 'length of this structure', what is the expected answer?",
+        rat: "Dr. Hanan clarifies that 'length of this structure' refers to the whole large intestine, which measures 1.5 meters.",
+        ratAr: "توضح د. حنان أن السؤال عن طول هذا التركيب على أي جزء من القولون يُقصد به طول الأمعاء الغليظة كاملة وهو 1.5 متر." },
+
+      { n: 79, sec: 4975, cat: "viscera_genital", src: "[01:22:55 • Viscera • Shared 25 cm Length Rule]", ans: "D",
+        opts: [
+          "Female urethra, uterine tube, and large intestine all measure 25 cm",
+          "Small intestine, trachea, and male urethra all measure 25 cm",
+          "Vagina, anal canal, and ascending aorta all measure 25 cm",
+          "Esophagus, duodenum, and ureter each measure 25 cm in length"
+        ],
+        q: "Which three tubular structures share the exact same 25 cm length highlighted in the revision?",
+        rat: "Dr. Hanan points out the helpful memory link that the esophagus, duodenum, and ureter each measure 25 cm.",
+        ratAr: "تربط د. حنان لتسهيل الحفظ أن كلاً من المريء والاثني عشر والحالب يبلغ طوله 25 سم." },
+
+      { n: 80, sec: 5185, cat: "viscera_genital", src: "[01:26:25 • Viscera • Vaginal Wall Lengths]", ans: "A",
+        opts: [
+          "Anterior wall = 7.5 cm; posterior wall = 10 cm",
+          "Anterior wall = 25 cm; posterior wall = 4 cm",
+          "Anterior wall = 4 cm; posterior wall = 1.5 m",
+          "Anterior wall = 6 m; posterior wall = 25 cm"
+        ],
+        q: "Which lengths are noted for the anterior and posterior walls of the vagina?",
+        rat: "Consistent with embryology/anatomy, the anterior vaginal wall measures 7.5 cm and the posterior vaginal wall measures 10 cm.",
+        ratAr: "يبلغ طول الجدار الأمامي للمهبل 7.5 سم، بينما يبلغ طول الجدار الخلفي 10 سم." }
+    ];
+
+    const PRACTICAL_MCQS = BALANCED_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+
+    const PRACTICAL_ESSAYS = [
+      { n: 1, sec: 195, cat: "axial_skull", src: "[00:03:15 • Essay • Practical Rules & Exam Conduct]", q: "Summarize Dr. Hanan Elgendi's core instructions for preparing for and taking the anatomy practical exam.", ansHtml: `<ul>
+        <li><strong>Preparation &amp; Station Format:</strong> Start studying early; expect 5 stations (5 marks each, ~4–5 labeled items per station) answered in writing inside your assigned station box.</li>
+        <li><strong>Accuracy &amp; Conduct:</strong> Write legible full names rather than unapproved abbreviations (such as IC or PSIS/AIIS), never write on hands/desks/images, stay calm, and match your station number.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص السؤال تعليمات د. حنان للمذاكرة المبكرة ونظام المحطات الخمس، والكتابة داخل المربع المخصص، وتجنب الاختصارات غير المعتمدة والالتزام بهدوء اللجنة.</div>` },
+
+      { n: 2, sec: 430, cat: "axial_skull", src: "[00:07:10 • Essay • Sternum & Sternal Angle]", q: "List the parts of the sternum and state the identification vs. anatomical level of the manubriosternal and xiphisternal junctions.", ansHtml: `<ul>
+        <li><strong>Parts of Sternum:</strong> Manubrium, body, and xiphoid process (identifying the sternum alongside the feature).</li>
+        <li><strong>Junctions &amp; Levels:</strong> Manubriosternal junction (sternal angle) lies at the level of the 2nd costal cartilage; xiphisternal junction is also tested for both identification and level.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعدد أجزاء القص (القبضة، الجسم، الناتئ الخنجري) ويوضح الفرق بين تحديد زاوية القص ومستواها عند الغضروف الضلعي الثاني.</div>` },
+
+      { n: 3, sec: 580, cat: "axial_skull", src: "[00:09:40 • Essay • Ribs & Typical Rib Landmarks]", q: "Identify key rib numbers/groups and typical rib landmarks highlighted in the practical revision.", ansHtml: `<ul>
+        <li><strong>Key Ribs:</strong> 1st rib (above), ribs 8–10 (following the first 7 true ribs), and ribs 11–12.</li>
+        <li><strong>Typical Rib Features:</strong> Always write 'typical rib' first, then specify posterior end, anterior end, or costal groove.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يبرز الأضلاع المميزة (الأول، 8–10، 11–12) وعلامات الضلع النموذجي (النهاية الخلفية، النهاية الأمامية، والميزاب الضلعي).</div>` },
+
+      { n: 4, sec: 695, cat: "axial_skull", src: "[00:11:35 • Essay • Vertebral Column & Sacrococcygeal Joint]", q: "Summarize vertebral column regions/counts, special cervical vertebrae, lumbar features, and the sacrococcygeal joint.", ansHtml: `<ul>
+        <li><strong>Regions &amp; Special Vertebrae:</strong> Cervical (7), thoracic (12), lumbar (5), sacrum, and coccyx; 1st cervical = atlas, 2nd cervical = axis (plus typical cervical).</li>
+        <li><strong>Lumbar &amp; Sacrococcygeal Joint:</strong> State 'lumbar vertebra' first, then spine, transverse process, superior/transverse articular processes, or body; the joint between sacrum and coccyx is a secondary cartilaginous joint.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص أقسام العمود الفقري وأعدادها والأطلس والمحور وعلامات الفقرة القطنية ونوع المفصل العجزي العصعصي (غضروفي ثانوي).</div>` },
+
+      { n: 5, sec: 925, cat: "axial_skull", src: "[00:15:25 • Essay • Skull & Mandible Landmarks]", q: "List the major sutures, skull landmarks, and mandible features emphasized in the skull section.", ansHtml: `<ul>
+        <li><strong>Skull:</strong> Coronal, sagittal, and lambdoid sutures; bregma &amp; lambda; frontal, parietal, occipital, nasal, zygomatic, and maxillary bones; external occipital protuberance; pterion; mastoid process.</li>
+        <li><strong>Mandible:</strong> Ramus, angle of mandible, body, oblique line, mental foramen (outer), mandibular foramen (inner), condylar process/head of mandible, and coronoid process.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعدد دروز الجمجمة وعلاماتها (البريجما واللامدا والبتريون والنتوء القذالي الخارجي والخشائي) وعلامات الفك السفلي.</div>` },
+
+      { n: 6, sec: 1410, cat: "upper_limb", src: "[00:23:30 • Essay • Clavicle & Shoulder Girdle Joints]", q: "Summarize clavicle landmarks and the classifications of the sternoclavicular and acromioclavicular joints.", ansHtml: `<ul>
+        <li><strong>Clavicle:</strong> Acromial (lateral) end, sternal (medial) end, and subclavian groove.</li>
+        <li><strong>Joints:</strong> Sternoclavicular joint = synovial saddle joint; acromioclavicular joint = synovial plane joint.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص علامات الترقوة ونوع المفصل القصي الترقوي (زلالي سرجي) والأخرمي الترقوي (زلالي مسطح).</div>` },
+
+      { n: 7, sec: 1645, cat: "upper_limb", src: "[00:27:25 • Essay • Scapula & Humerus Landmarks]", q: "Summarize key spot landmarks of the scapula and humerus, including fossa vs. process and capitulum vs. trochlea.", ansHtml: `<ul>
+        <li><strong>Scapula:</strong> Spine, acromion, supraspinous/infraspinous/subscapular/coracoid fossae, and glenoid cavity.</li>
+        <li><strong>Humerus:</strong> Head (medial; related joint type = ball-and-socket), anatomical &amp; surgical necks, greater &amp; lesser tubercles, capitulum (lateral, with radius), trochlea (medial, with ulna), medial/lateral epicondyles, and olecranon fossa (fossa = hollow).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص علامات اللوح والعضد مع التفريق بين الحفرة والنتوء وتمييز الرؤيس (Capitulum) عن البكرة (Trochlea).</div>` },
+
+      { n: 8, sec: 2240, cat: "upper_limb", src: "[00:37:20 • Essay • Radius, Ulna & Hand]", q: "Summarize radius and ulna features, carpal bones, and metacarpal/phalangeal counting in the hand.", ansHtml: `<ul>
+        <li><strong>Radius &amp; Ulna:</strong> Radius has head, neck, radial tuberosity, and styloid process; ulna has olecranon process, trochlear notch, coronoid process, radial notch of ulna, distal head, and styloid process (always name the bone).</li>
+        <li><strong>Hand:</strong> 8 carpal bones (scaphoid, lunate, triquetrum, pisiform, trapezium, trapezoid, capitate, hamate); count metacarpals 1–5 from thumb; thumb has 2 phalanges while digits 2–5 have 3 phalanges.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص علامات الكعبرة والزند وعظام الرسغ الثمانية وقواعد عدّ الأمشاط والسلاميات في اليد.</div>` },
+
+      { n: 9, sec: 3095, cat: "lower_limb", src: "[00:51:35 • Essay • Sacrum & Hip Bone]", q: "Summarize sacrum and hip bone landmarks, sciatic notches, symphysis pubis, and full-name rules.", ansHtml: `<ul>
+        <li><strong>Sacrum:</strong> Promontory, ala, anterior/posterior sacral foramina, sacral canal, and sacral hiatus; sacrococcygeal joint = secondary cartilaginous.</li>
+        <li><strong>Hip Bone:</strong> Posterior/anterior superior &amp; inferior iliac spines (written in full without abbreviations), iliac crest &amp; fossa, auricular surface, ischial spine &amp; tuberosity, greater/lesser sciatic notches, obturator foramen, acetabulum, and symphysis pubis (secondary cartilaginous).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص علامات العجز وعظمة الورك والثلمتين الوركيتين والارتفاق العاني مع التأكيد على كتابة الأسماء كاملة دون اختصارات.</div>` },
+
+      { n: 10, sec: 3525, cat: "lower_limb", src: "[00:58:45 • Essay • Femur, Tibia, Fibula & Foot]", q: "Compare key features of the femur, tibia, fibula, and foot (including anterior vs. posterior lower femur and counting rule).", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Bone / Region</th><th>Key Practical Features &amp; Rules</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Femur</strong></td><td>Head, neck, greater &amp; lesser trochanters; lower end has patellar surface anteriorly, popliteal surface &amp; intercondylar notch posteriorly, medial/lateral condyles &amp; epicondyles, and adductor tubercle.</td></tr>
+          <tr><td><strong>Tibia &amp; Fibula</strong></td><td>Tibia: medial &amp; lateral condyles (fibula marks lateral), intercondylar area (write full name, not ICA), tibial tuberosity, medial malleolus. Fibula: head, neck, lateral malleolus; superior &amp; inferior tibiofibular joints.</td></tr>
+          <tr><td><strong>Foot</strong></td><td>Talus and calcaneus; count metatarsals/digits 1–5 starting from the big toe.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> مقارنة بين أبرز علامات الفخذ والقصبة والشظية والقدم وقاعدة العد من الإصبع الكبير.</div>` },
+
+      { n: 11, sec: 4314, cat: "viscera_genital", src: "[01:11:54 • Essay • Heart & Respiratory Practicals]", q: "List the heart chambers/vessels and respiratory landmarks/measurements emphasized in the practical revision.", ansHtml: `<ul>
+        <li><strong>Heart:</strong> Right atrium, right ventricle, left atrium, left ventricle, SVC, IVC, ascending aorta, aortic arch, pulmonary trunk, and right coronary artery.</li>
+        <li><strong>Respiratory:</strong> Pharynx parts (naso-, oro-, laryngopharynx), trachea (15–20 rings), and right vs. left lung identification.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعدد علامات القلب والأوعية الكبرى والتاجي الأيمن، وأجزاء البلعوم وحلقات القصبة (15–20) وتمييز الرئة اليمنى واليسرى.</div>` },
+
+      { n: 12, sec: 4555, cat: "viscera_genital", src: "[01:15:55 • Essay • GIT Practicals & Lengths]", q: "Summarize the GIT organs, lengths/proportions, and large intestine parts emphasized in the practical revision.", ansHtml: `<ul>
+        <li><strong>Upper &amp; Small Intestine:</strong> Pharynx, esophagus (25 cm), stomach (2 ends, 2 curvatures, 3 parts), and small intestine (6 m: duodenum 25 cm, jejunum 2/5, ileum 3/5).</li>
+        <li><strong>Large Intestine &amp; Glands:</strong> Large intestine (1.5 m from cecum/appendix to anal canal, noting left colic flexure slide correction), liver, gallbladder, pancreas, and parotid, submandibular &amp; sublingual salivary glands.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص أطوال ونسب الجهاز الهضمي وأجزاء الأمعاء الغليظة والكبد والمرارة والبنكرياس والغدد اللعابية الثلاث.</div>` },
+
+      { n: 13, sec: 4920, cat: "viscera_genital", src: "[01:22:00 • Essay • Urinary Practicals & Lengths]", q: "Summarize urinary structures, right/left specification, and key lengths in the practical review.", ansHtml: `<ul>
+        <li><strong>Kidneys, Ureters &amp; Bladder:</strong> Specify right and left kidneys and ureters (ureter length = 25 cm), and identify the urinary bladder.</li>
+        <li><strong>Urethra:</strong> Male urethra parts (prostatic, membranous, penile) and female urethra (write 'female urethra' in full; length = 4 cm).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص أعضاء الجهاز البولي وتحديد اليمين واليسار وطول الحالب (25 سم) وأجزاء إحليل الذكر وطول إحليل الأنثى (4 سم).</div>` },
+
+      { n: 14, sec: 5065, cat: "viscera_genital", src: "[01:24:25 • Essay • Male & Female Genital Practicals]", q: "List the male and female genital structures and key measurements emphasized in the practical revision.", ansHtml: `<ul>
+        <li><strong>Male Genital:</strong> Testis, epididymis, vas deferens, seminal vesicle, and prostate.</li>
+        <li><strong>Female Genital:</strong> Uterine/fallopian tube (10 cm), ovary, uterus (specify fundus of uterus, body of uterus, cervix), and vagina (anterior wall 7.5 cm, posterior wall 10 cm).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعدد تراكيب الجهاز التناسلي الذكري والأنثوي مع طول قناة فالوب (10 سم) وتحديد أجزاء الرحم بدقة (مثل fundus of uterus).</div>` },
+
+      { n: 15, sec: 4975, cat: "viscera_genital", src: "[01:22:55 • Essay • Master Table of Practical Lengths & Counts]", q: "Compile all practical measurements and numerical counts mentioned across Dr. Hanan's revision into one quick-reference table.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Structure</th><th>Exact Number / Measurement</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Vertebrae</strong></td><td>Cervical 7 • Thoracic 12 • Lumbar 5</td></tr>
+          <tr><td><strong>Trachea</strong></td><td>15–20 cartilaginous rings</td></tr>
+          <tr><td><strong>25 cm Trio</strong></td><td>Esophagus = 25 cm • Duodenum = 25 cm • Ureter = 25 cm</td></tr>
+          <tr><td><strong>Intestines</strong></td><td>Small intestine = 6 m (Jejunum 2/5, Ileum 3/5) • Large intestine = 1.5 m</td></tr>
+          <tr><td><strong>Female Urethra &amp; Genital</strong></td><td>Female urethra = 4 cm • Uterine tube = 10 cm • Vagina = 7.5 cm ant / 10 cm post</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> جدول تجميعي لكل الأرقام والأطوال المطلوبة في امتحان العملي للمراجعة السريعة.</div>` },
+
+      { n: 16, sec: 5270, cat: "axial_skull", src: "[01:27:50 • Essay • Common Practical Mistakes to Avoid]", q: "List the top naming and formatting mistakes Dr. Hanan warned students against so they do not lose easy marks.", ansHtml: `<ul>
+        <li><strong>Omitting Bone/Organ or Side:</strong> Writing 'head', 'styloid process', 'fundus', 'kidney', or 'ureter' without specifying which bone/organ or right vs. left.</li>
+        <li><strong>Abbreviations &amp; Wrong Terms:</strong> Writing 'IC', 'PSIS', 'AIIS', 'medial surface' instead of 'medial malleolus', 'tubercle' instead of 'trochanter' on femur, or swapping 'fossa' and 'process'.</li>
+        <li><strong>Box &amp; Station Errors:</strong> Writing outside your assigned station box or starting in the wrong station number.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يجمع أبرز الأخطاء الشائعة التي نبهت د. حنان لتجنبها حفاظاً على الدرجات.</div>` }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale-en"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+              <p class="rationale-ar"><strong>سبب الاختيار:</strong> ${escapeHtml(item.ratAr)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = PRACTICAL_ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(PRACTICAL_MCQS);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function handleViewChange() {
+      const select = document.getElementById('viewFilter');
+      if (select.value === 'chrono') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        solvedSet.clear();
+        allVisible = false;
+        document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+        displayedMcqs = PRACTICAL_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+        select.value = 'all';
+        renderAll();
+        playCorrectSound();
+        return;
+      }
+      applyFilter();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+      const mcqCats = ['axial_skull', 'upper_limb', 'lower_limb', 'viscera_genital'];
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('anatomy-prac-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('anatomy-prac-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = PRACTICAL_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+    renderAll();
+  </script>
+</body>
+</html>

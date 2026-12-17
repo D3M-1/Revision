@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PCM Practical Revision (Dr. Hamed Okasha Hamoda) - Exam-Focused Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #475569; --text-option: #1e293b; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #cbd5e1;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #13294b; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #f1f5f9; --text-strong: #ffffff; --text-muted: #cbd5e1; --text-option: #f8fafc; --text-rationale: #ffffff;
+      --border-card: #244375; --border-note: #244375; --border-option: #2c528c;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #5c1414; --incorrect-border: #f87171; --incorrect-text: #fecaca;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ SINGLE-ROW 5-BUTTON CENTERED TOOLBAR ============ */
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .btn {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.88; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-flex; justify-content: center; }
+    .dropdown-content { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 210px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: center; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .score-pill { padding: 8px 12px; border-radius: 6px; background: var(--bg-option); border: 1.5px solid var(--border-card); color: var(--text-strong); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+    /* ============ CENTERED HEADER ============ */
+    .header {
+      background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #d4a017;
+      border-right: 6px solid #d4a017;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info { width: 100%; text-align: center; }
+    .institution-info h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 3px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; text-align: center; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ NOTES SECTION ============ */
+    .notes-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .notes-heading { font-size: 12.5px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 8px; text-align: center; }
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .notes-list li { font-size: 12px; color: var(--text-main); line-height: 1.45; display: flex; align-items: flex-start; gap: 8px; }
+    .note-bullet { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .note-ar-sub { display: block; direction: rtl; text-align: right; color: var(--text-muted); font-size: 11.5px; margin-top: 2px; font-weight: 500; }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); color: var(--text-main); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background-color: #0b1a33; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background-color: #f0b429; background-image: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #162e54; color: #f0b429; border-color: #2c528c; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; direction: ltr; text-align: left; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; direction: ltr; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 40px; line-height: 1.35; direction: ltr; text-align: left; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.65); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .rationale-en { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; direction: ltr; text-align: left; }
+    .rationale-ar { color: var(--text-rationale); font-size: 12px; line-height: 1.55; direction: rtl; text-align: right; margin-top: 4px; font-weight: 600; border-top: 1px dashed rgba(212,160,23,0.4); padding-top: 4px; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; direction: ltr; text-align: left; }
+    .essay-answer li { margin-bottom: 6px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; direction: ltr; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .notes-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale-en, .rationale-ar { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-number { background-color: #0b1a33 !important; background-image: none !important; color: #ffffff !important; border: 1.5px solid #d4a017 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-origin { background-color: #eef4fb !important; color: #1e3a6b !important; border-color: #b8c8de !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Single-Row 5-Button Centered Toolbar -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Mansoura National University</h1>
+          <h2>Faculty of Medicine | Principles of Clinical Medicine (Dr. Hamed Okasha Hamoda)</h2>
+          <div class="exam-tag">NOTES + 34 MCQS + 10 ESSAYS • CHRONOLOGICAL [00:00:15 – 01:02:08]</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>PCM Practical</strong>
+        </div>
+        <div class="detail-item">
+          <span>INSTRUCTOR</span>
+          <strong>Dr. Hamed Okasha Hamoda</strong>
+        </div>
+        <div class="detail-item">
+          <span>ORDERING</span>
+          <strong>Chronological [HH:MM:SS]</strong>
+        </div>
+        <div class="detail-item">
+          <span>ANSWER KEYS</span>
+          <strong>Randomized A/B/C/D • Balanced</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search timestamp [HH:MM:SS], rapport, open questions, holistic care, professionalism, SPIKES, challenging patients..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="handleViewChange()">
+        <option value="all">All Sections (Notes + 34 MCQs + 10 Essays)</option>
+        <option value="chrono">Reset Chronological Order</option>
+        <option value="notes">Notes (Key Lecture Highlights)</option>
+        <option value="comm_skills">Communication Skills, Rapport &amp; Holistic Care</option>
+        <option value="prof_badnews">Medical Professionalism &amp; Breaking Bad News</option>
+        <option value="challenging">Challenging Patients &amp; Difficult Encounters</option>
+        <option value="essay">Essay &amp; Comparison Questions (10)</option>
+      </select>
+      <div class="score-pill" id="scorePill">Score: 0 / 34</div>
+    </div>
+
+    <!-- NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>Notes: Key Lecture Highlights &amp; Exam Focus</span>
+        <span>Dr. Hamed Okasha Hamoda • PCM Practical</span>
+      </div>
+      <div class="notes-box filterable-item" data-cat="notes">
+        <div class="notes-heading">NOTES — KEY POINTS FROM DR. HAMED OKASHA HAMODA'S REVISION</div>
+        <ul class="notes-list">
+          <li><span class="note-bullet">✦</span><div><strong>OSCE Format &amp; Clinical Communication:</strong> Practical/OSCE stations commonly test communication skills or breaking bad news plus stations on challenging patients or barriers; effective communication builds rapport and trust, improves history taking, uncovers ideas/concerns/expectations, and boosts shared understanding and adherence across initiation, information gathering/exchange, shared patient-centered planning, empathy with professional boundaries, and closing/reflection (including teach-back).<span class="note-ar-sub">تركز محطات التقييم العملي على مهارات التواصل أو إخبار الأخبار السيئة والحالات الصعبة؛ ويحقق التواصل الفعال الثقة وتاريخاً مرضياً دقيقاً وفهماً مشتركاً والتزاماً بالعلاج عبر مراحل البدء وجمع البيانات والتخطيط المشترك والتعاطف والختام وتأكيد الفهم (Teach-back).</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Professionalism &amp; Breaking Bad News (SPIKES):</strong> Professionalism means commitment to ethical principles, accountability, respect, and excellence (building trust, teamwork, and ethics) across five pillars: competence (knowledge, skills, lifelong learning, knowing limits/asking seniors), integrity (honesty, no falsifying records/vitals), respect (dignity for patients and staff/students), altruism (prioritizing patient welfare without self-neglect/harm), and accountability (taking responsibility for actions, decisions, documentation, and consequences). Breaking bad news requires preparation (self, setting, patient), core principles (privacy, adequate time, simple honest language, emotional respect, options, support, follow-up, documentation), SPIKES steps, and avoiding pitfalls (phone delivery, suspense, info overload, jargon, premature diagnosis).<span class="note-ar-sub">تشمل الاحترافية الالتزام بالأخلاق والمساءلة والاحترام والتميز عبر الكفاءة والنزاهة والاحترام والإيثار والمساءلة؛ ويتطلب إخبار الأخبار السيئة الاستعداد والمبادئ الأساسية وبروتوكول SPIKES وتجنب الأخطاء الشائعة.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Challenging Patients &amp; Difficult Encounters:</strong> Covers dementia/psychosis (safe low-stimulus setting, patience, non-judgmental care, physical health check, avoiding rushing, relying on relatives/capacity/psychiatry when needed), multiple/complex medical problems (prioritizing concerns, red flags, reassurance, closer/double follow-up, multidisciplinary consultation, documentation), relatives/angry relatives (patient privacy/consent first, clear contact/meeting, keeping informed, documenting), personality disorders/paranoia (non-confrontation, psychiatry help), prejudiced patients (calm objective explanation without taking personally), manipulative/factitious patients (team awareness, clear negotiated plan without confrontation), aggressive patients (safety first), children/low IQ (simple language, visual/toy demos, caregiver involvement), silent patients (identify cause, open questions), foreign language (simple words, pointing/drawing, rephrasing, interpreter/language line), and angry patients (acknowledge anger, allow venting, apologize when at fault, calm tone).<span class="note-ar-sub">التعامل مع الحالات الصعبة: الخرف والذهان، والمشكلات الطبية المتعددة، والأقارب والأقارب الغاضبون، واضطرابات الشخصية، والأحكام المسبقة، والمراوغة أو ادعاء الأعراض، والعدوانية، والأطفال وذوو القدرات المحدودة، والصمت، وحاجز اللغة، والغضب.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>Exam-Focused Multiple-Choice Questions (34 MCQs • Randomized Keys A/B/C/D)</span>
+        <span>Dr. Hamed Okasha Hamoda • PCM Practical</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>Essay &amp; Comparison Questions (10 Questions • Chronological)</span>
+        <span>Dr. Hamed Okasha Hamoda • PCM Practical</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">PCM Practical (Dr. Hamed Okasha Hamoda) | Faculty of Medicine — Mansoura National University</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const RAW_MCQS = [
+      { n: 1, sec: 15, cat: "comm_skills", src: "[00:00:15 • OSCE Format • Practical Stations]", opts: ["OSCE stations often test communication skills or breaking bad news alongside challenging patients/barriers", "OSCE has only one station with no communication or patient scenarios", "Breaking bad news never appears in OSCE stations", "Barriers are excluded from clinical exams"], ans: "A", q: "Which clinical exam stations and topics are noted at the start of the revision?", rat: "Dr. Hamed notes OSCE stations frequently focus on communication skills or breaking bad news alongside stations on challenging patients or communication barriers.", ratAr: "أشار الدكتور حامد إلى أن محطات الـ OSCE تركز غالباً على مهارات التواصل أو إخبار الأخبار السيئة إلى جانب الحالات الصعبة وحواجز التواصل." },
+      { n: 2, sec: 41, cat: "comm_skills", src: "[00:00:41 • Communication • Benefits of Effective Communication]", opts: ["Builds rapport and trust, improves history taking, uncovers ideas/concerns/expectations, and enhances adherence", "Reduces patient trust and misses clinical problems", "Prevents sharing information with the patient", "Replaces history taking completely"], ans: "A", q: "Which benefits of effective clinical communication are highlighted in the lecture?", rat: "Effective communication builds rapport and trust, supports accurate history taking, identifies patient ideas/concerns/expectations, and improves shared understanding and adherence.", ratAr: "يحقق التواصل الفعال بناء الثقة والعلاقة الطبية، وأخذ تاريخ مرضي أدق، ومعرفة أفكار ومخاوف وتوقعات المريض، وتحسين الفهم والالتزام بالعلاج." },
+      { n: 3, sec: 112, cat: "comm_skills", src: "[00:01:52 • Rapport • Initiating & Non-Verbal Skills]", opts: ["Greet warmly, introduce yourself and role, verify identity, ensure privacy/comfort, use open invitation, and maintain good eye contact/posture", "Check your phone and look at your watch while the patient speaks", "Sit far away or tower above the patient", "Begin with closed yes/no interrogation only"], ans: "A", q: "How should a clinician initiate a consultation and establish rapport?", rat: "Initiating rapport involves greeting, introducing yourself and your role, confirming patient identity, ensuring privacy/comfort, asking an open invitation (e.g., 'Tell me what has brought you in today'), and maintaining good eye contact, open posture, and appropriate tone.", ratAr: "يبدأ بناء العلاقة بالتحية والتعريف بالنفس والدور وتأكيد الهوية وتوفير الخصوصية والراحة، مع دعوة مفتوحة وتواصل بصري مناسب ووضعية منفتحة ونبرة صوت متزنة." },
+      { n: 4, sec: 268, cat: "comm_skills", src: "[00:04:28 • Information Gathering • Clear Language & Avoiding Jargon]", opts: ["Keep language simple and tailored to patient comprehension, avoid medical jargon, and explain idea by idea", "Use heavy medical terms like 'hyperglycemia' without explaining", "Speak rapidly with complex abbreviations regardless of understanding", "Never repeat if the patient looks confused"], ans: "A", q: "Which communication principle applies when gathering and exchanging information with a patient?", rat: "Use simple, clear language matched to the patient's understanding, avoid medical jargon (e.g., explain high blood sugar or kidney harm plainly), and clarify if the patient seems confused.", ratAr: "يجب تبسيط الكلام بما يناسب مستوى فهم المريض وتجنب المصطلحات الطبية الصعبة وشرح الأفكار تدريجياً وإعادة التوضيح عند الحيرة." },
+      { n: 5, sec: 396, cat: "comm_skills", src: "[00:06:36 • Shared Planning • Patient-Centered Approach]", opts: ["Involve the patient in planning rather than issuing harsh commands or blaming/lecturing", "Scold and blame the patient for unhealthy habits", "Give rigid orders without exploring the patient's perspective", "Ignore patient involvement in treatment choices"], ans: "A", q: "How should patient-centered planning be approached during management discussion?", rat: "Patient-centered planning invites the patient to share in decisions and understand effects rather than lecturing, blaming, or simply commanding.", ratAr: "يعتمد التخطيط المتمركز حول المريض على إشراكه في القرار وفهم الأثر الصحي بدلاً من التوبيخ أو إصدار أوامر جامدة." },
+      { n: 6, sec: 460, cat: "comm_skills", src: "[00:07:40 • Questioning Skills • Open vs Closed Questions]", opts: ["Open questions explore feelings/experiences broadly; closed questions seek specific/sharp answers (often yes/no)", "Closed questions are best for open-ended storytelling", "Open questions restrict answers to 'yes' or 'no'", "Clinicians use only one question type"], ans: "A", q: "How do open questions and closed questions differ in clinical interviewing?", rat: "Open questions elicit broader experiences and feelings, whereas closed questions obtain specific, focused facts (such as yes/no answers).", ratAr: "تُستخدم الأسئلة المفتوحة لاستكشاف التجربة والمشاعر، بينما تُستخدم الأسئلة المغلقة للحصول على إجابات محددة ومباشرة." },
+      { n: 7, sec: 482, cat: "comm_skills", src: "[00:08:02 • Holistic Care • Biopsychosocial & Team Scope]", opts: ["Treat the whole patient—physical, psychological, and family/social factors plus coordination with other specialties", "Treat only the isolated disease label while ignoring physical/social constraints", "Ignore caregiving or home limitations before discharge", "Avoid coordinating with other healthcare specialties"], ans: "A", q: "What does holistic care encompass in the lecture?", rat: "Holistic care addresses the patient as a whole—considering physical limitations, psychological distress, family/social caregiving realities, and coordination across specialties.", ratAr: "تعني الرعاية الشاملة (Holistic care) مراعاة المريض ككل من النواحي الجسدية والنفسية والاجتماعية/الأسرية والتنسيق مع التخصصات الأخرى." },
+      { n: 8, sec: 604, cat: "comm_skills", src: "[00:10:04 • Empathy • Boundaries & Sensitivity]", opts: ["Show empathy and kindness for patient concerns while maintaining appropriate professional boundaries", "Respond harshly or dismiss patient distress", "Lose professional boundaries when a patient is sad", "Ignore non-verbal emotional cues"], ans: "A", q: "How should clinicians express empathy during a consultation?", rat: "Clinicians should respond kindly and empathetically to patient concerns and emotional cues while maintaining clear professional boundaries.", ratAr: "نُظهر التعاطف واللطف تجاه مشاعر المريض ومخاوفه مع الحفاظ على الحدود المهنية السليمة." },
+      { n: 9, sec: 648, cat: "comm_skills", src: "[00:10:48 • Closing & Reflection • Teach-Back & Self-Review]", opts: ["Summarize the agreed plan simply, check understanding via teach-back, review medications/follow-up/final concerns, and reflect on your performance", "End abruptly without summarizing or checking understanding", "Skip follow-up and final questions from the patient", "Never reflect on strengths or gaps after a consultation"], ans: "A", q: "Which steps belong to closing an effective consultation and reflecting afterward?", rat: "Closing involves summarizing the agreed plan in simple terms, checking understanding (including teach-back/demonstration), clarifying medications/investigations/follow-up, inviting final concerns, and reflecting on your own performance.", ratAr: "يشمل الختام تلخيص الخطة ببساطة والتحقق من الفهم (مثل أسلوب Teach-back)، وتوضيح العلاج والفحوصات والمتابعة والاستماع لأي أسئلة أخيرة، ثم مراجعة الأداء الذاتي." },
+      { n: 10, sec: 760, cat: "comm_skills", src: "[00:12:40 • Communication Barriers • Types & Examples]", opts: ["Physical (hearing/vision/environment), language, cultural/gender/shyness, or emotional barriers", "Only lack of medical knowledge", "Only laboratory errors", "Barriers do not affect history or adherence"], ans: "A", q: "Which communication barriers are highlighted alongside the six communication steps?", rat: "The lecture highlights physical barriers (such as hearing difficulty), language differences, cultural/gender/shyness factors, and emotional barriers.", ratAr: "من أبرز حواجز التواصل الجوانب الفيزيائية (كضعف السمع)، واللغوية، والثقافية أو المتعلقة بالنوع/الخجل، والعاطفية." },
+      { n: 11, sec: 905, cat: "prof_badnews", src: "[00:15:05 • Professionalism • Definition & Importance]", opts: ["Commitment to ethical principles, accountability, respect, and excellence; builds trust, teamwork, and upholds ethics", "Having technical knowledge alone without ethics or respect", "Working without accountability or trust", "Prioritizing personal convenience over ethics"], ans: "A", q: "How is medical professionalism defined, and why is it important?", rat: "Medical professionalism is commitment to ethical principles, accountability, respect, and excellence in practice, which builds trust, strengthens teamwork, and upholds ethics.", ratAr: "الاحترافية الطبية هي الالتزام بالمبادئ الأخلاقية والمساءلة والاحترام والتميز في الممارسة، وتبني الثقة وتعزز العمل الجماعي وتصون الأخلاقيات." },
+      { n: 12, sec: 969, cat: "prof_badnews", src: "[00:16:09 • Professionalism • Five Pillars]", opts: ["Competence, integrity, respect, altruism, and accountability", "Speed, secrecy, dominance, profit, and isolation", "Memory, authority, rigidity, prestige, and detachment", "None of the above"], ans: "A", q: "Which five pillars of medical professionalism are presented in the lecture?", rat: "The five pillars highlighted are competence, integrity, respect, altruism, and accountability.", ratAr: "الركائز الخمس للاحترافية الطبية في المراجعة هي: الكفاءة (Competence)، والنزاهة (Integrity)، والاحترام (Respect)، والإيثار (Altruism)، والمساءلة (Accountability)." },
+      { n: 13, sec: 1020, cat: "prof_badnews", src: "[00:17:00 • Professionalism • Integrity & Respect Examples]", opts: ["Integrity forbids falsifying records/vitals; respect forbids humiliating/shouting at patients, nurses, or students", "Recording blood pressure without measuring it reflects strong integrity", "Mocking a student's question demonstrates professionalism", "Integrity applies only to financial accounts"], ans: "A", q: "Which examples illustrate integrity and respect in daily clinical practice?", rat: "Falsifying clinical records or vital signs violates integrity, while shouting at staff or belittling students violates respect.", ratAr: "تزوير السجلات أو كتابة قراءات دون قياس يخل بالنزاهة، والصراخ على الطاقم أو التقليل من شأن الطلاب يخل بالاحترام." },
+      { n: 14, sec: 1085, cat: "prof_badnews", src: "[00:18:05 • Professionalism • Altruism & Accountability]", opts: ["Altruism prioritizes patient welfare/needs; accountability means taking responsibility for your actions, decisions, and outcomes", "Accountability means blaming other staff for your own mistake", "Altruism requires ignoring ethical boundaries", "Both mean refusing to help patients in need"], ans: "A", q: "How do altruism and accountability apply in clinical scenarios?", rat: "Altruism puts patient welfare/needs first (such as staying to clarify a discharge plan or helping a patient in need), while accountability means owning your actions, decisions, and mistakes.", ratAr: "يقدّم الإيثار مصلحة المريض واحتياجه، بينما تعني المساءلة تحمّل مسؤولية أفعالك وقراراتك وأخطائك دون إلقاء اللوم على الآخرين." },
+      { n: 15, sec: 1345, cat: "prof_badnews", src: "[00:22:25 • Breaking Bad News • Definition & Examples]", opts: ["Information negatively affecting present/future expectations (e.g., traumatic death, chronic illness, cancer, permanent disability, birth defect)", "Only terminal cancer diagnoses", "Routine normal lab results", "Only surgical complications"], ans: "A", q: "How is 'bad news' defined, and which examples are given?", rat: "Bad news is any information that may adversely affect a patient's view of their present or future—including traumatic death, chronic disease (diabetes, hypertension), cancer, permanent disability, or birth defects.", ratAr: "الخبر السيئ هو أي معلومة تؤثر سلباً على توقعات المريض لحاضره أو مستقبله، مثل الوفاة المفاجئة، والأمراض المزمنة كالسكر والضغط، والأورام، والإعاقة الدائمة، أو العيوب الخلقية." },
+      { n: 16, sec: 1442, cat: "prof_badnews", src: "[00:24:02 • Breaking Bad News • Core Principles]", opts: ["Ensure privacy and adequate time, give simple/honest info, respect emotion, discuss options/support/follow-up, and document", "Deliver bad news in a crowded corridor in 30 seconds", "Skip documenting what was communicated", "Ignore emotional distress after bad news"], ans: "A", q: "Which core principles guide breaking bad news?", rat: "Core principles include ensuring privacy and adequate time, using simple honest language, respecting emotional reactions, explaining treatment options, arranging psychological support and follow-up, and documenting.", ratAr: "تشمل المبادئ الأساسية توفير الخصوصية والوقت الكافي، والوضوح والصدق، واحترام المشاعر، وشرح الخيارات، والدعم النفسي والمتابعة، والتوثيق." },
+      { n: 17, sec: 1502, cat: "prof_badnews", src: "[00:25:02 • Breaking Bad News • Preparation]", opts: ["Prepare yourself (review history/investigations/management options/questions), prepare setting, and understand patient readiness", "Walk into a bad-news meeting without reviewing the case", "Allow constant interruptions and ringing phones", "Ignore management options during preparation"], ans: "A", q: "How should a clinician prepare before breaking bad news?", rat: "Preparation includes reviewing the patient's history, results, and management options (preparing for yourself), arranging a private interruption-free setting, and assessing patient context.", ratAr: "يشمل الاستعداد مراجعة التاريخ المرضي والفحوصات وخيارات العلاج وتوقع الأسئلة، وتجهيز مكان هادئ وخاص بلا مقاطعات." },
+      { n: 18, sec: 1660, cat: "prof_badnews", src: "[00:27:40 • Breaking Bad News • SPIKES Protocol]", opts: ["Setting, Perception, Invitation, Knowledge, Emotions/Empathy, and Strategy/Summary", "Symptoms, Pathology, Imaging, Kinetics, Endoscopy, Surgery", "Safety, Privacy, Inquiry, Knowledge, Evaluation, Summary", "Screening, Prevention, Intervention, Knowledge, Education, Support"], ans: "A", q: "Which six components form the SPIKES protocol for breaking bad news?", rat: "SPIKES stands for Setting, Perception (what the patient already knows/understands), Invitation (how much detail they want), Knowledge (warning shot, simple chunks, checking understanding), Emotions/Empathy, and Strategy/Summary.", ratAr: "يتكون بروتوكول SPIKES من: تهيئة المكان (Setting)، واستكشاف الإدراك (Perception)، والاستئذان لمعرفة القدر المطلوب (Invitation)، وتقديم المعلومات ببساطة وتدرج (Knowledge)، والتعامل مع المشاعر والتعاطف (Emotions)، والختام والخطة (Strategy/Summary)." },
+      { n: 19, sec: 1945, cat: "prof_badnews", src: "[00:32:25 • Breaking Bad News • What Not To Do]", opts: ["Avoid phone delivery, suspense, info overload, medical jargon, or stating an unconfirmed diagnosis before clarity", "Give all complex details at once with heavy jargon", "Announce an unconfirmed cancer label before clear findings exist", "Leave the patient confused without next steps"], ans: "A", q: "Which practices should be avoided when breaking bad news?", rat: "Avoid breaking bad news by phone, building suspense, overwhelming with information all at once, using jargon, or stating an unclear/unconfirmed diagnosis prematurely.", ratAr: "يُنصح بتجنب إخبار الأخبار السيئة عبر الهاتف، أو التشويق غير المبرر، أو إغراق المريض بالمعلومات دفعة واحدة، أو استخدام المصطلحات المعقدة، أو الجزم بتشخيص غير واضح." },
+      { n: 20, sec: 2421, cat: "challenging", src: "[00:40:21 • Challenging Patients • Dementia & Psychosis]", opts: ["Use a calm low-stimulus environment, patience, non-judgmental care, thorough physical check, and involve family/psychiatry as needed", "Confront aggressively or rush physical examination in dementia/psychosis", "Ignore physical causes of acute confusion/change", "Never involve caregivers or psychiatric support when needed"], ans: "A", q: "How should clinicians manage patients with dementia or psychosis?", rat: "Provide a safe, low-stimulus environment, remain patient and non-judgmental, avoid rushing, do not overlook physical health issues, and involve family/capacity assessment or psychiatry as appropriate.", ratAr: "نوفّر بيئة هادئة وآمنة قليلة المثيرات، ونتحلى بالصبر وعدم إصدار الأحكام، ولا نهمل الفحص الجسدي أو العجلة، ونستعين بالمرافق أو الطب النفسي عند الحاجة." },
+      { n: 21, sec: 2595, cat: "challenging", src: "[00:43:15 • Challenging Patients • Multiple Complex Problems]", opts: ["Prioritize urgent concerns, identify red flags, offer reassurance/closer follow-up, coordinate specialties, and document clearly", "Ignore red flags or treat all problems without priority", "Argue with the patient when multiple complaints arise", "Skip follow-up or multidisciplinary input when needed"], ans: "A", q: "Which approach helps manage patients with multiple complex medical problems?", rat: "Prioritize urgent issues, identify red flags, provide reassurance and closer/double appointments if needed, coordinate with other specialties, avoid frustration/arguments, and document.", ratAr: "نرتب الأولويات ونحدد علامات الخطر (Red flags)، ونقدم الطمأنينة أو مواعيد متابعة أقرب/أطول، وننسق مع التخصصات الأخرى دون جدال مع التوثيق." },
+      { n: 22, sec: 2785, cat: "challenging", src: "[00:46:25 • Challenging Patients • Relatives & Confidentiality]", opts: ["Respect patient privacy/consent before sharing info, identify a clear contact/formal meeting, keep relatives informed, and document", "Disclose confidential patient details to relatives against the patient's wishes", "Leave relatives completely uninformed after major events/procedures", "Skip documenting discussions with relatives"], ans: "A", q: "Which principles guide communication with patients' relatives?", rat: "Respect the patient's confidentiality and consent before sharing information, arrange clear contact/meetings (with nurse/patient consent as appropriate), keep relatives updated on major developments, and document.", ratAr: "نحترم خصوصية المريض وموافقته قبل إطلاع الأقارب، ونحدد نقطة تواصل أو موعداً واضحاً، ونُبقيهم على اطلاع بالتطورات المهمة مع التوثيق." },
+      { n: 23, sec: 2885, cat: "challenging", src: "[00:48:05 • Challenging Patients • Personality Disorder & Paranoia]", opts: ["Use calm communication/reassurance, avoid confrontation, assess capacity/caregiver role, and seek psychiatric consultation when needed", "Confront paranoid beliefs aggressively", "Ignore safety or psychiatric support when needed", "Assume every personality disorder lacks all communication needs"], ans: "A", q: "How should clinicians approach patients with personality disorders or paranoid traits?", rat: "Maintain calm communication and reassurance, avoid confrontation, assess capacity or rely on appropriate support/caregivers, and request psychiatric consultation when needed.", ratAr: "نحافظ على الهدوء والطمأنينة ونتجنب الصدام، ونراعي أهلية المريض أو المرافقين، ونطلب استشارة الطب النفسي عند الحاجة." },
+      { n: 24, sec: 2945, cat: "challenging", src: "[00:49:05 • Challenging Patients • Prejudiced Patients]", opts: ["Explain the medical issue calmly, allow time to think, remain unbiased/non-defensive, and avoid taking prejudice personally", "Argue defensively or take biased remarks personally", "Refuse to explain medical options calmly", "Impose care without discussion"], ans: "A", q: "How should a clinician respond to a patient who holds prejudices or preconceived judgments?", rat: "Stay calm, objective, and non-defensive without taking remarks personally, explain the condition and options clearly, and give the patient time to consider.", ratAr: "نتعامل بهدوء وموضوعية دون أخذ الأحكام المسبقة بشكل شخصي أو الدخول في جدال دفاعي، ونشرح الحالة والخيارات ونمنح المريض وقتاً للتفكير." },
+      { n: 25, sec: 3120, cat: "challenging", src: "[00:52:00 • Challenging Patients • Manipulative or Factitious Behavior]", opts: ["Alert relevant team members, negotiate a clear clinical plan without judgmental confrontation, and involve colleagues when needed", "Accuse the patient aggressively of lying in front of everyone", "Prescribe inappropriate controlled drugs out of pressure", "Hide concerns from the rest of the care team"], ans: "A", q: "How should clinicians handle suspected manipulative or factitious/fabricated symptoms?", rat: "Keep the care team informed, involve other clinicians if helpful, avoid confrontational accusations or judgment, and negotiate a clear, safe management plan.", ratAr: "نُبقي فريق الرعاية على علم ونشرك الزملاء عند الحاجة، ونتجنب المواجهة الهجومية أو إصدار الأحكام مع التفاوض على خطة واضحة." },
+      { n: 26, sec: 3275, cat: "challenging", src: "[00:54:35 • Challenging Patients • Children, Low IQ, Silent, Language & Angry]", opts: ["Use visual/toy demos and simple words for children/low IQ; explore cause/open questions for silent patients; point/rephrase/interpreter for language; acknowledge/let vent/apologize if at fault for anger", "Use identical complex jargon for every age and cognitive level", "Cut off a silent patient without exploring why they are quiet", "Raise your voice or argue with an angry patient"], ans: "A", q: "Which tailored strategy matches each of these challenging encounters?", rat: "The lecture pairs children/low IQ with simple language and visual/toy demonstrations, silent patients with identifying causes and open questions, language barriers with simple terms/pointing/rephrasing/interpreters, and angry patients with acknowledging anger, allowing venting, staying calm, and apologizing when at fault.", ratAr: "مع الأطفال أو انخفاض الاستيعاب نستخدم لغة بسيطة ونماذج/صور توضيحية؛ ومع الصامت نستكشف السبب بأسئلة مفتوحة؛ ومع حاجز اللغة نستخدم الإشارة وإعادة الصياغة أو المترجم؛ ومع الغاضب نعترف بغضبه ونتركه يفرّغ ما بداخله ونعتذر إن وُجد تقصير بهدوء." }
+    ];
+
+    const PCM_ESSAYS = [
+      { n: 1, sec: 41, cat: "comm_skills", src: "[00:00:41 • Essay • Benefits & Six Steps of Communication]", q: "Summarize the benefits of effective clinical communication and outline the six core communication steps.", ansHtml: `<ul>
+        <li><strong>Benefits:</strong> Builds rapport and trust, improves history taking without missing clinical problems, identifies patient ideas/concerns/expectations, and strengthens shared understanding and adherence.</li>
+        <li><strong>Six Steps:</strong> Initiating and building rapport, information gathering/exchange (simple language, no jargon), shared patient-centered planning, questioning skills (open vs. closed), holistic care and empathy with boundaries, and closing/reflection (including teach-back).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح فوائد التواصل الفعال ويستعرض المحاور الستة للتواصل الإكلينيكي من بدء العلاقة حتى الختام وتأكيد الفهم والتأمل.</div>` },
+      { n: 2, sec: 112, cat: "comm_skills", src: "[00:01:52 • Essay • Initiating Rapport & Closing Consultation]", q: "Contrast how to initiate rapport at the start of a consultation with how to close and reflect at the end.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Phase</th><th>Key Actions</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Initiating Rapport</strong></td><td>Greet, introduce yourself and role, verify identity, ensure privacy/comfort, ask an open invitation, and use good eye contact, open posture, and calm tone.</td></tr>
+          <tr><td><strong>Closing &amp; Reflection</strong></td><td>Summarize the agreed plan simply, check understanding (teach-back), review medications/follow-up/final concerns, and reflect on your own performance.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> مقارنة بين خطوات بدء العلاقة وبناء الثقة في بداية المقابلة وخطوات الختام وتأكيد الفهم ومراجعة الذات في نهايتها.</div>` },
+      { n: 3, sec: 482, cat: "comm_skills", src: "[00:08:02 • Essay • Holistic Care & Communication Barriers]", q: "Explain holistic care (physical, psychological, social/family, team coordination) and list major communication barriers.", ansHtml: `<ul>
+        <li><strong>Holistic Care:</strong> Addresses the patient as a whole across physical limitations, psychological state, family/social caregiving context, and coordination with other specialties.</li>
+        <li><strong>Communication Barriers:</strong> Physical, language, cultural/gender/shyness, and emotional barriers.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يشرح مفهوم الرعاية الشاملة (الجسدية والنفسية والاجتماعية والتنسيقية) ويعدد حواجز التواصل الرئيسية.</div>` },
+      { n: 4, sec: 905, cat: "prof_badnews", src: "[00:15:05 • Essay • Medical Professionalism & Five Pillars]", q: "Define medical professionalism, state its importance, and summarize its five pillars with practical examples.", ansHtml: `<ul>
+        <li><strong>Definition &amp; Importance:</strong> Commitment to ethical principles, accountability, respect, and excellence; builds trust, promotes teamwork, and upholds ethics.</li>
+        <li><strong>Five Pillars:</strong> Competence (knowledge, skills, lifelong learning, asking seniors when unsure), integrity (honesty, accurate records/vitals), respect (dignity for patients and staff/students), altruism (prioritizing patient welfare), and accountability (owning actions, decisions, and outcomes).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعرّف الاحترافية الطبية وأهميتها ويشرح ركائزها الخمس (الكفاءة، النزاهة، الاحترام، الإيثار، والمساءلة) مع أمثلة عملية.</div>` },
+      { n: 5, sec: 1345, cat: "prof_badnews", src: "[00:22:25 • Essay • Breaking Bad News: Definition, Prep & Principles]", q: "Define bad news with examples, outline preparation steps, and list core principles for breaking bad news.", ansHtml: `<ul>
+        <li><strong>Definition &amp; Examples:</strong> Information negatively affecting present/future expectations (traumatic death, chronic illness like diabetes/hypertension, cancer, permanent disability, birth defects).</li>
+        <li><strong>Preparation &amp; Principles:</strong> Prepare self (history, results, management options, anticipated questions) and setting; ensure privacy and adequate time, use simple honest language, respect emotion, discuss options/support/follow-up, and document.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يعرّف الأخبار السيئة وأمثلتها، ويوضح الاستعداد المسبق والمبادئ الأساسية لإخبارها.</div>` },
+      { n: 6, sec: 1660, cat: "prof_badnews", src: "[00:27:40 • Essay • SPIKES Protocol & Pitfalls to Avoid]", q: "Explain the SPIKES protocol step by step and list key things not to do when breaking bad news.", ansHtml: `<ul>
+        <li><strong>SPIKES:</strong> Setting, Perception, Invitation, Knowledge (warning shot, simple words, small chunks, checking understanding), Emotions/Empathy, and Strategy/Summary.</li>
+        <li><strong>What Not To Do:</strong> Avoid phone delivery, suspense, overwhelming information at once, medical jargon, or stating an unconfirmed diagnosis before clarity.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يشرح خطوات بروتوكول SPIKES بالتسلسل ويعدد الممارسات التي يجب تجنبها عند إخبار الأخبار السيئة.</div>` },
+      { n: 7, sec: 2421, cat: "challenging", src: "[00:40:21 • Essay • Dementia/Psychosis & Complex Medical Problems]", q: "Compare how to manage patients with dementia/psychosis versus patients with multiple complex medical problems.", ansHtml: `<ul>
+        <li><strong>Dementia / Psychosis:</strong> Safe low-stimulus setting, patience, non-judgmental approach, thorough physical health check, avoiding rushing, and involving relatives/capacity/psychiatry as needed.</li>
+        <li><strong>Multiple Complex Problems:</strong> Prioritize urgent issues, identify red flags, offer reassurance and closer/double follow-up, coordinate specialties without arguing, and document.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يقارن بين التعامل مع مرضى الخرف/الذهان والتعامل مع المرضى ذوي المشكلات الطبية المتعددة والمعقدة.</div>` },
+      { n: 8, sec: 2785, cat: "challenging", src: "[00:46:25 • Essay • Relatives, Personality Disorders & Prejudiced Patients]", q: "Summarize management of relatives (including angry relatives), personality disorders/paranoia, and prejudiced patients.", ansHtml: `<ul>
+        <li><strong>Relatives &amp; Angry Relatives:</strong> Protect patient privacy/consent first, establish clear contact/meeting, keep informed on key updates, listen calmly, and document.</li>
+        <li><strong>Personality/Paranoia &amp; Prejudiced Patients:</strong> Stay calm/non-confrontational and seek psychiatric input when needed; for prejudice, remain objective and non-defensive without taking remarks personally while explaining options clearly.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص التعامل مع الأقارب (بمن فيهم الغاضبون) وحالات اضطراب الشخصية/البارانويا وذوي الأحكام المسبقة.</div>` },
+      { n: 9, sec: 3120, cat: "challenging", src: "[00:52:00 • Essay • Manipulative/Factitious & Aggressive Patients]", q: "Outline how to manage manipulative/factitious behavior and physically aggressive patients.", ansHtml: `<ul>
+        <li><strong>Manipulative / Factitious:</strong> Keep team members informed, involve colleagues when helpful, avoid confrontational accusations, and negotiate a clear plan.</li>
+        <li><strong>Physically Aggressive:</strong> Prioritize safety first, avoid confrontation, use a calm tone and relaxed posture, and move to a safer area/involve security as needed.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح خطوات التعامل مع السلوك المراوغ أو ادعاء الأعراض ومع المريض العدواني جسدياً.</div>` },
+      { n: 10, sec: 3275, cat: "challenging", src: "[00:54:35 • Essay • Children/Low IQ, Silent & Language Barriers]", q: "Summarize communication strategies for children/low IQ, silent patients, and foreign language barriers.", ansHtml: `<ul>
+        <li><strong>Children / Low IQ:</strong> Use simple language, visual/toy demonstrations, and caregiver involvement while respecting dignity.</li>
+        <li><strong>Silent &amp; Language Barriers:</strong> Identify underlying causes of silence and use open questions; for language barriers use simple words, pointing/drawing, rephrasing, or an interpreter/language line.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص استراتيجيات التواصل مع الأطفال وذوي الاستيعاب المحدود والمرضى الصامتين وحالات اختلاف اللغة.</div>` }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function randomizeOptionKeys(list) {
+      return list.map((item, i) => {
+        const currentCorrectIdx = LETTERS.indexOf(item.ans);
+        const correctText = item.opts[currentCorrectIdx];
+        const distractors = item.opts.filter((_, idx) => idx !== currentCorrectIdx);
+        const targetIdx = (i * 3 + (i % 2 ? 1 : 2)) % 4;
+        const newOpts = [];
+        let dIdx = 0;
+        for (let slot = 0; slot < 4; slot++) {
+          if (slot === targetIdx) {
+            newOpts.push(correctText);
+          } else {
+            newOpts.push(distractors[dIdx++]);
+          }
+        }
+        return {
+          ...item,
+          n: i + 1,
+          opts: newOpts,
+          ans: LETTERS[targetIdx]
+        };
+      });
+    }
+
+    const FINAL_PCM_PRACTICAL_BANK = randomizeOptionKeys(
+      RAW_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n)
+    );
+
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+      document.getElementById('scorePill').textContent = `Score: ${solvedSet.size} / ${FINAL_PCM_PRACTICAL_BANK.length}`;
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale-en"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+              <p class="rationale-ar"><strong>سبب الاختيار:</strong> ${escapeHtml(item.ratAr)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = PCM_ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(FINAL_PCM_PRACTICAL_BANK);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function handleViewChange() {
+      const select = document.getElementById('viewFilter');
+      if (select.value === 'chrono') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        solvedSet.clear();
+        allVisible = false;
+        document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+        displayedMcqs = FINAL_PCM_PRACTICAL_BANK.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+        select.value = 'all';
+        renderAll();
+        playCorrectSound();
+        return;
+      }
+      applyFilter();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+      const mcqCats = ['comm_skills', 'prof_badnews', 'challenging', 'bonus'];
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay' || mcqCats.includes(view)), filterCat: null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('physio-container-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('physio-container-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = FINAL_PCM_PRACTICAL_BANK.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+    renderAll();
+  </script>
+</body>
+</html>
