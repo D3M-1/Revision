@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Genetics Revision Part 2 (Dr. Mohamed Sarhan) - Expanded Exam Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #eef2f8; color: #1a2540; line-height: 1.45; padding: 16px; touch-action: manipulation; }
+
+    /* ============ CONTAINER THEME (Navy + Gold) ============ */
+    .container {
+      --bg-container: #ffffff; --bg-card: #ffffff; --bg-option: #f5f8fc; --bg-option-hover: #e6eef8;
+      --bg-answer: #fef9ec; --bg-essay-answer: #fef9ec; --bg-toolbar: #e2e8f0; --bg-notes: #f5f8fc;
+      --text-main: #1a2540; --text-strong: #0b1a33; --text-muted: #475569; --text-option: #1e293b; --text-rationale: #7c5a08;
+      --border-card: #d6e0ee; --border-note: #b8c8de; --border-option: #cbd5e1;
+      --accent: #d4a017; --accent-2: #f0b429;
+      --correct-bg: #fef9ec; --correct-border: #d4a017; --correct-text: #7c5a08;
+      --incorrect-bg: #fee2e2; --incorrect-border: #ef4444; --incorrect-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(11, 26, 51, 0.15);
+      max-width: 210mm; margin: 0 auto; background: var(--bg-container); padding: 12mm 10mm;
+      box-shadow: var(--shadow); border-radius: 8px; transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .container.dark-mode {
+      --bg-container: #0b1a33; --bg-card: #0f2240; --bg-option: #13294b; --bg-option-hover: #1e3a6b;
+      --bg-answer: #2a1f06; --bg-essay-answer: #2a1f06; --bg-toolbar: #12264a; --bg-notes: #0f2240;
+      --text-main: #f1f5f9; --text-strong: #ffffff; --text-muted: #cbd5e1; --text-option: #f8fafc; --text-rationale: #ffffff;
+      --border-card: #244375; --border-note: #244375; --border-option: #2c528c;
+      --accent: #f0b429; --accent-2: #fbbf24;
+      --correct-bg: #2a1f06; --correct-border: #f0b429; --correct-text: #fbbf24;
+      --incorrect-bg: #5c1414; --incorrect-border: #f87171; --incorrect-text: #fecaca;
+      --shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ============ SINGLE-ROW 5-BUTTON CENTERED TOOLBAR ============ */
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .btn {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-toggle, .btn-theme, .btn-sound { background-color: var(--bg-toolbar); color: var(--text-strong); border: 1px solid var(--border-card); }
+    .btn-toggle:hover, .btn-theme:hover, .btn-sound:hover { opacity: 0.88; }
+    .btn-sound.muted { opacity: 0.65; }
+    .btn-print { background: linear-gradient(135deg, #d4a017 0%, #f0b429 100%); color: #0b1a33; }
+    .btn-print:hover { background: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); }
+    .btn-dropdown { position: relative; display: inline-flex; justify-content: center; }
+    .dropdown-content { display: none; position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin-top: 6px; background-color: var(--bg-card); min-width: 210px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); border-radius: 6px; z-index: 100; border: 1px solid var(--border-card); overflow: hidden; }
+    .dropdown-content button { display: block; width: 100%; padding: 10px 14px; text-align: center; background: transparent; border: none; color: var(--text-main); font-size: 12.5px; cursor: pointer; }
+    .dropdown-content button:hover { background: var(--bg-option-hover); }
+    .btn-dropdown:hover .dropdown-content, .btn-dropdown.open .dropdown-content { display: block; }
+
+    /* ============ FILTER BAR ============ */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .search-box { flex: 1; min-width: 210px; padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; }
+    .view-select { padding: 8px 12px; border: 1.5px solid var(--border-card); border-radius: 6px; background: var(--bg-option); color: var(--text-strong); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .score-pill { padding: 8px 12px; border-radius: 6px; background: var(--bg-option); border: 1.5px solid var(--border-card); color: var(--text-strong); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+    /* ============ CENTERED HEADER ============ */
+    .header {
+      background: linear-gradient(135deg, #060d1c 0%, #0b1a33 40%, #12264a 70%, #1e3a6b 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #d4a017;
+      border-right: 6px solid #d4a017;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .header::after { content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%); pointer-events: none; }
+    .header-top { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid rgba(212,160,23,0.3); padding-bottom: 10px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .institution-info { width: 100%; text-align: center; }
+    .institution-info h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; color: #ffffff; }
+    .institution-info h2 { font-size: 13px; font-weight: 500; color: #cbd5e1; margin-top: 3px; }
+    .exam-tag { background: rgba(212, 160, 23, 0.15); border: 1px solid #d4a017; color: #f0b429; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; display: inline-block; }
+    .header-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 12px; text-align: center; }
+    .detail-item span { display: block; color: #d4a017; font-size: 10px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+    .detail-item strong { color: #f8fafc; font-size: 12px; }
+
+    /* ============ SECTION DIVIDER ============ */
+    .section-divider { background: linear-gradient(135deg, #0b1a33 0%, #12264a 60%, #1e3a6b 100%); color: #ffffff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-left: 4px solid #f0b429; break-inside: avoid; }
+    .page-break { page-break-before: always; break-before: page; }
+
+    /* ============ NOTES SECTION ============ */
+    .notes-box { background: var(--bg-notes); border: 1.5px solid var(--border-note); border-top: 3px solid #d4a017; border-radius: 8px; padding: 11px 14px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid; }
+    .notes-heading { font-size: 12.5px; font-weight: 800; color: var(--text-strong); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1.5px solid #d4a017; padding-bottom: 5px; margin-bottom: 8px; text-align: center; }
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .notes-list li { font-size: 12px; color: var(--text-main); line-height: 1.45; display: flex; align-items: flex-start; gap: 8px; }
+    .note-bullet { color: #d4a017; font-weight: 800; flex-shrink: 0; font-size: 13px; }
+    .note-ar-sub { display: block; direction: rtl; text-align: right; color: var(--text-muted); font-size: 11.5px; margin-top: 2px; font-weight: 500; }
+
+    /* ============ QUESTION & ESSAY CARDS ============ */
+    .question-list { display: flex; flex-direction: column; gap: 10px; }
+    .question-card, .essay-card { border: 1.5px solid var(--border-card); border-radius: 8px; padding: 10px 14px; background: var(--bg-card); color: var(--text-main); break-inside: avoid; page-break-inside: avoid; position: relative; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+    .question-header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-number { background-color: #0b1a33; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%); color: #ffffff; font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; border: 1px solid #d4a017; }
+    .container.dark-mode .q-number { color: #0b1a33; background-color: #f0b429; background-image: linear-gradient(135deg, #f0b429 0%, #fbbf24 100%); border-color: #f0b429; }
+    .exam-origin { background: #eef4fb; color: #1e3a6b; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; border: 1px solid #b8c8de; flex-shrink: 0; }
+    .container.dark-mode .exam-origin { background: #162e54; color: #f0b429; border-color: #2c528c; }
+    .q-text { font-size: 13.5px; font-weight: 600; color: var(--text-strong); line-height: 1.4; width: 100%; margin-top: 4px; direction: ltr; text-align: left; }
+
+    .audio-btn { background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .audio-btn:hover, .audio-btn.speaking { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    .reset-btn { background: var(--bg-option); color: var(--text-muted); border: 1px solid var(--border-option); border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-weight: 700; padding: 0; transition: all 0.2s; }
+    .reset-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+    .reveal-btn { margin-left: auto; background: var(--bg-option); color: var(--text-strong); border: 1px solid var(--border-option); border-radius: 5px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .reveal-btn:hover { background: #d4a017; color: #0b1a33; border-color: #d4a017; }
+
+    /* ============ OPTIONS ============ */
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-bottom: 6px; direction: ltr; }
+    .option-item { font-size: 11.8px; color: var(--text-option); background: var(--bg-option); padding: 7px 10px; border-radius: 5px; border: 1.5px solid var(--border-option); cursor: pointer; user-select: none; transition: all 0.15s ease; display: flex; align-items: flex-start; min-height: 40px; line-height: 1.35; direction: ltr; text-align: left; }
+    .option-item:hover { background: var(--bg-option-hover); border-color: #d4a017; }
+    .option-item.correct { background-color: var(--correct-bg) !important; border-color: var(--correct-border) !important; color: var(--correct-text) !important; font-weight: 700; box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25); }
+    .option-item.correct .option-letter { color: var(--correct-text) !important; }
+    .option-item.incorrect { background-color: var(--incorrect-bg) !important; border-color: var(--incorrect-border) !important; color: var(--incorrect-text) !important; font-weight: 600; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); text-decoration: line-through; text-decoration-color: rgba(239, 68, 68, 0.65); }
+    .option-item.incorrect .option-letter { color: var(--incorrect-text) !important; }
+    .option-letter { font-weight: 700; color: #1e3a6b; margin-right: 6px; flex-shrink: 0; }
+    .container.dark-mode .option-letter { color: #f0b429; }
+
+    /* ============ ANSWER BOXES & TABLES ============ */
+    .answer-box, .essay-answer { background: var(--bg-answer); border-left: 4px solid #d4a017; padding: 8px 11px; border-radius: 4px; font-size: 12px; margin-top: 7px; display: none; color: var(--text-rationale); line-height: 1.5; }
+    .answer-box.visible, .essay-answer.visible { display: block; }
+    .answer-title { color: var(--correct-text); font-weight: 700; margin-bottom: 4px; direction: ltr; text-align: left; }
+    .rationale-en { color: var(--text-rationale); font-size: 11.8px; line-height: 1.45; direction: ltr; text-align: left; }
+    .rationale-ar { color: var(--text-rationale); font-size: 12px; line-height: 1.55; direction: rtl; text-align: right; margin-top: 4px; font-weight: 600; border-top: 1px dashed rgba(212,160,23,0.4); padding-top: 4px; }
+    .essay-answer ul { padding-left: 18px; margin-top: 4px; direction: ltr; text-align: left; }
+    .essay-answer li { margin-bottom: 6px; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-top: 6px; direction: ltr; }
+    .study-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 440px; }
+    .study-table th, .study-table td { border: 1px solid var(--border-note); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text-option); }
+    .study-table th { background-color: var(--bg-option); color: var(--text-strong); font-weight: 700; }
+
+    .container.dark-mode .answer-box,
+    .container.dark-mode .answer-box *,
+    .container.dark-mode .essay-answer,
+    .container.dark-mode .essay-answer *,
+    .container.dark-mode .essay-answer li { color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table th { background-color: #1e3a6b !important; color: #ffffff !important; }
+    .container.dark-mode .essay-answer .study-table td { border-color: #4b5563 !important; color: #ffffff !important; }
+
+    /* ============ FOOTER ============ */
+    .footer { margin-top: 20px; padding-top: 8px; border-top: 1.5px solid var(--border-note); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); break-inside: avoid; flex-wrap: wrap; gap: 6px; }
+    .scorpio-badge { font-weight: 700; color: #1e3a6b; }
+    .container.dark-mode .scorpio-badge { color: #f0b429; }
+
+    @media screen and (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .header-details { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 7px 10px; font-size: 12px; }
+      .container { padding: 8mm 5mm; }
+    }
+    @media screen and (max-width: 400px) { .header-details { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 6mm; }
+      body { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+      .container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .question-card, .essay-card, .notes-box { border-color: #cbd5e1 !important; break-inside: avoid !important; page-break-inside: avoid !important; margin-bottom: 6px !important; padding: 8px 10px !important; background: #ffffff !important; }
+      .options-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4px 6px !important; }
+      .option-item { font-size: 9.5pt !important; padding: 4px 6px !important; min-height: auto !important; background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .option-item.correct { background: #fef9ec !important; border-color: #d4a017 !important; color: #7c5a08 !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .option-item.incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; box-shadow: none !important; text-decoration: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-box, .essay-answer { background: #fef9ec !important; color: #7c5a08 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .answer-title, .rationale-en, .rationale-ar { color: #7c5a08 !important; }
+      .q-text { color: #000 !important; }
+      .option-letter { color: #1e3a6b !important; }
+      .reset-btn, .reveal-btn, .audio-btn { display: none !important; }
+      .section-divider { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .header { background-color: #0b1a33 !important; background-image: linear-gradient(135deg, #0b1a33 0%, #1e3a6b 100%) !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-number { background-color: #0b1a33 !important; background-image: none !important; color: #ffffff !important; border: 1.5px solid #d4a017 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .exam-origin { background-color: #eef4fb !important; color: #1e3a6b !important; border-color: #b8c8de !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    body.print-with-answers .answer-box, body.print-with-answers .essay-answer { display: block !important; }
+    body.print-without-answers .answer-box, body.print-without-answers .essay-answer { display: none !important; }
+    body.print-without-answers .option-item.correct,
+    body.print-without-answers .option-item.incorrect {
+      background: var(--bg-option) !important; border-color: var(--border-option) !important;
+      color: var(--text-option) !important; font-weight: normal !important;
+      box-shadow: none !important; text-decoration: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+
+    <!-- Single-Row 5-Button Centered Toolbar -->
+    <div class="toolbar no-print">
+      <button class="btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn btn-toggle" id="shuffleBtn" onclick="reshuffleQuestions()">🔀 Shuffle Questions</button>
+      <button class="btn btn-toggle" id="toggleAllBtn" onclick="toggleAllAnswers()">👁️ Show All Answers</button>
+      <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+      <div class="btn-dropdown" id="printDropdown">
+        <button class="btn btn-print" onclick="togglePrintDropdown(event)">🖨️ Print / PDF ▾</button>
+        <div class="dropdown-content">
+          <button onclick="printMode('with')">🖨️ Print WITH Answers</button>
+          <button onclick="printMode('without')">🖨️ Print WITHOUT Answers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="institution-info">
+          <h1>Mansoura National University</h1>
+          <h2>Faculty of Medicine | Revisions Genetics Part 2 (Dr. Mohamed Sarhan)</h2>
+          <div class="exam-tag">NOTES + 54 MCQS + 12 ESSAYS • CHRONOLOGICAL [00:00:07 – 00:00:39]</div>
+        </div>
+      </div>
+      <div class="header-details">
+        <div class="detail-item">
+          <span>COURSE</span>
+          <strong>Genetics Revision Part 2</strong>
+        </div>
+        <div class="detail-item">
+          <span>INSTRUCTOR</span>
+          <strong>Dr. Mohamed Sarhan</strong>
+        </div>
+        <div class="detail-item">
+          <span>ORDERING</span>
+          <strong>Chronological [HH:MM:SS]</strong>
+        </div>
+        <div class="detail-item">
+          <span>ANSWER KEYS</span>
+          <strong>Random Keys A/B/C/D • Balanced</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="filter-bar no-print">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search streptomycin, tetracycline, erythromycin, puromycin, 30S, 50S, A site, P/E site, translation..." oninput="applyFilter()" />
+      <select class="view-select" id="viewFilter" onchange="handleViewChange()">
+        <option value="all">All Sections (Notes + 54 MCQs + 12 Essays)</option>
+        <option value="chrono">Reset Chronological Order</option>
+        <option value="notes">Notes (Translation Inhibitors &amp; Clinical Correlates)</option>
+        <option value="30s_drugs">30S Ribosomal Inhibitors (Streptomycin &amp; Tetracycline)</option>
+        <option value="50s_drugs">50S / Ribosome Inhibitors (Erythromycin &amp; Puromycin)</option>
+        <option value="clinical_trans">Translation Sites, Mechanisms &amp; Clinical Correlates</option>
+        <option value="essay">Essay &amp; Comparison Questions (12)</option>
+      </select>
+      <div class="score-pill" id="scorePill">Score: 0 / 54</div>
+    </div>
+
+    <!-- NOTES SECTION -->
+    <div id="notesBlock" data-block="notes">
+      <div class="section-divider">
+        <span>Notes: Inhibitors of Translation</span>
+        <span>Dr. Mohamed Sarhan • Genetics Revision Part 2</span>
+      </div>
+      <div class="notes-box filterable-item" data-cat="notes">
+        <div class="notes-heading">NOTES — INHIBITORS OF TRANSLATION &amp; ANTIBIOTICS (DR. MOHAMED SARHAN)</div>
+        <ul class="notes-list">
+          <li><span class="note-bullet">✦</span><div><strong>Core Principle:</strong> Protein synthesis during translation is a primary target for antibiotics that inhibit specific steps or sites on the ribosome.<span class="note-ar-sub">تُعد عملية الترجمة (Translation) وتصنيع البروتين هدفاً رئيسياً للمضادات الحيوية التي تثبط خطوات أو مواقع محددة على الريبوسوم.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Streptomycin (Target: 30S):</strong> Interferes with the initiation step or causes misreading of mRNA.<span class="note-ar-sub">الستربتومايسين يستهدف وحدة 30S ويتداخل مع خطوة البدء (Initiation) أو يسبب قراءة خاطئة لـ mRNA.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Tetracycline (Target: 30S):</strong> Blocks the A site to prevent binding of aminoacyl-tRNA.<span class="note-ar-sub">التتراسيكلين يستهدف وحدة 30S ويغلق موقع A لمنع ارتباط aminoacyl-tRNA.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Erythromycin (Target: 50S) &amp; Clinical Correlate:</strong> Inhibits the translocation step; shown in the case correlate where Ali Mohamed's infection was treated with erythromycin targeting the 50S ribosomal subunit.<span class="note-ar-sub">الإريثرومايسين يستهدف وحدة 50S ويثبط خطوة الانتقال (Translocation)، وورد في حالة علي محمد التي عولجت بالإريثرومايسين على وحدة 50S.</span></div></li>
+          <li><span class="note-bullet">✦</span><div><strong>Puromycin (Target: ribosome of P and E):</strong> Causes premature termination of translation.<span class="note-ar-sub">البيورومايسين يستهدف مواقع الريبوسوم عند P وE ويؤدي إلى إنهاء مبكر للترجمة (Premature termination).</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MCQS SECTION -->
+    <div id="mcqBlock" data-block="mcq">
+      <div class="section-divider page-break">
+        <span>Expanded Multiple-Choice Questions (54 MCQs • Random Keys A/B/C/D)</span>
+        <span>Dr. Mohamed Sarhan • Genetics Revision Part 2</span>
+      </div>
+      <main class="question-list" id="mcqList"></main>
+    </div>
+
+    <!-- ESSAY SECTION -->
+    <div id="essayBlock" data-block="essay">
+      <div class="section-divider page-break">
+        <span>Essay &amp; Comparison Questions (12 Questions • Chronological)</span>
+        <span>Dr. Mohamed Sarhan • Genetics Revision Part 2</span>
+      </div>
+      <main class="question-list" id="essayList"></main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">Revisions Genetics Part 2 (Dr. Mohamed Sarhan) | Mansoura National University</div>
+      <div class="footer-signature">Prepared by: <span class="scorpio-badge">Scorpio 🦂</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    const RAW_MCQS = [
+      { n: 1, sec: 7, cat: "clinical_trans", src: "[00:00:07 • Translation • Antibiotic Target]", opts: ["Protein synthesis is a primary target for antibiotics inhibiting specific steps", "Antibiotics inhibit only DNA helicase during replication", "Antibiotics never interact with ribosomal subunits", "Protein synthesis occurs only inside mitochondria in bacteria"], ans: "B", q: "Why are inhibitors of translation highlighted in the lecture slide on antibiotics?", rat: "The slide states that protein synthesis is a primary target for antibiotics acting on specific translation steps.", ratAr: "توضح الشريحة أن تصنيع البروتين هدف أساسي للمضادات الحيوية التي تثبط خطوات معينة في الترجمة." },
+      { n: 2, sec: 8, cat: "clinical_trans", src: "[00:00:08 • Translation • Stepwise Inhibition]", opts: ["All antibiotics block the exact same single step", "Different antibiotics target distinct steps or sites of translation", "Translation inhibitors only act on viruses without ribosomes", "None of the listed agents affect bacterial translation"], ans: "B", q: "How do the four translation-inhibiting antibiotics differ in their mechanism?", rat: "Each antibiotic acts on a distinct ribosomal site or step (initiation/misreading, A-site tRNA entry, translocation, or premature termination).", ratAr: "تختلف المضادات الحيوية في آلية تأثيرها حسب الخطوة أو الموقع المستهدف (البدء/القراءة الخاطئة، موقع A، الانتقال، أو الإنهاء المبكر)." },
+      { n: 3, sec: 9, cat: "clinical_trans", src: "[00:00:09 • Inhibitors of Translation • Heading]", opts: ["Inhibitors of Translation", "Inhibitors of Glycolysis", "Inhibitors of Osmosis", "Inhibitors of Mitosis"], ans: "A", q: "What is the main heading of the translation diagram in the slide?", rat: "The diagram heading reads Inhibitors of Translation.", ratAr: "العنوان الرئيسي للمخطط في الشريحة هو مثبطات الترجمة (Inhibitors of Translation)." },
+      { n: 4, sec: 10, cat: "30s_drugs", src: "[00:00:10 • Streptomycin • 30S Target]", opts: ["50S ribosomal subunit", "30S ribosomal subunit", "RNA polymerase core alone", "Nuclear pore complex"], ans: "B", q: "Which ribosomal subunit is targeted by streptomycin according to the table and lecture?", rat: "Both the lecture and the antibiotics table list 30S as the target of streptomycin.", ratAr: "يستهدف الستربتومايسين تحت الوحدة الريبوسومية 30S بحسب الجدول والشرح." },
+      { n: 5, sec: 11, cat: "30s_drugs", src: "[00:00:11 • 30S Subunit • Two Antibiotics]", opts: ["Streptomycin and tetracycline", "Erythromycin and puromycin", "Streptomycin and erythromycin", "Tetracycline and puromycin"], ans: "A", q: "Which two antibiotics in the table target the 30S ribosomal subunit?", rat: "Streptomycin and tetracycline both list 30S as their target in the table.", ratAr: "المضادان اللذان يستهدفان وحدة 30S في الجدول هما الستربتومايسين والتتراسيكلين." },
+      { n: 6, sec: 12, cat: "30s_drugs", src: "[00:00:12 • Streptomycin • Target]", opts: ["30S", "50S", "40S", "60S"], ans: "A", q: "Which ribosomal subunit label is paired with streptomycin in the table?", rat: "The table pairs streptomycin with 30S.", ratAr: "يقترن الستربتومايسين في الجدول بـ 30S." },
+      { n: 7, sec: 13, cat: "30s_drugs", src: "[00:00:13 • Streptomycin • Dual Description]", opts: ["Blocks peptide bond only", "Interferes with initiation step or misreads mRNA", "Acts on 50S translocation only", "Prevents mRNA transcription in nucleus"], ans: "B", q: "What are the two functional descriptions given for streptomycin in the table?", rat: "The table states that streptomycin interferes with the initiation step or misreads mRNA.", ratAr: "يذكر الجدول أن الستربتومايسين يتداخل مع خطوة البدء أو يسبب قراءة خاطئة لـ mRNA." },
+      { n: 8, sec: 14, cat: "30s_drugs", src: "[00:00:14 • Streptomycin • Initiation & Misreading]", opts: ["Inhibiting peptide bond formation at 50S only", "Interfering with the initiation step or causing misreading of mRNA", "Blocking only translocation at 50S", "Enhancing aminoacyl-tRNA binding to the A site"], ans: "B", q: "What effect does streptomycin have on translation as shown in the diagram and table?", rat: "Streptomycin interferes with the initiation step or causes misreading of mRNA.", ratAr: "يتداخل الستربتومايسين مع خطوة البدء (Initiation) أو يسبب قراءة خاطئة لـ mRNA." },
+      { n: 9, sec: 15, cat: "30s_drugs", src: "[00:00:15 • Tetracycline • Aminoacyl-tRNA]", opts: ["Allows free aminoacyl-tRNA binding to A site", "Blocks the A site to prevent binding of aminoacyl-tRNA", "Inhibits RNA splicing in eukaryotes", "Cleaves mRNA into fragments"], ans: "B", q: "What is the exact effect of tetracycline on aminoacyl-tRNA?", rat: "Tetracycline blocks the A site to prevent binding of aminoacyl-tRNA.", ratAr: "يغلق التتراسيكلين موقع A ليمنع ارتباط aminoacyl-tRNA." },
+      { n: 10, sec: 16, cat: "30s_drugs", src: "[00:00:16 • Tetracycline • 30S Target]", opts: ["30S ribosomal subunit", "50S ribosomal subunit", "DNA ligase", "Telomerase enzyme"], ans: "A", q: "Which target is listed for tetracycline in the antibiotics table?", rat: "Tetracycline targets the 30S ribosomal subunit.", ratAr: "يستهدف التتراسيكلين تحت الوحدة 30S." },
+      { n: 11, sec: 17, cat: "50s_drugs", src: "[00:00:17 • Erythromycin • Translocation]", opts: ["Inhibits the translocation step", "Stimulates elongation indefinitely", "Binds only to 30S initiation factor", "Replaces mRNA with tRNA"], ans: "A", q: "Which translation step is inhibited by erythromycin in the table?", rat: "The table states that erythromycin inhibits the translocation step.", ratAr: "يذكر الجدول أن الإريثرومايسين يثبط خطوة الانتقال (Translocation)." },
+      { n: 12, sec: 18, cat: "30s_drugs", src: "[00:00:18 • Tetracycline • A Site Blockade]", opts: ["Cleaving the 5' mRNA cap", "Accelerating translocation to E site", "Blocking the A site to prevent binding of aminoacyl-tRNA", "Promoting premature termination at P and E"], ans: "C", q: "How does tetracycline inhibit translation according to the slide and table?", rat: "Tetracycline blocks the A site to prevent binding of aminoacyl-tRNA.", ratAr: "يغلق التتراسيكلين موقع A ليمنع ارتباط aminoacyl-tRNA." },
+      { n: 13, sec: 19, cat: "50s_drugs", src: "[00:00:19 • Puromycin • Termination]", opts: ["Premature termination", "Initiation enhancement", "mRNA capping", "DNA replication"], ans: "A", q: "What is the function listed for puromycin in the antibiotics table?", rat: "Puromycin is listed with premature termination.", ratAr: "تُذكر وظيفة البيورومايسين في الجدول بأنها إنهاء مبكر (Premature termination)." },
+      { n: 14, sec: 20, cat: "50s_drugs", src: "[00:00:20 • Erythromycin • 50S Target]", opts: ["30S subunit only", "50S ribosomal subunit", "DNA gyrase", "Histone acetyltransferase"], ans: "B", q: "Which target is shown for erythromycin in the antibiotics table?", rat: "Erythromycin targets the 50S ribosomal subunit.", ratAr: "يستهدف الإريثرومايسين تحت الوحدة 50S." },
+      { n: 15, sec: 21, cat: "50s_drugs", src: "[00:00:21 • 50S vs 30S • Subunit Pairing]", opts: ["50S is smaller than 30S", "30S and 50S are ribosomal subunits targeted by distinct antibiotics", "30S is a lipid bilayer", "50S is a transcription factor"], ans: "B", q: "How do 30S and 50S relate to the antibiotics covered in this revision?", rat: "Streptomycin and tetracycline target 30S, while erythromycin targets 50S.", ratAr: "يستهدف الستربتومايسين والتتراسيكلين وحدة 30S بينما يستهدف الإريثرومايسين وحدة 50S." },
+      { n: 16, sec: 22, cat: "50s_drugs", src: "[00:00:22 • Erythromycin • Translocation Inhibition]", opts: ["Initiating transcription at TATA box", "Causing misreading of mRNA codons", "Inhibiting the translocation step", "Preventing aminoacylation of tRNA"], ans: "C", q: "Which step of translation is inhibited by erythromycin?", rat: "Both the diagram and table indicate that erythromycin inhibits the translocation step.", ratAr: "يثبط الإريثرومايسين خطوة الانتقال (Translocation) أثناء الترجمة." },
+      { n: 17, sec: 23, cat: "clinical_trans", src: "[00:00:23 • Translation • Focus Reminder]", opts: ["Focus on translation inhibitors and their targets/functions", "Focus on photosynthesis in plants", "Focus on cardiac action potential", "Focus on renal filtration rate"], ans: "A", q: "Which process is the speaker emphasizing during the explanation of these drugs?", rat: "The speaker repeatedly emphasizes that the discussion is about translation and its inhibitors.", ratAr: "يؤكد الشرح أن الحديث يدور حول عملية الترجمة ومثبطاتها." },
+      { n: 18, sec: 24, cat: "50s_drugs", src: "[00:00:24 • Puromycin • Ribosome P & E]", opts: ["30S initiation complex only", "Ribosome of P and E", "Helicase unwinding fork", "Spliceosome snRNPs"], ans: "B", q: "Which target is listed for puromycin in the antibiotics table?", rat: "The table lists the ribosome of P and E as the target for puromycin.", ratAr: "يذكر الجدول أن البيورومايسين يستهدف الريبوسوم عند موقعي P وE." },
+      { n: 19, sec: 25, cat: "clinical_trans", src: "[00:00:25 • Antibiotics • Table Structure]", opts: ["Name, target, and function", "Price, color, and shelf life", "Route, dose, and half-life only", "Patient age and weight only"], ans: "A", q: "Which three columns organize the antibiotics table shown in the video?", rat: "The table is organized by antibiotic name, target, and function.", ratAr: "ينقسم الجدول إلى ثلاثة أعمدة: الاسم (Name)، والهدف (Target)، والوظيفة (Function)." },
+      { n: 20, sec: 26, cat: "50s_drugs", src: "[00:00:26 • Puromycin • Premature Termination]", opts: ["Premature termination", "Increased mRNA misreading only", "Enhanced translocation speed", "Unwinding supercoiled DNA"], ans: "A", q: "What outcome is associated with puromycin in the diagram and table?", rat: "Puromycin causes premature termination of protein synthesis.", ratAr: "يؤدي البيورومايسين إلى إنهاء مبكر للترجمة (Premature termination)." },
+      { n: 21, sec: 27, cat: "30s_drugs", src: "[00:00:27 • Tetracycline • A Site]", opts: ["A site", "Exon junction", "Promoter box", "Origin of replication"], ans: "A", q: "Which site on the ribosome is blocked by tetracycline to prevent aminoacyl-tRNA binding?", rat: "Tetracycline blocks the A site to prevent aminoacyl-tRNA binding.", ratAr: "يسد التتراسيكلين موقع A ليمنع ارتباط aminoacyl-tRNA." },
+      { n: 22, sec: 28, cat: "clinical_trans", src: "[00:00:28 • Translation • Ribosomal Sites]", opts: ["A site and P site shown around the ribosome in the diagram", "Only E site is labeled on the diagram", "No ribosomal sites appear in the figure", "Ribosome is absent from the translation figure"], ans: "A", q: "Which ribosomal sites are labeled in the translation inhibitor diagram?", rat: "The central ribosome diagram displays the A site and P site alongside the four antibiotics.", ratAr: "يُظهر مخطط الريبوسوم موقع A وموقع P إلى جانب المضادات الحيوية الأربعة." },
+      { n: 23, sec: 29, cat: "50s_drugs", src: "[00:00:29 • Erythromycin • Translocation]", opts: ["Translocation", "Replication", "Splicing", "Glycolysis"], ans: "A", q: "Which step is blocked by erythromycin according to the diagram label?", rat: "The diagram label for erythromycin indicates inhibiting the translocation step.", ratAr: "يشير المخطط عند الإريثرومايسين إلى تثبيط خطوة الانتقال (Translocation)." },
+      { n: 24, sec: 30, cat: "clinical_trans", src: "[00:00:30 • Translation • mRNA Direction]", opts: ["3' to 5' only", "5' to 3' direction shown on mRNA", "Circular plasmid loop only", "Double-stranded DNA helix"], ans: "B", q: "Which polarity/direction is indicated on the mRNA strand in the translation diagram?", rat: "The diagram indicates 5' to 3' orientation along the mRNA strand.", ratAr: "يوضح المخطط اتجاه شريط mRNA من 5' إلى 3'." },
+      { n: 25, sec: 31, cat: "50s_drugs", src: "[00:00:31 • Puromycin • Premature Stop]", opts: ["Premature termination", "Initiation complex assembly", "tRNA charging", "DNA unwinding"], ans: "A", q: "What is labeled next to puromycin in the diagram?", rat: "The diagram labels puromycin with premature termination.", ratAr: "يُكتب بجوار البيورومايسين في المخطط إنهاء مبكر (Premature termination)." },
+      { n: 26, sec: 32, cat: "clinical_trans", src: "[00:00:32 • Case Correlate • Ali Mohamed]", opts: ["Streptomycin on 30S", "Tetracycline on A site", "Erythromycin on the 50S ribosomal subunit", "Puromycin on DNA polymerase"], ans: "C", q: "In the clinical correlate shown below the table, which drug and target are mentioned for Ali Mohamed's infection?", rat: "The clinical correlate notes that Ali Mohamed's infection was treated with erythromycin binding to the 50S ribosomal subunit.", ratAr: "تذكر الحالة السريرية أن عدوى علي محمد عولجت بالإريثرومايسين المرتبط بوحدة 50S الريبوسومية." },
+      { n: 27, sec: 33, cat: "clinical_trans", src: "[00:00:33 • Clinical Correlate • 50S Binding]", opts: ["50S ribosomal subunit", "30S initiation factor only", "Mitochondrial matrix alone", "Cell wall peptidoglycan only"], ans: "A", q: "In the case report at the bottom of the slide, erythromycin binds to which structure?", rat: "The case report states that erythromycin binds to the 50S ribosomal subunit.", ratAr: "تذكر الحالة أن الإريثرومايسين يرتبط بتحت الوحدة الريبوسومية 50S." },
+      { n: 28, sec: 34, cat: "clinical_trans", src: "[00:00:34 • Clinical Correlate • Patient Example]", opts: ["Ali Mohamed's infection", "Normal healthy control", "Plant leaf sample", "Viral capsid only"], ans: "A", q: "Which patient case is shown under Case Report and Clinical Correlates?", rat: "The slide shows Ali Mohamed's infection treated with erythromycin.", ratAr: "تعرض الشريحة حالة عدوى علي محمد التي عولجت بالإريثرومايسين." },
+      { n: 29, sec: 35, cat: "30s_drugs", src: "[00:00:35 • Streptomycin • Initiation]", opts: ["Interfering with the initiation step or misread mRNA", "Blocking E site exit only", "Synthesizing lipids", "Methylating DNA"], ans: "A", q: "How does streptomycin affect translation in the table?", rat: "Streptomycin interferes with the initiation step or causes misreading (misread mRNA).", ratAr: "يؤثر الستربتومايسين على خطوة البدء أو يسبب قراءة خاطئة لـ mRNA." },
+      { n: 30, sec: 36, cat: "30s_drugs", src: "[00:00:36 • Tetracycline • Binding Block]", opts: ["Preventing binding of aminoacyl-tRNA", "Promoting peptide bond formation", "Unwinding DNA double helix", "Adding poly-A tail"], ans: "A", q: "Preventing binding of which molecule is stated for tetracycline?", rat: "Tetracycline blocks the A site to prevent binding of aminoacyl-tRNA.", ratAr: "يمنع التتراسيكلين ارتباط aminoacyl-tRNA عبر غلق موقع A." },
+      { n: 31, sec: 37, cat: "50s_drugs", src: "[00:00:37 • Erythromycin • Step Blocked]", opts: ["Inhibit the translocation step", "Stimulate initiation", "Synthesize rRNA", "Repair double-strand breaks"], ans: "A", q: "What is the function written for erythromycin in the table?", rat: "The table states that erythromycin inhibits the translocation step.", ratAr: "توضح خانة الوظيفة للإريثرومايسين أنه يثبط خطوة الانتقال (Translocation)." },
+      { n: 32, sec: 38, cat: "50s_drugs", src: "[00:00:38 • Puromycin • Ribosome Sites]", opts: ["Ribosome of P and E", "30S subunit only", "DNA polymerase", "Golgi apparatus"], ans: "A", q: "Which ribosomal sites are listed in the target column for puromycin?", rat: "The target column for puromycin lists the ribosome of P and E.", ratAr: "تذكر خانة الهدف للبيورومايسين الريبوسوم عند P وE." },
+      { n: 33, sec: 39, cat: "clinical_trans", src: "[00:00:39 • Translation • Initiation Focus]", opts: ["Initiation step", "Telomere extension", "Citric acid cycle", "Oxidative phosphorylation"], ans: "A", q: "Which translation step is explicitly mentioned during the speaker's example?", rat: "The speaker highlights the initiation step when explaining streptomycin's effect.", ratAr: "يشير الشرح صراحة إلى خطوة البدء (Initiation step) عند توضيح تأثير الستربتومايسين." },
+      { n: 34, sec: 12, cat: "30s_drugs", src: "[00:00:12 • Streptomycin • Target]", opts: ["30S", "50S", "40S", "60S"], ans: "A", q: "Which ribosomal subunit label is paired with streptomycin in the table?", rat: "The table pairs streptomycin with 30S.", ratAr: "يقترن الستربتومايسين في الجدول بـ 30S." },
+      { n: 35, sec: 20, cat: "30s_drugs", src: "[00:00:20 • Tetracycline • Target]", opts: ["30S", "50S", "80S", "Mitochondrial DNA"], ans: "A", q: "Which subunit label is paired with tetracycline in the table?", rat: "The table pairs tetracycline with 30S.", ratAr: "يقترن التتراسيكلين في الجدول بـ 30S." },
+      { n: 36, sec: 22, cat: "50s_drugs", src: "[00:00:22 • Erythromycin • Target]", opts: ["50S", "30S", "40S", "Ribosome-free cytoplasm"], ans: "A", q: "Which subunit label is paired with erythromycin in the table?", rat: "The table pairs erythromycin with 50S.", ratAr: "يقترن الإريثرومايسين في الجدول بـ 50S." },
+      { n: 37, sec: 24, cat: "50s_drugs", src: "[00:00:24 • Puromycin • Premature Stop]", opts: ["Premature termination", "Continuous elongation", "DNA ligation", "Transcription initiation"], ans: "A", q: "Which phrase describes the effect of puromycin in the table and figure?", rat: "Puromycin is associated with premature termination.", ratAr: "يرتبط البيورومايسين بحدوث إنهاء مبكر (Premature termination)." },
+      { n: 38, sec: 7, cat: "clinical_trans", src: "[00:00:07 • Translation • Protein Synthesis]", opts: ["Protein synthesis", "Lipid synthesis", "Glycolysis", "Gluconeogenesis"], ans: "A", q: "Which process is identified as a primary target for antibiotics in the slide?", rat: "The slide states that protein synthesis is a primary target for antibiotics.", ratAr: "تذكر الشريحة أن تصنيع البروتين هدف أساسي للمضادات الحيوية." },
+      { n: 39, sec: 10, cat: "30s_drugs", src: "[00:00:10 • Streptomycin • Misreading]", opts: ["Misreading mRNA or interfering with initiation", "Blocking A site directly", "Inhibiting translocation", "Causing premature termination"], ans: "A", q: "Which mechanism is associated with streptomycin in addition to interfering with initiation?", rat: "Streptomycin interferes with the initiation step or causes misreading of mRNA.", ratAr: "يتداخل الستربتومايسين مع البدء أو يسبب قراءة خاطئة لـ mRNA." },
+      { n: 40, sec: 15, cat: "30s_drugs", src: "[00:00:15 • Tetracycline • A Site]", opts: ["A site", "P site", "E site", "Intron"], ans: "A", q: "Which site is blocked by tetracycline?", rat: "Tetracycline blocks the A site to prevent binding of aminoacyl-tRNA.", ratAr: "يغلق التتراسيكلين موقع A لمنع ارتباط aminoacyl-tRNA." },
+      { n: 41, sec: 17, cat: "50s_drugs", src: "[00:00:17 • Erythromycin • Translocation]", opts: ["Translocation step", "Transcription initiation", "DNA replication", "mRNA splicing"], ans: "A", q: "Which step is blocked by erythromycin?", rat: "Erythromycin inhibits the translocation step.", ratAr: "يثبط الإريثرومايسين خطوة الانتقال (Translocation)." },
+      { n: 42, sec: 19, cat: "50s_drugs", src: "[00:00:19 • Puromycin • Termination]", opts: ["Premature termination", "Initiation", "Translocation", "Misreading"], ans: "A", q: "Which step/outcome is listed for puromycin?", rat: "Puromycin causes premature termination.", ratAr: "يسبب البيورومايسين إنهاءً مبكراً (Premature termination)." },
+      { n: 43, sec: 28, cat: "clinical_trans", src: "[00:00:28 • Ribosome • A and P Sites]", opts: ["A site and P site", "Only A site", "Only P site", "No sites"], ans: "A", q: "Which sites are shown on the ribosome in the diagram?", rat: "The diagram shows the A site and P site.", ratAr: "يُظهر المخطط موقعي A وP على الريبوسوم." },
+      { n: 44, sec: 30, cat: "clinical_trans", src: "[00:00:30 • mRNA • Polarity]", opts: ["5' to 3'", "3' to 5'", "1' to 5'", "No polarity"], ans: "A", q: "Which direction is shown along mRNA in the translation diagram?", rat: "The diagram shows mRNA oriented 5' to 3'.", ratAr: "يُظهر المخطط اتجاه mRNA من 5' إلى 3'." },
+      { n: 45, sec: 32, cat: "clinical_trans", src: "[00:00:32 • Case Correlate • Antibiotic]", opts: ["Erythromycin", "Streptomycin", "Tetracycline", "Puromycin"], ans: "A", q: "Which antibiotic was used in the case correlate of Ali Mohamed?", rat: "The case report notes that Ali Mohamed's infection was treated with erythromycin.", ratAr: "تذكر الحالة أن عدوى علي محمد عولجت بالإريثرومايسين." },
+      { n: 46, sec: 33, cat: "clinical_trans", src: "[00:00:33 • Case Correlate • Subunit]", opts: ["50S ribosomal subunit", "30S ribosomal subunit", "40S subunit", "80S subunit"], ans: "A", q: "To which subunit does erythromycin bind in the case report?", rat: "Erythromycin binds to the 50S ribosomal subunit.", ratAr: "يرتبط الإريثرومايسين بتحت الوحدة الريبوسومية 50S." },
+      { n: 47, sec: 11, cat: "30s_drugs", src: "[00:00:11 • 30S Drugs • Comparison]", opts: ["Both target 30S", "Both target 50S", "Both cause premature stop", "Both act on transcription"], ans: "A", q: "What do streptomycin and tetracycline share in the antibiotics table?", rat: "Both streptomycin and tetracycline target the 30S ribosomal subunit.", ratAr: "يشترك الستربتومايسين والتتراسيكلين في استهداف وحدة 30S." },
+      { n: 48, sec: 21, cat: "50s_drugs", src: "[00:00:21 • Erythromycin & Puromycin • Contrast]", opts: ["Erythromycin inhibits translocation (50S); puromycin causes premature termination (P and E)", "Both inhibit translocation on 30S", "Puromycin blocks A site on 30S", "Erythromycin causes premature stop on P/E"], ans: "A", q: "How do erythromycin and puromycin contrast in their targets and actions?", rat: "Erythromycin targets 50S and inhibits translocation, whereas puromycin acts on the ribosome of P and E and causes premature termination.", ratAr: "يستهدف الإريثرومايسين 50S ويثبط الانتقال، بينما يستهدف البيورومايسين P وE ويؤدي إلى إنهاء مبكر." },
+      { n: 49, sec: 14, cat: "30s_drugs", src: "[00:00:14 • Streptomycin vs Tetracycline • Mechanism]", opts: ["Streptomycin affects initiation/misreading; tetracycline blocks A site against aminoacyl-tRNA", "Both block aminoacyl-tRNA at the A site", "Tetracycline causes mRNA misreading", "Streptomycin blocks translocation"], ans: "A", q: "How do streptomycin and tetracycline differ in their exact mechanism of action?", rat: "Streptomycin interferes with initiation or misreads mRNA, whereas tetracycline blocks the A site to prevent aminoacyl-tRNA binding.", ratAr: "يؤثر الستربتومايسين على البدء أو يسبب قراءة خاطئة لـ mRNA، بينما يغلق التتراسيكلين موقع A لمنع ارتباط aminoacyl-tRNA." },
+      { n: 50, sec: 8, cat: "clinical_trans", src: "[00:00:08 • Translation • Inhibition Concept]", opts: ["Inhibiting specific translation steps/sites blocks bacterial protein synthesis", "Inhibiting translation increases protein synthesis", "Translation inhibitors only target lipids", "Ribosomes are not involved in translation"], ans: "A", q: "What is the general principle behind translation inhibitors in the lecture?", rat: "Inhibitors target specific steps or sites of translation to block protein synthesis.", ratAr: "تستهدف المثبطات خطوات أو مواقع معينة في الترجمة لتعطيل تصنيع البروتين." },
+      { n: 51, sec: 25, cat: "clinical_trans", src: "[00:00:25 • Antibiotics Table • Four Drugs]", opts: ["Streptomycin, tetracycline, erythromycin, puromycin", "Penicillin, aspirin, insulin, heparin", "Amoxicillin, metformin, warfarin, statin", "Gentamicin, digoxin, furosemide, omeprazole"], ans: "A", q: "Which four antibiotics appear in the lecture's translation table?", rat: "The table lists streptomycin, tetracycline, erythromycin, and puromycin.", ratAr: "الأدوية الأربعة المذكورة في الجدول هي الستربتومايسين والتتراسيكلين والإريثرومايسين والبيورومايسين." },
+      { n: 52, sec: 28, cat: "clinical_trans", src: "[00:00:28 • Translation Diagram • Ribosome]", opts: ["Ribosome with A and P sites and 5' to 3' mRNA", "Double-stranded DNA replication fork", "Mitotic spindle apparatus", "Mitochondrial electron chain"], ans: "A", q: "What core translation structure is depicted in the central diagram?", rat: "The diagram depicts a ribosome (with A and P sites) translating mRNA in the 5' to 3' direction.", ratAr: "يوضح المخطط الريبوسوم (بموقعي A وP) أثناء الترجمة على mRNA باتجاه 5' إلى 3'." },
+      { n: 53, sec: 32, cat: "clinical_trans", src: "[00:00:32 • Case Correlate • Summary]", opts: ["Ali Mohamed's infection treated with erythromycin targeting 50S", "Viral infection treated with DNA ligase", "Fungal infection treated with 30S misreading", "Bacterial infection treated with RNA splicing"], ans: "A", q: "What is the main takeaway from the case report at the bottom of the slide?", rat: "It illustrates a clinical correlate where Ali Mohamed's infection was treated with erythromycin targeting the 50S ribosomal subunit.", ratAr: "توضح الحالة علاج عدوى علي محمد بالإريثرومايسين الذي يستهدف وحدة 50S الريبوسومية." },
+      { n: 54, sec: 39, cat: "30s_drugs", src: "[00:00:39 • Streptomycin • Initiation Step]", opts: ["Initiation step", "Translocation step", "Termination step", "Splicing step"], ans: "A", q: "Which step is highlighted in the speaker's example for streptomycin?", rat: "The speaker highlights the initiation step when explaining streptomycin.", ratAr: "يبرز الشرح خطوة البدء (Initiation step) في مثال الستربتومايسين." }
+    ];
+
+    const ESSAYS = [
+      { n: 1, sec: 7, cat: "clinical_trans", src: "[00:00:07 • Essay • Translation & Antibiotics]", q: "Why is translation a primary target for antibiotics, and what are the four antibiotics shown in the slide?", ansHtml: `<ul>
+        <li><strong>Primary Target:</strong> Protein synthesis during translation is a primary target for antibiotics acting on specific translation steps.</li>
+        <li><strong>Four Antibiotics:</strong> Streptomycin, tetracycline, erythromycin, and puromycin.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح أن تصنيع البروتين أثناء الترجمة هدف رئيسي للمضادات الحيوية، ويذكر الأدوية الأربعة في الشريحة.</div>` },
+      { n: 2, sec: 10, cat: "30s_drugs", src: "[00:00:10 • Essay • 30S Inhibitors]", q: "Compare streptomycin and tetracycline in terms of their target and mechanism of action on translation.", ansHtml: `<div class="table-responsive"><table class="study-table">
+        <thead><tr><th>Antibiotic</th><th>Target &amp; Mechanism</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Streptomycin</strong></td><td>Targets 30S; interferes with the initiation step or causes misreading of mRNA.</td></tr>
+          <tr><td><strong>Tetracycline</strong></td><td>Targets 30S; blocks the A site to prevent binding of aminoacyl-tRNA.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> مقارنة بين الستربتومايسين (التداخل مع البدء أو قراءة mRNA خطأً) والتتراسيكلين (غلق موقع A ومنع ارتباط aminoacyl-tRNA) على وحدة 30S.</div>` },
+      { n: 3, sec: 20, cat: "50s_drugs", src: "[00:00:20 • Essay • Erythromycin & Puromycin]", q: "Contrast erythromycin and puromycin based on their targets and effects shown in the slide.", ansHtml: `<ul>
+        <li><strong>Erythromycin:</strong> Targets 50S and inhibits the translocation step.</li>
+        <li><strong>Puromycin:</strong> Acts on the ribosome of P and E and causes premature termination.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يفرق بين الإريثرومايسين (تثبيط خطوة الانتقال على 50S) والبيورومايسين (الإنهاء المبكر عند موقعي P وE).</div>` },
+      { n: 4, sec: 28, cat: "clinical_trans", src: "[00:00:28 • Essay • Ribosomal Sites & mRNA]", q: "Describe the key structural labels shown in the translation inhibitor diagram.", ansHtml: `<ul>
+        <li><strong>Sites &amp; Polarity:</strong> The diagram highlights the A site and P site along with 5' to 3' mRNA orientation and the four translation inhibitors.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح العناصر الأساسية في مخطط الترجمة ومنها موقعا A وP واتجاه mRNA من 5' إلى 3'.</div>` },
+      { n: 5, sec: 32, cat: "clinical_trans", src: "[00:00:32 • Essay • Clinical Correlate]", q: "Summarize the clinical correlate presented at the bottom of the slide.", ansHtml: `<ul>
+        <li><strong>Case Correlate:</strong> Ali Mohamed's infection was treated with erythromycin, which targets the 50S ribosomal subunit.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يلخص الحالة السريرية المذكورة أسفل الشريحة حول علاج عدوى علي محمد بالإريثرومايسين المستهدف لوحدة 50S.</div>` },
+      { n: 6, sec: 12, cat: "30s_drugs", src: "[00:00:12 • Essay • 30S Ribosomal Subunit]", q: "Explain why 30S is a critical target for streptomycin and tetracycline.", ansHtml: `<ul>
+        <li><strong>30S Role:</strong> Interfering with 30S disrupts early translation steps such as initiation/mRNA reading fidelity (streptomycin) or aminoacyl-tRNA entry at the A site (tetracycline).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح أهمية وحدة 30S في بدء الترجمة واستقبال aminoacyl-tRNA وكيف يعطلها الستربتومايسين والتتراسيكلين.</div>` },
+      { n: 7, sec: 22, cat: "50s_drugs", src: "[00:00:22 • Essay • Translocation vs Termination]", q: "Differentiate between inhibiting translocation and causing premature termination during translation.", ansHtml: `<ul>
+        <li><strong>Translocation vs. Termination:</strong> Erythromycin inhibits the translocation step, whereas puromycin leads to premature termination.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يفرق بين تثبيط خطوة الانتقال (Translocation) والإنهاء المبكر (Premature termination).</div>` },
+      { n: 8, sec: 25, cat: "clinical_trans", src: "[00:00:25 • Essay • Table & Mechanism Summary]", q: "Summarize how the three columns of the antibiotics table help in studying translation inhibitors.", ansHtml: `<ul>
+        <li><strong>Table Columns:</strong> Pairing antibiotic name with its specific target and function connects the drug directly to the blocked step of protein synthesis.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح كيف يربط ترتيب الجدول (الاسم، الهدف، الوظيفة) بين المضاد الحيوي والخطوة المثبطة في الترجمة.</div>` },
+      { n: 9, sec: 11, cat: "30s_drugs", src: "[00:00:11 • Essay • 30S vs 50S Ribosomal Targets]", q: "Compare the ribosomal targets of streptomycin/tetracycline with erythromycin/puromycin.", ansHtml: `<ul>
+        <li><strong>30S vs. 50S/P&amp;E:</strong> Streptomycin and tetracycline target 30S, erythromycin targets 50S (blocking translocation), and puromycin acts on the ribosome of P and E (causing premature termination).</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يقارن بين استهداف 30S بالستربتومايسين والتتراسيكلين واستهداف 50S بالإريثرومايسين وP وE بالبيورومايسين.</div>` },
+      { n: 10, sec: 15, cat: "30s_drugs", src: "[00:00:15 • Essay • Tetracycline & A Site]", q: "Explain how blocking the A site prevents protein synthesis progression.", ansHtml: `<ul>
+        <li><strong>A Site Blockade:</strong> Tetracycline blocks the A site to prevent binding of aminoacyl-tRNA, halting addition of incoming amino acids.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح كيف يمنع غلق موقع A بواسطة التتراسيكلين ارتباط aminoacyl-tRNA واستمرار سلسلة البروتين.</div>` },
+      { n: 11, sec: 29, cat: "50s_drugs", src: "[00:00:29 • Essay • Translocation Step]", q: "Describe the role of translocation and how erythromycin interferes with it.", ansHtml: `<ul>
+        <li><strong>Translocation:</strong> Erythromycin inhibits the translocation step on the 50S subunit, disrupting movement during translation.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح تثبيط خطوة الانتقال (Translocation) بواسطة الإريثرومايسين على وحدة 50S.</div>` },
+      { n: 12, sec: 31, cat: "50s_drugs", src: "[00:00:31 • Essay • Premature Termination]", q: "Explain what premature termination means in the context of puromycin.", ansHtml: `<ul>
+        <li><strong>Premature Termination:</strong> Puromycin acts on the ribosome of P and E and causes premature termination before normal completion of translation.</li>
+      </ul>
+      <div class="rationale-ar"><strong>الترجمة العربية:</strong> يوضح معنى الإنهاء المبكر (Premature termination) المرتبط بالبيورومايسين على الريبوسوم عند P وE.</div>` }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const FINAL_BANK = RAW_MCQS.slice().sort((a, b) => a.sec - b.sec || a.n - b.n).map((item, i) => ({
+      ...item,
+      n: i + 1
+    }));
+
+    let displayedMcqs = [];
+    let solvedSet = new Set();
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateScorePill() {
+      document.getElementById('scorePill').textContent = `Score: ${solvedSet.size} / ${FINAL_BANK.length}`;
+    }
+
+    /* ============ AUDIO FEEDBACK (Web Audio API) ============ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.24);
+      });
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [220, 165].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.24);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      btn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) playCorrectSound();
+    }
+
+    /* ============ TEXT-TO-SPEECH (0.65x) ============ */
+    function speakQuestionText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('speaking'));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.65;
+      utter.pitch = 1.0;
+      if (btn) btn.classList.add('speaking');
+      utter.onend = () => { if (btn) btn.classList.remove('speaking'); };
+      utter.onerror = () => { if (btn) btn.classList.remove('speaking'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderAll() {
+      const mcqList = document.getElementById('mcqList');
+      mcqList.innerHTML = displayedMcqs.map((item, idx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          const letter = LETTERS[oIdx];
+          return `<div class="option-item" data-opt="${letter}"><span class="option-letter">${letter})</span> <span>${escapeHtml(opt)}</span></div>`;
+        }).join('');
+
+        return `
+          <article class="question-card filterable-item" data-qid="Q${item.n}" data-cat="${item.cat}" data-correct="${item.ans}">
+            <div class="question-header">
+              <span class="q-number">#${idx + 1}</span>
+              <span class="exam-origin">${item.src}</span>
+              <button type="button" class="audio-btn no-print" onclick="speakQuestionText(${JSON.stringify(item.q)}, this)" title="Listen (0.65x)">🔊 Listen (0.65x)</button>
+              <button type="button" class="reset-btn no-print" onclick="resetQuestion(this)" title="Reset">↺</button>
+              <p class="q-text">${escapeHtml(item.q)}</p>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="answer-box">
+              <div class="answer-title">✓ Correct Answer: ${escapeHtml(item.ans)}</div>
+              <p class="rationale-en"><strong>Rationale:</strong> ${escapeHtml(item.rat)}</p>
+              <p class="rationale-ar"><strong>سبب الاختيار:</strong> ${escapeHtml(item.ratAr)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const essayList = document.getElementById('essayList');
+      essayList.innerHTML = ESSAYS.map(item => `
+        <article class="essay-card filterable-item" data-cat="${item.cat}">
+          <div class="question-header">
+            <span class="q-number">E${item.n}</span>
+            <span class="exam-origin">${item.src}</span>
+            <button type="button" class="reveal-btn no-print" onclick="toggleEssay(this)">Show Model Answer</button>
+            <p class="q-text">${escapeHtml(item.q)}</p>
+          </div>
+          <div class="essay-answer">${item.ansHtml}</div>
+        </article>
+      `).join('');
+
+      attachOptionListeners();
+      applyFilter();
+      updateScorePill();
+    }
+
+    function attachOptionListeners() {
+      document.querySelectorAll('.question-card').forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const correctOpt = card.getAttribute('data-correct');
+        const options = card.querySelectorAll('.option-item');
+        const answerBox = card.querySelector('.answer-box');
+
+        options.forEach(opt => {
+          opt.addEventListener('click', function() {
+            if (card.dataset.solved === 'true') return;
+            if (this.classList.contains('correct') || this.classList.contains('incorrect')) return;
+            const selected = this.getAttribute('data-opt');
+            if (selected === correctOpt) {
+              this.classList.add('correct');
+              card.dataset.solved = 'true';
+              solvedSet.add(qid);
+              if (answerBox) answerBox.classList.add('visible');
+              updateScorePill();
+              playCorrectSound();
+            } else {
+              this.classList.add('incorrect');
+              playWrongSound();
+            }
+          });
+        });
+      });
+    }
+
+    function reshuffleQuestions() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      solvedSet.clear();
+      allVisible = false;
+      document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+      displayedMcqs = shuffleArray(FINAL_BANK);
+      renderAll();
+      playCorrectSound();
+    }
+
+    function handleViewChange() {
+      const select = document.getElementById('viewFilter');
+      if (select.value === 'chrono') {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        solvedSet.clear();
+        allVisible = false;
+        document.getElementById('toggleAllBtn').textContent = '👁️ Show All Answers';
+        displayedMcqs = FINAL_BANK.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+        select.value = 'all';
+        renderAll();
+        playCorrectSound();
+        return;
+      }
+      applyFilter();
+    }
+
+    function toggleEssay(btn) {
+      const box = btn.closest('.essay-card').querySelector('.essay-answer');
+      const open = box.classList.toggle('visible');
+      btn.textContent = open ? 'Hide Model Answer' : 'Show Model Answer';
+      if (open) playCorrectSound();
+    }
+
+    function applyFilter() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      const view = document.getElementById('viewFilter').value;
+      const mcqCats = ['30s_drugs', '50s_drugs', 'clinical_trans'];
+
+      const blocks = [
+        { id: 'notesBlock', matchesView: (view === 'all' || view === 'notes'), filterCat: null },
+        { id: 'mcqBlock', matchesView: (view === 'all' || mcqCats.includes(view)), filterCat: mcqCats.includes(view) ? view : null },
+        { id: 'essayBlock', matchesView: (view === 'all' || view === 'essay' || mcqCats.includes(view)), filterCat: null }
+      ];
+
+      blocks.forEach(b => {
+        const block = document.getElementById(b.id);
+        if (!b.matchesView) {
+          block.style.display = 'none';
+          return;
+        }
+        let visibleCount = 0;
+        block.querySelectorAll('.filterable-item').forEach(item => {
+          const itemCat = item.getAttribute('data-cat');
+          const catOk = (!b.filterCat || itemCat === b.filterCat);
+          const textOk = (!term || item.textContent.toLowerCase().includes(term));
+          const show = catOk && textOk;
+          item.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+        block.style.display = visibleCount > 0 ? 'block' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const container = document.getElementById('mainContainer');
+      container.classList.toggle('dark-mode');
+      const isDark = container.classList.contains('dark-mode');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      try { localStorage.setItem('physio-container-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('physio-container-theme');
+        if (saved === 'dark') {
+          document.getElementById('mainContainer').classList.add('dark-mode');
+          document.getElementById('themeBtn').textContent = '☀️ Light Mode';
+        }
+      } catch(e) {}
+    })();
+
+    let allVisible = false;
+    function toggleAllAnswers() {
+      allVisible = !allVisible;
+      document.querySelectorAll('.answer-box, .essay-answer').forEach(box => { box.classList.toggle('visible', allVisible); });
+      document.querySelectorAll('.reveal-btn').forEach(b => { b.textContent = allVisible ? 'Hide Model Answer' : 'Show Model Answer'; });
+      document.getElementById('toggleAllBtn').textContent = allVisible ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    }
+
+    function resetQuestion(btn) {
+      const card = btn.closest('.question-card');
+      const qid = card.getAttribute('data-qid');
+      card.querySelectorAll('.option-item').forEach(o => o.classList.remove('correct', 'incorrect'));
+      const box = card.querySelector('.answer-box');
+      if (box) box.classList.remove('visible');
+      card.dataset.solved = 'false';
+      solvedSet.delete(qid);
+      updateScorePill();
+    }
+
+    function togglePrintDropdown(e) { e.stopPropagation(); document.getElementById('printDropdown').classList.toggle('open'); }
+    document.addEventListener('click', function() { document.getElementById('printDropdown').classList.remove('open'); });
+
+    function printMode(mode) {
+      document.body.classList.remove('print-with-answers', 'print-without-answers');
+      document.body.classList.add(mode === 'with' ? 'print-with-answers' : 'print-without-answers');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-with-answers', 'print-without-answers'); }, 1000);
+    }
+
+    displayedMcqs = FINAL_BANK.slice().sort((a, b) => a.sec - b.sec || a.n - b.n);
+    renderAll();
+  </script>
+</body>
+</html>
